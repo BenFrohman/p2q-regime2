@@ -9,7 +9,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 '''
-os.makedirs('Regime2', exist_ok=True)
+os.makedirs('Regime2/Certs', exist_ok=True)
 def w(path, s):
     open(path, 'w').write(s)
 
@@ -297,11 +297,11 @@ while lo <= 4492:
     ln = min(CH, 4493 - lo)
     chunks.append((lo, ln)); lo += ln
 assert sum(l for _, l in chunks) == 4492
-groups = [range(1, 12), range(12, 23), range(23, 34), range(34, 45)]
+groups = [range(m, m + 1) for m in range(1, 45)]
 for gi, g in enumerate(groups):
     c = [HDR, f'''import Regime2.CheckerDefs
 
-/-! # Finite certificates, m = {g.start}..{g.stop-1} (kernel evaluation via `decide +kernel`) -/
+/-! # Finite certificates, m = {g.start} (kernel evaluation via `decide +kernel`) -/
 
 namespace Conjecture3.Regime2
 
@@ -311,8 +311,9 @@ namespace Conjecture3.Regime2
             c.append(f'theorem cert_{m}_{k} : checkRange {m} {lo} {ln} = true := by decide +kernel\n')
         c.append('\n')
     c.append('end Conjecture3.Regime2\n')
-    w(f'Regime2/Certs{gi+1}.lean', ''.join(c))
+    w(f'Regime2/Certs/M{g.start}.lean', ''.join(c))
 
+cert_imports = ''.join(f'import Regime2.Certs.M{m}\n' for m in range(1, 45))
 pairs = []
 for m in range(1, 45):
     pairs.append(f'theorem pairs_{m} (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair {m} d = true := by\n')
@@ -325,11 +326,7 @@ for m in range(1, 45):
 pairs_txt = ''.join(pairs)
 plist = ', '.join(f'pairs_{m} d h1 h2' for m in range(1, 45))
 w('Regime2/Main.lean', HDR + f'''import Regime2.Checker
-import Regime2.Certs1
-import Regime2.Certs2
-import Regime2.Certs3
-import Regime2.Certs4
-
+{cert_imports}
 /-!
 # Regime 2: the narrow Hensel strip is empty
 
@@ -422,6 +419,6 @@ theorem regime2_narrow_hensel_strip_empty (p r : ℤ)
 
 end Conjecture3.Regime2
 ''')
-w('Regime2.lean', HDR + 'import Regime2.Basic\nimport Regime2.CheckerDefs\nimport Regime2.Checker\nimport Regime2.Certs1\nimport Regime2.Certs2\nimport Regime2.Certs3\nimport Regime2.Certs4\nimport Regime2.Main\n')
+w('Regime2.lean', HDR + 'import Regime2.Basic\nimport Regime2.CheckerDefs\nimport Regime2.Checker\n' + cert_imports + 'import Regime2.Main\n')
 w('Axioms.lean', HDR + 'import Regime2\n\n#print axioms Conjecture3.Regime2.regime2_narrow_hensel_strip_empty\n')
 print('ok', chunks)

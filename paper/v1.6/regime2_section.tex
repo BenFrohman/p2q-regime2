@@ -22,7 +22,7 @@ The theorem excludes only the \emph{narrow} part of the cubic regime, namely pri
 \end{remark}
 
 \begin{remark}[Lean status]
-Lean formalization of this theorem is under CI build in the private repository; kernel verification pending. The Lean statement is \texttt{Conjecture3.Regime2.\allowbreak regime2\_\allowbreak narrow\_\allowbreak hensel\_\allowbreak strip\_\allowbreak empty}, and its hypothesis \texttt{h\_strip} is $(r-p)^2 < 15p$.
+This theorem has been kernel-checked by a Lean~4 build in the private repository's CI (run 46764763350, commit \texttt{377282b}), with \texttt{\#print axioms} reporting only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The Lean statement is \texttt{Conjecture3.Regime2.\allowbreak regime2\_\allowbreak narrow\_\allowbreak hensel\_\allowbreak strip\_\allowbreak empty}, and its hypothesis \texttt{h\_strip} is $(r-p)^2 < 15p$.
 \end{remark}
 
 \begin{proof}

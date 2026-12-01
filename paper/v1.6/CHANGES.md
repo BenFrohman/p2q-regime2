@@ -9,7 +9,7 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
   The jump equations for `N = r^3 V` force `r^2 | L(p)` and `r > p`; the strip bound is a hypothesis, not derived.
 - Runge proof kept. The bound on `m` is now `1 <= m <= 44` (from `3d^2 + 2d < 45r`), which removes
   the case split on `r`; the finite check is over `44 x 4492 = 197,648` pairs. Survivors `(m, d, r, p) = (2, 2, 6, 4)` and `(4, 8, 49, 41)` are excluded (6 and 49 composite).
-- The sentence "formally verified in Lean 4" is replaced by: Lean formalization of this theorem is under CI build in the private repository; kernel verification pending.
+- The sentence "formally verified in Lean 4" is replaced by an exact CI reference: kernel-checked in private CI run 46764763350 (commit 377282b), standard axioms only. (Earlier drafts of this section said kernel verification pending; that was before the run finished.)
 - New remark: asymptotic balance of the coupled phi(V)/sigma(V) equations, labelled heuristic and reported by the author, not proved.
 - Master theorem replaced by a residual ledger: six boxes, weak 2-adic cores, and the wide cubic regime (open). Author's sweeps for (7,6), (7,7) and (7,8) (4,548,918 prefixes, 0 hits, max r-bound 1871291, 0 incomplete, 0 singular, 3413 s) are recorded as computationally exhausted, evidence only; the boxes stay in the residual until a Lean certificate is kernel-checked. Part II stays conditional on Hypothesis H / Hardy-Littlewood; Granville/abc does not close the strip. No Clay or full-resolution claim.
 

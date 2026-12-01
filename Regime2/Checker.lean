@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 import Regime2.Basic
+import Regime2.CheckerDefs
 
 /-!
 # Kernel-checkable finite checker for `1 ≤ d ≤ 4492` and its soundness
@@ -17,43 +18,9 @@ these are excluded in the main theorem from `Nat.Prime r.toNat`.
 
 namespace Conjecture3.Regime2
 
-/-- `Delta` written with multiplication only (proved equal to `Delta` below). -/
-def deltaFast (m d : ℤ) : ℤ :=
-  (3 * d * d + 2 * d) * (3 * d * d + 2 * d) - 4 * m * (d * d * d + d * d + 12)
-
 theorem deltaFast_eq (m d : ℤ) : deltaFast m d = Delta m d := by
   unfold deltaFast Delta
   ring
-
-/-- Fuelled Newton step for the integer square root (output re-checked, never trusted). -/
-def isqrtAux : ℕ → ℕ → ℕ → ℕ
-  | 0, _, x => x
-  | fuel + 1, n, x =>
-      let y := (x + n / x) / 2
-      if y < x then isqrtAux fuel n y else x
-
-/-- Root candidate test, given `rem = num % (2m)` and `r = num / (2m)`. `true` means: not an
-exact root, or `r - d ≤ 0`, or outside the strip, or `r ∈ {6, 49}`. -/
-def rootR (d rem r : ℤ) : Bool :=
-  decide (rem ≠ 0) || decide (r - d ≤ 0) || decide (15 * (r - d) ≤ d * d) ||
-    decide (r = 6) || decide (r = 49)
-
-def rootOK (m d num : ℤ) : Bool := rootR d (num % (2 * m)) (num / (2 * m))
-
-/-- Check with a proposed square root `S` of `deltaFast m d`. -/
-def checkWith (m d S : ℤ) : Bool :=
-  decide (0 ≤ S) && decide (S * S ≤ deltaFast m d) && decide (deltaFast m d < (S + 1) * (S + 1)) &&
-    (decide (S * S ≠ deltaFast m d) ||
-      (rootOK m d (3 * d * d + 2 * d + S) && rootOK m d (3 * d * d + 2 * d - S)))
-
-def checkPair (m d : ℤ) : Bool :=
-  decide (deltaFast m d < 0) ||
-    checkWith m d (isqrtAux 64 (deltaFast m d).toNat (3 * d * d + 2 * d + 1).toNat : ℤ)
-
-/-- `checkRange m lo n` checks `d = lo, …, lo + n - 1`. -/
-def checkRange (m lo : ℤ) : ℕ → Bool
-  | 0 => true
-  | n + 1 => checkPair m (lo + n) && checkRange m lo n
 
 theorem rootOK_sound (m d num r : ℤ) (hm : 1 ≤ m) (h : num = 2 * m * r)
     (hc : rootOK m d num = true) (h1 : 0 < r - d) (h2 : d ^ 2 < 15 * (r - d)) :
@@ -66,14 +33,14 @@ theorem rootOK_sound (m d num r : ℤ) (hm : 1 ≤ m) (h : num = 2 * m * r)
     exact Int.mul_ediv_cancel_left r (by omega)
   unfold rootOK at hc
   rw [hmod, hdiv] at hc
-  unfold rootR at hc
-  rw [decide_eq_false (show ¬ ((0 : ℤ) ≠ 0) from fun h0 => h0 rfl),
-    decide_eq_false (show ¬ (r - d ≤ 0) by omega),
-    decide_eq_false (show ¬ (15 * (r - d) ≤ d * d) by nlinarith)] at hc
-  simp only [Bool.false_or, Bool.or_eq_true, decide_eq_true_eq] at hc
-  first
-  | exact hc
-  | simpa using hc
+  have e0 : ¬ ((0 : ℤ) ≠ 0) := fun h0 => h0 rfl
+  have e1 : ¬ (r - d ≤ 0) := by omega
+  have e2 : ¬ (15 * (r - d) ≤ d * d) := by nlinarith
+  simp only [rootR, Bool.or_eq_true, decide_eq_true_eq] at hc
+  by_contra hne
+  push_neg at hne
+  obtain ⟨e3, e4⟩ := hne
+  tauto
 
 theorem checkWith_sound (m d S s : ℤ) (hc : checkWith m d S = true) (hs : s ^ 2 = Delta m d) :
     rootOK m d (3 * d * d + 2 * d + s) = true := by
@@ -93,7 +60,7 @@ theorem checkWith_sound (m d S s : ℤ) (hc : checkWith m d S = true) (hs : s ^ 
     push_neg at h
     have : (S + 1) * (S + 1) ≤ |s| * |s| := mul_self_le_mul_self (by linarith) h
     linarith
-  have hS : |s| = S := le_antisymm (by first | exact Int.lt_add_one_iff.mp hb | omega) ha
+  have hS : |s| = S := le_antisymm (Int.lt_add_one_iff.mp hb) ha
   have hsq : S * S = s ^ 2 := by rw [← hS, e]
   rcases h3 with hf | ⟨hr1, hr2⟩
   · exact absurd hsq hf

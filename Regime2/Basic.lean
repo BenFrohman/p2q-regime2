@@ -690,7 +690,7 @@ theorem ne_23 (d : ℤ) (hd : 4493 ≤ d) : Delta9 23 d ≠ Q 23 d ^ 2 := by
   unfold Delta9 Delta
   intro h
   -- Delta9 - Q^2 = 2*d^2 + (-10640)*d + (-27625); < 0 on [4493,5322], > 0 from 5323
-  rcases le_or_lt d 5322 with h1 | h1
+  rcases le_or_gt d 5322 with h1 | h1
   · have h2 : (0 : ℤ) ≤ 5322 - d := by linarith
     first
     | linarith [mul_nonneg h0 h2]
@@ -841,7 +841,7 @@ theorem ne_28 (d : ℤ) (hd : 4493 ≤ d) : Delta9 28 d ≠ Q 28 d ^ 2 := by
   unfold Delta9 Delta
   intro h
   -- Delta9 - Q^2 = 2*d^2 + (-19300)*d + (-49345); < 0 on [4493,9652], > 0 from 9653
-  rcases le_or_lt d 9652 with h1 | h1
+  rcases le_or_gt d 9652 with h1 | h1
   · have h2 : (0 : ℤ) ≤ 9652 - d := by linarith
     first
     | linarith [mul_nonneg h0 h2]
@@ -963,7 +963,7 @@ theorem ne_32 (d : ℤ) (hd : 4493 ≤ d) : Delta9 32 d ≠ Q 32 d ^ 2 := by
   unfold Delta9 Delta
   intro h
   -- Delta9 - Q^2 = 2*d^2 + (-28884)*d + (-75825); < 0 on [4493,14444], > 0 from 14445
-  rcases le_or_lt d 14444 with h1 | h1
+  rcases le_or_gt d 14444 with h1 | h1
   · have h2 : (0 : ℤ) ≤ 14444 - d := by linarith
     first
     | linarith [mul_nonneg h0 h2]
@@ -1056,7 +1056,7 @@ theorem ne_35 (d : ℤ) (hd : 4493 ≤ d) : Delta9 35 d ≠ Q 35 d ^ 2 := by
   unfold Delta9 Delta
   intro h
   -- Delta9 - Q^2 = 8*d^2 + (-37888)*d + (-102736); < 0 on [4493,4738], > 0 from 4739
-  rcases le_or_lt d 4738 with h1 | h1
+  rcases le_or_gt d 4738 with h1 | h1
   · have h2 : (0 : ℤ) ≤ 4738 - d := by linarith
     first
     | linarith [mul_nonneg h0 h2]
@@ -1120,7 +1120,7 @@ theorem ne_37 (d : ℤ) (hd : 4493 ≤ d) : Delta9 37 d ≠ Q 37 d ^ 2 := by
   unfold Delta9 Delta
   intro h
   -- Delta9 - Q^2 = 2*d^2 + (-44744)*d + (-124225); < 0 on [4493,22374], > 0 from 22375
-  rcases le_or_lt d 22374 with h1 | h1
+  rcases le_or_gt d 22374 with h1 | h1
   · have h2 : (0 : ℤ) ≤ 22374 - d := by linarith
     first
     | linarith [mul_nonneg h0 h2]
@@ -1242,7 +1242,7 @@ theorem ne_41 (d : ℤ) (hd : 4493 ≤ d) : Delta9 41 d ≠ Q 41 d ^ 2 := by
   unfold Delta9 Delta
   intro h
   -- Delta9 - Q^2 = 2*d^2 + (-60952)*d + (-178513); < 0 on [4493,30478], > 0 from 30479
-  rcases le_or_lt d 30478 with h1 | h1
+  rcases le_or_gt d 30478 with h1 | h1
   · have h2 : (0 : ℤ) ≤ 30478 - d := by linarith
     first
     | linarith [mul_nonneg h0 h2]
@@ -1306,7 +1306,7 @@ theorem ne_43 (d : ℤ) (hd : 4493 ≤ d) : Delta9 43 d ≠ Q 43 d ^ 2 := by
   unfold Delta9 Delta
   intro h
   -- Delta9 - Q^2 = 8*d^2 + (-70400)*d + (-212176); < 0 on [4493,8803], > 0 from 8804
-  rcases le_or_lt d 8803 with h1 | h1
+  rcases le_or_gt d 8803 with h1 | h1
   · have h2 : (0 : ℤ) ≤ 8803 - d := by linarith
     first
     | linarith [mul_nonneg h0 h2]
@@ -1341,7 +1341,7 @@ theorem ne_44 (d : ℤ) (hd : 4493 ≤ d) : Delta9 44 d ≠ Q 44 d ^ 2 := by
   unfold Delta9 Delta
   intro h
   -- Delta9 - Q^2 = 8*d^2 + (-75440)*d + (-230608); < 0 on [4493,9433], > 0 from 9434
-  rcases le_or_lt d 9433 with h1 | h1
+  rcases le_or_gt d 9433 with h1 | h1
   · have h2 : (0 : ℤ) ≤ 9433 - d := by linarith
     first
     | linarith [mul_nonneg h0 h2]

@@ -86,7 +86,7 @@ for m in range(1, 46):
         if R >= D0:
             assert A*D0*D0 + B*D0 + C < 0 and A*R*R + B*R + C < 0
             s.append(head + f'''  -- Delta9 - Q^2 = {A}*d^2 + ({B})*d + ({C}); < 0 on [{D0},{R}], > 0 from {R+1}
-  rcases le_or_lt d {R} with h1 | h1
+  rcases le_or_gt d {R} with h1 | h1
   · have h2 : (0 : ℤ) ≤ {R} - d := by linarith
     first
     | linarith [mul_nonneg h0 h2]
@@ -143,8 +143,55 @@ end Conjecture3.Regime2
 ''')
 w('Regime2/Basic.lean', ''.join(s))
 
+w('Regime2/CheckerDefs.lean', HDR + '''/-!
+# Finite checker (core Lean only, no imports)
+
+This file imports nothing, so `decide +kernel` on the certificates evaluates core `Int`/`Nat`
+operations only. Soundness is proved in `Regime2.Checker`.
+-/
+
+namespace Conjecture3.Regime2
+
+/-- `Delta` written with multiplication only (proved equal to `Delta` in `Regime2.Checker`). -/
+def deltaFast (m d : Int) : Int :=
+  (3 * d * d + 2 * d) * (3 * d * d + 2 * d) - 4 * m * (d * d * d + d * d + 12)
+
+/-- Fuelled Newton step for the integer square root (output re-checked, never trusted). -/
+def isqrtAux : Nat → Nat → Nat → Nat
+  | 0, _, x => x
+  | fuel + 1, n, x =>
+      let y := (x + n / x) / 2
+      if y < x then isqrtAux fuel n y else x
+
+/-- Root candidate test, given `rem = num % (2m)` and `r = num / (2m)`. `true` means: not an
+exact root, or `r - d ≤ 0`, or outside the strip, or `r ∈ {6, 49}`. -/
+def rootR (d rem r : Int) : Bool :=
+  decide (rem ≠ 0) || decide (r - d ≤ 0) || decide (15 * (r - d) ≤ d * d) ||
+    decide (r = 6) || decide (r = 49)
+
+def rootOK (m d num : Int) : Bool := rootR d (num % (2 * m)) (num / (2 * m))
+
+/-- Check with a proposed square root `S` of `deltaFast m d`. -/
+def checkWith (m d S : Int) : Bool :=
+  decide (0 ≤ S) && decide (S * S ≤ deltaFast m d) && decide (deltaFast m d < (S + 1) * (S + 1)) &&
+    (decide (S * S ≠ deltaFast m d) ||
+      (rootOK m d (3 * d * d + 2 * d + S) && rootOK m d (3 * d * d + 2 * d - S)))
+
+def checkPair (m d : Int) : Bool :=
+  decide (deltaFast m d < 0) ||
+    checkWith m d (isqrtAux 64 (deltaFast m d).toNat (3 * d * d + 2 * d + 1).toNat : Int)
+
+/-- `checkRange m lo n` checks `d = lo, …, lo + n - 1`. -/
+def checkRange (m lo : Int) : Nat → Bool
+  | 0 => true
+  | n + 1 => checkPair m (lo + n) && checkRange m lo n
+
+end Conjecture3.Regime2
+''')
+
 # ---------------- Checker.lean ----------------
 w('Regime2/Checker.lean', HDR + '''import Regime2.Basic
+import Regime2.CheckerDefs
 
 /-!
 # Kernel-checkable finite checker for `1 ≤ d ≤ 4492` and its soundness
@@ -158,43 +205,9 @@ these are excluded in the main theorem from `Nat.Prime r.toNat`.
 
 namespace Conjecture3.Regime2
 
-/-- `Delta` written with multiplication only (proved equal to `Delta` below). -/
-def deltaFast (m d : ℤ) : ℤ :=
-  (3 * d * d + 2 * d) * (3 * d * d + 2 * d) - 4 * m * (d * d * d + d * d + 12)
-
 theorem deltaFast_eq (m d : ℤ) : deltaFast m d = Delta m d := by
   unfold deltaFast Delta
   ring
-
-/-- Fuelled Newton step for the integer square root (output re-checked, never trusted). -/
-def isqrtAux : ℕ → ℕ → ℕ → ℕ
-  | 0, _, x => x
-  | fuel + 1, n, x =>
-      let y := (x + n / x) / 2
-      if y < x then isqrtAux fuel n y else x
-
-/-- Root candidate test, given `rem = num % (2m)` and `r = num / (2m)`. `true` means: not an
-exact root, or `r - d ≤ 0`, or outside the strip, or `r ∈ {6, 49}`. -/
-def rootR (d rem r : ℤ) : Bool :=
-  decide (rem ≠ 0) || decide (r - d ≤ 0) || decide (15 * (r - d) ≤ d * d) ||
-    decide (r = 6) || decide (r = 49)
-
-def rootOK (m d num : ℤ) : Bool := rootR d (num % (2 * m)) (num / (2 * m))
-
-/-- Check with a proposed square root `S` of `deltaFast m d`. -/
-def checkWith (m d S : ℤ) : Bool :=
-  decide (0 ≤ S) && decide (S * S ≤ deltaFast m d) && decide (deltaFast m d < (S + 1) * (S + 1)) &&
-    (decide (S * S ≠ deltaFast m d) ||
-      (rootOK m d (3 * d * d + 2 * d + S) && rootOK m d (3 * d * d + 2 * d - S)))
-
-def checkPair (m d : ℤ) : Bool :=
-  decide (deltaFast m d < 0) ||
-    checkWith m d (isqrtAux 64 (deltaFast m d).toNat (3 * d * d + 2 * d + 1).toNat : ℤ)
-
-/-- `checkRange m lo n` checks `d = lo, …, lo + n - 1`. -/
-def checkRange (m lo : ℤ) : ℕ → Bool
-  | 0 => true
-  | n + 1 => checkPair m (lo + n) && checkRange m lo n
 
 theorem rootOK_sound (m d num r : ℤ) (hm : 1 ≤ m) (h : num = 2 * m * r)
     (hc : rootOK m d num = true) (h1 : 0 < r - d) (h2 : d ^ 2 < 15 * (r - d)) :
@@ -207,14 +220,14 @@ theorem rootOK_sound (m d num r : ℤ) (hm : 1 ≤ m) (h : num = 2 * m * r)
     exact Int.mul_ediv_cancel_left r (by omega)
   unfold rootOK at hc
   rw [hmod, hdiv] at hc
-  unfold rootR at hc
-  rw [decide_eq_false (show ¬ ((0 : ℤ) ≠ 0) from fun h0 => h0 rfl),
-    decide_eq_false (show ¬ (r - d ≤ 0) by omega),
-    decide_eq_false (show ¬ (15 * (r - d) ≤ d * d) by nlinarith)] at hc
-  simp only [Bool.false_or, Bool.or_eq_true, decide_eq_true_eq] at hc
-  first
-  | exact hc
-  | simpa using hc
+  have e0 : ¬ ((0 : ℤ) ≠ 0) := fun h0 => h0 rfl
+  have e1 : ¬ (r - d ≤ 0) := by omega
+  have e2 : ¬ (15 * (r - d) ≤ d * d) := by nlinarith
+  simp only [rootR, Bool.or_eq_true, decide_eq_true_eq] at hc
+  by_contra hne
+  push_neg at hne
+  obtain ⟨e3, e4⟩ := hne
+  tauto
 
 theorem checkWith_sound (m d S s : ℤ) (hc : checkWith m d S = true) (hs : s ^ 2 = Delta m d) :
     rootOK m d (3 * d * d + 2 * d + s) = true := by
@@ -234,7 +247,7 @@ theorem checkWith_sound (m d S s : ℤ) (hc : checkWith m d S = true) (hs : s ^ 
     push_neg at h
     have : (S + 1) * (S + 1) ≤ |s| * |s| := mul_self_le_mul_self (by linarith) h
     linarith
-  have hS : |s| = S := le_antisymm (by first | exact Int.lt_add_one_iff.mp hb | omega) ha
+  have hS : |s| = S := le_antisymm (Int.lt_add_one_iff.mp hb) ha
   have hsq : S * S = s ^ 2 := by rw [← hS, e]
   rcases h3 with hf | ⟨hr1, hr2⟩
   · exact absurd hsq hf
@@ -277,7 +290,7 @@ end Conjecture3.Regime2
 ''')
 
 # ---------------- Certs ----------------
-CH = 562
+CH = 281
 chunks = []
 lo = 1
 while lo <= 4492:
@@ -286,7 +299,7 @@ while lo <= 4492:
 assert sum(l for _, l in chunks) == 4492
 groups = [range(1, 12), range(12, 23), range(23, 34), range(34, 45)]
 for gi, g in enumerate(groups):
-    c = [HDR, f'''import Regime2.Checker
+    c = [HDR, f'''import Regime2.CheckerDefs
 
 /-! # Finite certificates, m = {g.start}..{g.stop-1} (kernel evaluation via `decide +kernel`) -/
 
@@ -295,19 +308,24 @@ namespace Conjecture3.Regime2
 ''']
     for m in g:
         for k, (lo, ln) in enumerate(chunks):
-            c.append(f'set_option maxHeartbeats 4000000 in\ntheorem cert_{m}_{k} : checkRange {m} {lo} {ln} = true := by decide +kernel\n')
-        c.append(f'\ntheorem pairs_{m} (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair {m} d = true := by\n')
-        for k, (lo, ln) in enumerate(chunks):
-            if k < len(chunks) - 1:
-                c.append(f'  rcases lt_or_le d {lo+ln} with h | h\n  · exact of_cert cert_{m}_{k} d (by omega) (by omega)\n')
-            else:
-                c.append(f'  exact of_cert cert_{m}_{k} d (by omega) (by omega)\n')
+            c.append(f'theorem cert_{m}_{k} : checkRange {m} {lo} {ln} = true := by decide +kernel\n')
         c.append('\n')
     c.append('end Conjecture3.Regime2\n')
     w(f'Regime2/Certs{gi+1}.lean', ''.join(c))
 
+pairs = []
+for m in range(1, 45):
+    pairs.append(f'theorem pairs_{m} (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair {m} d = true := by\n')
+    for k, (lo, ln) in enumerate(chunks):
+        if k < len(chunks) - 1:
+            pairs.append(f'  rcases lt_or_ge d {lo+ln} with h | h\n  · exact of_cert cert_{m}_{k} d (by omega) (by omega)\n')
+        else:
+            pairs.append(f'  exact of_cert cert_{m}_{k} d (by omega) (by omega)\n')
+    pairs.append('\n')
+pairs_txt = ''.join(pairs)
 plist = ', '.join(f'pairs_{m} d h1 h2' for m in range(1, 45))
-w('Regime2/Main.lean', HDR + f'''import Regime2.Certs1
+w('Regime2/Main.lean', HDR + f'''import Regime2.Checker
+import Regime2.Certs1
 import Regime2.Certs2
 import Regime2.Certs3
 import Regime2.Certs4
@@ -323,7 +341,7 @@ for `d ≤ 4492` the kernel-checked certificates leave only `r ∈ {{6, 49}}`, b
 
 namespace Conjecture3.Regime2
 
-theorem allPairs (m d : ℤ) (hm1 : 1 ≤ m) (hm2 : m ≤ 44) (h1 : 1 ≤ d) (h2 : d ≤ 4492) :
+{pairs_txt}theorem allPairs (m d : ℤ) (hm1 : 1 ≤ m) (hm2 : m ≤ 44) (h1 : 1 ≤ d) (h2 : d ≤ 4492) :
     checkPair m d = true := by
   interval_cases m
   exacts [{plist}]
@@ -379,7 +397,7 @@ theorem regime2_narrow_hensel_strip_empty (p r : ℤ)
     unfold Delta
     rw [hs_def]
     linear_combination (4 * m) * hmr
-  rcases le_or_lt 4493 d with hbig | hsmall
+  rcases le_or_gt 4493 d with hbig | hsmall
   · -- Runge squeeze
     obtain ⟨h1, h2, h3⟩ := delta9_not_sq_large m d hm1 (by omega) hbig
     have hD : Delta9 m d = (3 * |s|) ^ 2 := by
@@ -404,6 +422,6 @@ theorem regime2_narrow_hensel_strip_empty (p r : ℤ)
 
 end Conjecture3.Regime2
 ''')
-w('Regime2.lean', HDR + 'import Regime2.Basic\nimport Regime2.Checker\nimport Regime2.Certs1\nimport Regime2.Certs2\nimport Regime2.Certs3\nimport Regime2.Certs4\nimport Regime2.Main\n')
+w('Regime2.lean', HDR + 'import Regime2.Basic\nimport Regime2.CheckerDefs\nimport Regime2.Checker\nimport Regime2.Certs1\nimport Regime2.Certs2\nimport Regime2.Certs3\nimport Regime2.Certs4\nimport Regime2.Main\n')
 w('Axioms.lean', HDR + 'import Regime2\n\n#print axioms Conjecture3.Regime2.regime2_narrow_hensel_strip_empty\n')
 print('ok', chunks)

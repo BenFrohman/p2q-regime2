@@ -3,6 +3,7 @@ Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
+import Regime2.Checker
 import Regime2.Certs1
 import Regime2.Certs2
 import Regime2.Certs3
@@ -18,6 +19,1458 @@ for `d ≤ 4492` the kernel-checked certificates leave only `r ∈ {6, 49}`, bot
 -/
 
 namespace Conjecture3.Regime2
+
+theorem pairs_1 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 1 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_1_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_1_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_1_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_1_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_1_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_1_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_1_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_1_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_1_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_1_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_1_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_1_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_1_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_1_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_1_14 d (by omega) (by omega)
+  exact of_cert cert_1_15 d (by omega) (by omega)
+
+theorem pairs_2 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 2 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_2_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_2_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_2_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_2_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_2_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_2_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_2_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_2_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_2_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_2_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_2_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_2_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_2_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_2_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_2_14 d (by omega) (by omega)
+  exact of_cert cert_2_15 d (by omega) (by omega)
+
+theorem pairs_3 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 3 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_3_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_3_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_3_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_3_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_3_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_3_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_3_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_3_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_3_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_3_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_3_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_3_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_3_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_3_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_3_14 d (by omega) (by omega)
+  exact of_cert cert_3_15 d (by omega) (by omega)
+
+theorem pairs_4 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 4 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_4_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_4_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_4_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_4_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_4_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_4_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_4_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_4_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_4_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_4_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_4_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_4_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_4_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_4_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_4_14 d (by omega) (by omega)
+  exact of_cert cert_4_15 d (by omega) (by omega)
+
+theorem pairs_5 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 5 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_5_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_5_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_5_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_5_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_5_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_5_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_5_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_5_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_5_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_5_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_5_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_5_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_5_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_5_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_5_14 d (by omega) (by omega)
+  exact of_cert cert_5_15 d (by omega) (by omega)
+
+theorem pairs_6 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 6 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_6_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_6_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_6_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_6_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_6_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_6_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_6_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_6_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_6_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_6_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_6_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_6_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_6_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_6_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_6_14 d (by omega) (by omega)
+  exact of_cert cert_6_15 d (by omega) (by omega)
+
+theorem pairs_7 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 7 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_7_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_7_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_7_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_7_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_7_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_7_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_7_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_7_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_7_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_7_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_7_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_7_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_7_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_7_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_7_14 d (by omega) (by omega)
+  exact of_cert cert_7_15 d (by omega) (by omega)
+
+theorem pairs_8 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 8 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_8_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_8_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_8_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_8_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_8_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_8_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_8_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_8_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_8_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_8_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_8_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_8_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_8_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_8_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_8_14 d (by omega) (by omega)
+  exact of_cert cert_8_15 d (by omega) (by omega)
+
+theorem pairs_9 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 9 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_9_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_9_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_9_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_9_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_9_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_9_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_9_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_9_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_9_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_9_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_9_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_9_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_9_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_9_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_9_14 d (by omega) (by omega)
+  exact of_cert cert_9_15 d (by omega) (by omega)
+
+theorem pairs_10 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 10 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_10_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_10_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_10_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_10_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_10_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_10_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_10_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_10_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_10_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_10_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_10_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_10_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_10_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_10_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_10_14 d (by omega) (by omega)
+  exact of_cert cert_10_15 d (by omega) (by omega)
+
+theorem pairs_11 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 11 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_11_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_11_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_11_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_11_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_11_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_11_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_11_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_11_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_11_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_11_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_11_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_11_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_11_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_11_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_11_14 d (by omega) (by omega)
+  exact of_cert cert_11_15 d (by omega) (by omega)
+
+theorem pairs_12 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 12 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_12_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_12_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_12_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_12_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_12_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_12_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_12_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_12_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_12_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_12_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_12_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_12_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_12_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_12_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_12_14 d (by omega) (by omega)
+  exact of_cert cert_12_15 d (by omega) (by omega)
+
+theorem pairs_13 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 13 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_13_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_13_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_13_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_13_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_13_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_13_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_13_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_13_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_13_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_13_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_13_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_13_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_13_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_13_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_13_14 d (by omega) (by omega)
+  exact of_cert cert_13_15 d (by omega) (by omega)
+
+theorem pairs_14 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 14 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_14_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_14_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_14_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_14_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_14_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_14_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_14_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_14_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_14_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_14_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_14_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_14_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_14_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_14_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_14_14 d (by omega) (by omega)
+  exact of_cert cert_14_15 d (by omega) (by omega)
+
+theorem pairs_15 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 15 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_15_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_15_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_15_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_15_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_15_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_15_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_15_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_15_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_15_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_15_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_15_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_15_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_15_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_15_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_15_14 d (by omega) (by omega)
+  exact of_cert cert_15_15 d (by omega) (by omega)
+
+theorem pairs_16 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 16 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_16_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_16_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_16_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_16_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_16_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_16_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_16_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_16_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_16_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_16_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_16_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_16_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_16_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_16_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_16_14 d (by omega) (by omega)
+  exact of_cert cert_16_15 d (by omega) (by omega)
+
+theorem pairs_17 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 17 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_17_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_17_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_17_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_17_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_17_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_17_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_17_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_17_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_17_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_17_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_17_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_17_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_17_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_17_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_17_14 d (by omega) (by omega)
+  exact of_cert cert_17_15 d (by omega) (by omega)
+
+theorem pairs_18 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 18 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_18_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_18_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_18_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_18_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_18_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_18_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_18_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_18_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_18_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_18_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_18_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_18_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_18_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_18_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_18_14 d (by omega) (by omega)
+  exact of_cert cert_18_15 d (by omega) (by omega)
+
+theorem pairs_19 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 19 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_19_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_19_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_19_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_19_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_19_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_19_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_19_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_19_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_19_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_19_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_19_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_19_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_19_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_19_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_19_14 d (by omega) (by omega)
+  exact of_cert cert_19_15 d (by omega) (by omega)
+
+theorem pairs_20 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 20 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_20_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_20_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_20_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_20_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_20_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_20_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_20_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_20_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_20_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_20_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_20_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_20_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_20_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_20_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_20_14 d (by omega) (by omega)
+  exact of_cert cert_20_15 d (by omega) (by omega)
+
+theorem pairs_21 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 21 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_21_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_21_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_21_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_21_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_21_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_21_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_21_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_21_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_21_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_21_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_21_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_21_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_21_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_21_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_21_14 d (by omega) (by omega)
+  exact of_cert cert_21_15 d (by omega) (by omega)
+
+theorem pairs_22 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 22 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_22_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_22_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_22_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_22_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_22_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_22_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_22_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_22_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_22_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_22_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_22_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_22_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_22_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_22_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_22_14 d (by omega) (by omega)
+  exact of_cert cert_22_15 d (by omega) (by omega)
+
+theorem pairs_23 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 23 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_23_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_23_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_23_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_23_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_23_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_23_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_23_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_23_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_23_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_23_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_23_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_23_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_23_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_23_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_23_14 d (by omega) (by omega)
+  exact of_cert cert_23_15 d (by omega) (by omega)
+
+theorem pairs_24 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 24 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_24_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_24_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_24_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_24_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_24_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_24_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_24_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_24_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_24_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_24_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_24_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_24_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_24_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_24_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_24_14 d (by omega) (by omega)
+  exact of_cert cert_24_15 d (by omega) (by omega)
+
+theorem pairs_25 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 25 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_25_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_25_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_25_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_25_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_25_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_25_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_25_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_25_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_25_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_25_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_25_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_25_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_25_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_25_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_25_14 d (by omega) (by omega)
+  exact of_cert cert_25_15 d (by omega) (by omega)
+
+theorem pairs_26 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 26 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_26_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_26_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_26_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_26_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_26_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_26_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_26_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_26_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_26_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_26_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_26_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_26_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_26_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_26_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_26_14 d (by omega) (by omega)
+  exact of_cert cert_26_15 d (by omega) (by omega)
+
+theorem pairs_27 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 27 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_27_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_27_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_27_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_27_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_27_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_27_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_27_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_27_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_27_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_27_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_27_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_27_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_27_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_27_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_27_14 d (by omega) (by omega)
+  exact of_cert cert_27_15 d (by omega) (by omega)
+
+theorem pairs_28 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 28 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_28_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_28_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_28_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_28_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_28_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_28_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_28_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_28_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_28_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_28_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_28_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_28_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_28_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_28_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_28_14 d (by omega) (by omega)
+  exact of_cert cert_28_15 d (by omega) (by omega)
+
+theorem pairs_29 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 29 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_29_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_29_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_29_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_29_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_29_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_29_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_29_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_29_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_29_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_29_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_29_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_29_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_29_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_29_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_29_14 d (by omega) (by omega)
+  exact of_cert cert_29_15 d (by omega) (by omega)
+
+theorem pairs_30 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 30 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_30_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_30_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_30_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_30_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_30_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_30_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_30_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_30_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_30_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_30_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_30_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_30_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_30_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_30_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_30_14 d (by omega) (by omega)
+  exact of_cert cert_30_15 d (by omega) (by omega)
+
+theorem pairs_31 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 31 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_31_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_31_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_31_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_31_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_31_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_31_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_31_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_31_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_31_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_31_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_31_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_31_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_31_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_31_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_31_14 d (by omega) (by omega)
+  exact of_cert cert_31_15 d (by omega) (by omega)
+
+theorem pairs_32 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 32 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_32_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_32_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_32_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_32_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_32_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_32_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_32_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_32_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_32_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_32_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_32_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_32_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_32_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_32_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_32_14 d (by omega) (by omega)
+  exact of_cert cert_32_15 d (by omega) (by omega)
+
+theorem pairs_33 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 33 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_33_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_33_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_33_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_33_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_33_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_33_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_33_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_33_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_33_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_33_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_33_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_33_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_33_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_33_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_33_14 d (by omega) (by omega)
+  exact of_cert cert_33_15 d (by omega) (by omega)
+
+theorem pairs_34 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 34 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_34_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_34_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_34_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_34_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_34_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_34_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_34_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_34_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_34_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_34_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_34_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_34_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_34_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_34_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_34_14 d (by omega) (by omega)
+  exact of_cert cert_34_15 d (by omega) (by omega)
+
+theorem pairs_35 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 35 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_35_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_35_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_35_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_35_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_35_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_35_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_35_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_35_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_35_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_35_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_35_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_35_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_35_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_35_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_35_14 d (by omega) (by omega)
+  exact of_cert cert_35_15 d (by omega) (by omega)
+
+theorem pairs_36 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 36 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_36_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_36_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_36_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_36_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_36_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_36_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_36_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_36_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_36_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_36_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_36_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_36_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_36_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_36_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_36_14 d (by omega) (by omega)
+  exact of_cert cert_36_15 d (by omega) (by omega)
+
+theorem pairs_37 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 37 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_37_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_37_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_37_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_37_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_37_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_37_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_37_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_37_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_37_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_37_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_37_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_37_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_37_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_37_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_37_14 d (by omega) (by omega)
+  exact of_cert cert_37_15 d (by omega) (by omega)
+
+theorem pairs_38 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 38 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_38_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_38_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_38_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_38_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_38_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_38_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_38_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_38_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_38_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_38_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_38_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_38_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_38_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_38_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_38_14 d (by omega) (by omega)
+  exact of_cert cert_38_15 d (by omega) (by omega)
+
+theorem pairs_39 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 39 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_39_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_39_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_39_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_39_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_39_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_39_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_39_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_39_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_39_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_39_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_39_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_39_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_39_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_39_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_39_14 d (by omega) (by omega)
+  exact of_cert cert_39_15 d (by omega) (by omega)
+
+theorem pairs_40 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 40 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_40_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_40_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_40_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_40_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_40_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_40_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_40_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_40_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_40_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_40_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_40_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_40_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_40_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_40_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_40_14 d (by omega) (by omega)
+  exact of_cert cert_40_15 d (by omega) (by omega)
+
+theorem pairs_41 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 41 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_41_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_41_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_41_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_41_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_41_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_41_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_41_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_41_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_41_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_41_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_41_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_41_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_41_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_41_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_41_14 d (by omega) (by omega)
+  exact of_cert cert_41_15 d (by omega) (by omega)
+
+theorem pairs_42 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 42 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_42_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_42_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_42_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_42_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_42_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_42_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_42_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_42_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_42_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_42_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_42_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_42_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_42_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_42_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_42_14 d (by omega) (by omega)
+  exact of_cert cert_42_15 d (by omega) (by omega)
+
+theorem pairs_43 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 43 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_43_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_43_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_43_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_43_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_43_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_43_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_43_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_43_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_43_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_43_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_43_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_43_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_43_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_43_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_43_14 d (by omega) (by omega)
+  exact of_cert cert_43_15 d (by omega) (by omega)
+
+theorem pairs_44 (d : ℤ) (h1 : 1 ≤ d) (h2 : d ≤ 4492) : checkPair 44 d = true := by
+  rcases lt_or_ge d 282 with h | h
+  · exact of_cert cert_44_0 d (by omega) (by omega)
+  rcases lt_or_ge d 563 with h | h
+  · exact of_cert cert_44_1 d (by omega) (by omega)
+  rcases lt_or_ge d 844 with h | h
+  · exact of_cert cert_44_2 d (by omega) (by omega)
+  rcases lt_or_ge d 1125 with h | h
+  · exact of_cert cert_44_3 d (by omega) (by omega)
+  rcases lt_or_ge d 1406 with h | h
+  · exact of_cert cert_44_4 d (by omega) (by omega)
+  rcases lt_or_ge d 1687 with h | h
+  · exact of_cert cert_44_5 d (by omega) (by omega)
+  rcases lt_or_ge d 1968 with h | h
+  · exact of_cert cert_44_6 d (by omega) (by omega)
+  rcases lt_or_ge d 2249 with h | h
+  · exact of_cert cert_44_7 d (by omega) (by omega)
+  rcases lt_or_ge d 2530 with h | h
+  · exact of_cert cert_44_8 d (by omega) (by omega)
+  rcases lt_or_ge d 2811 with h | h
+  · exact of_cert cert_44_9 d (by omega) (by omega)
+  rcases lt_or_ge d 3092 with h | h
+  · exact of_cert cert_44_10 d (by omega) (by omega)
+  rcases lt_or_ge d 3373 with h | h
+  · exact of_cert cert_44_11 d (by omega) (by omega)
+  rcases lt_or_ge d 3654 with h | h
+  · exact of_cert cert_44_12 d (by omega) (by omega)
+  rcases lt_or_ge d 3935 with h | h
+  · exact of_cert cert_44_13 d (by omega) (by omega)
+  rcases lt_or_ge d 4216 with h | h
+  · exact of_cert cert_44_14 d (by omega) (by omega)
+  exact of_cert cert_44_15 d (by omega) (by omega)
 
 theorem allPairs (m d : ℤ) (hm1 : 1 ≤ m) (hm2 : m ≤ 44) (h1 : 1 ≤ d) (h2 : d ≤ 4492) :
     checkPair m d = true := by
@@ -75,7 +1528,7 @@ theorem regime2_narrow_hensel_strip_empty (p r : ℤ)
     unfold Delta
     rw [hs_def]
     linear_combination (4 * m) * hmr
-  rcases le_or_lt 4493 d with hbig | hsmall
+  rcases le_or_gt 4493 d with hbig | hsmall
   · -- Runge squeeze
     obtain ⟨h1, h2, h3⟩ := delta9_not_sq_large m d hm1 (by omega) hbig
     have hD : Delta9 m d = (3 * |s|) ^ 2 := by

@@ -50,8 +50,7 @@ instance (p q d : ℕ) : Decidable (isDivisorForm p q d) := by
 def sixContrib (p q d : ℕ) : ℕ := if isDivisorForm p q d then d else 0
 
 theorem mem_sixDivisors_iff {p q d : ℕ} : d ∈ sixDivisors p q ↔ isDivisorForm p q d := by
-  simp only [sixDivisors, isDivisorForm, List.mem_cons, List.mem_singleton, List.not_mem_nil,
-    or_false]
+  simp only [sixDivisors, isDivisorForm, List.mem_cons, List.mem_singleton]
 
 section Primes
 
@@ -90,14 +89,14 @@ theorem sixDivisors_nodup (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
     exact hpq (Nat.eq_of_mul_eq_mul_left (by omega) h)
   unfold sixDivisors
   refine List.nodup_cons.2 ⟨?_, List.nodup_cons.2 ⟨?_, List.nodup_cons.2 ⟨?_,
-    List.nodup_cons.2 ⟨?_, List.nodup_cons.2 ⟨?_, List.nodup_singleton _⟩⟩⟩⟩⟩⟩ <;>
-    simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false, not_or] <;>
-    (repeat' constructor) <;>
-    first
-      | omega
-      | exact hpq
-      | exact hp2q
-      | exact hp2pq
+    List.nodup_cons.2 ⟨?_, List.nodup_cons.2 ⟨?_, List.nodup_singleton _⟩⟩⟩⟩⟩
+  all_goals simp only [List.mem_cons, List.mem_singleton, List.not_mem_nil, or_false, not_or]
+  all_goals repeat' constructor
+  all_goals first
+    | omega
+    | exact hpq
+    | exact hp2q
+    | exact hp2pq
 
 /-- `isDivisorForm`: the divisors of `p²q` are exactly `1, p, p², q, pq, p²q`. -/
 theorem dvd_iff_isDivisorForm (hp : p.Prime) (hq : q.Prime) {d : ℕ} :

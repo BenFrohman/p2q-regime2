@@ -4,7 +4,7 @@ In the v1.5 residual reduction, potential counterexamples of the form $N = r^3 V
 \[
 L(p) = p^3 - p^2 - 12 .
 \]
-For $N = r^3 V = p^2 q + 12$ with the totient jump $\varphi(N) = \varphi(p^2 q) + 12$, the divisibility $r^2 \mid L(p)$ follows (Lean: \texttt{r3V\_forces\_r\_sq\_dvd\_L}; kernel verification pending), and the reduction of v1.5 gives $r > p$. The further bound
+For $N = r^3 V = p^2 q + 12$ with the totient jump $\varphi(N) = \varphi(p^2 q) + 12$, the divisibility $r^2 \mid L(p)$ follows (Lean: \texttt{r3V\_forces\_r\_sq\_dvd\_L}, kernel-checked in the private repository's CI with standard axioms only), and the reduction of v1.5 gives $r > p$. The further bound
 \begin{equation}\label{eq:strip}
 (r-p)^2 < 15p \qquad (\text{equivalently } 0 < r-p < \sqrt{15p}\,)
 \end{equation}
@@ -99,7 +99,7 @@ Let $N = r^3 V = p^2 q + 12$ ($p \ne q$ primes, $\gcd(r, V) = 1$) with $V = w_1 
     B_2 &= 2p^4 r^3 + p^4 r + p^4 - 2p^3 r^2 - p^3 r - p^3 - 2p^2 r^6 + p^2 r^3 + p^2 r^2\\
         &\quad - 24 p r^3 - 12 p r - 12 p - 12 r^3 + 12 r^2 .
     \end{align*}
-    (Lean: \texttt{r3V\_exact\_e1\_balance}, \texttt{r3V\_exact\_e2\_balance}; kernel verification pending.)
+    (Lean: \texttt{r3V\_exact\_e1\_balance}, \texttt{r3V\_exact\_e2\_balance}, kernel-checked in the private repository's CI with standard axioms only.)
     \item[(ii)] (\emph{expansions}) For $1 \le \delta \le p$ and $p \to \infty$, expanding (i) gives
     \[
     \frac{e_2}{V} = \frac{\delta}{p^2} + O\!\left(\frac{\delta^2 + 1}{p^3}\right) - \frac{1 + O((\delta+1)/p)}{V},

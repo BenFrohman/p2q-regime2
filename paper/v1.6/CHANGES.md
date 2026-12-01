@@ -20,3 +20,5 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 - Removed the corollary on `∑ 1/w < √15 p^{-3/2}` and the phrase "verified in Lean 4" / "unconditionally closed".
 - Added Corollary: an `r^3 V` counterexample lies in the wide regime `(r-p)^2 ≥ 15p`.
 - `(71,6)`: reported by the author, no statistics supplied; not recorded as evidence.
+
+- Lean status remark now reads: kernel-checked in Lean 4 (commit 377282b, CI run 46764763350, standard axioms only), under the strip hypothesis `(r-p)^2 < 15p`; the equivalence with `0 < r-p < sqrt(15p)` is not Lean-locked.

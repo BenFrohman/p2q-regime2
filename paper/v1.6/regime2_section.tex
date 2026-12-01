@@ -22,7 +22,7 @@ The theorem excludes only the \emph{narrow} part of the cubic regime, namely pri
 \end{remark}
 
 \begin{remark}[Lean status]
-This theorem has been kernel-checked by a Lean~4 build in the private repository's CI (run 46764763350, commit \texttt{377282b}), with \texttt{\#print axioms} reporting only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The Lean statement is \texttt{Conjecture3.Regime2.\allowbreak regime2\_\allowbreak narrow\_\allowbreak hensel\_\allowbreak strip\_\allowbreak empty}, and its hypothesis \texttt{h\_strip} is $(r-p)^2 < 15p$.
+Theorem~\ref{thm:regime2-empty}, under the narrow-strip hypothesis, is kernel-checked in Lean~4 (commit \texttt{377282b}, CI run 46764763350, standard axioms only: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; no \texttt{sorry}). The Lean statement is \texttt{Conjecture3.Regime2.\allowbreak regime2\_\allowbreak narrow\_\allowbreak hensel\_\allowbreak strip\_\allowbreak empty}; its hypothesis \texttt{h\_strip} is $(r-p)^2 < 15p$, together with $p < r$ and $r^2 \mid L(p)$. The equivalence of $(r-p)^2 < 15p$ with $0 < r - p < \sqrt{15p}$ for $p < r$ is elementary, but it is not itself locked in Lean. The result is conditional on the strip hypothesis and does not address the wide regime.
 \end{remark}
 
 \begin{proof}

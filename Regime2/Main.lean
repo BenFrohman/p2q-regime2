@@ -1581,14 +1581,10 @@ theorem regime2_narrow_hensel_strip_empty (p r : ℤ)
     have hc := allPairs m d hm1 hm44 hd1 (by omega)
     rcases checkPair_sound m d s r hm1 hs_sq h_num1 hc (by omega) h_strip with h6 | h49
     · subst h6
-      first
-      | exact absurd hr (by norm_num)
-      | exact absurd hr (by decide)
-      | (rw [show Int.toNat 6 = 6 from rfl] at hr; norm_num at hr)
+      change Nat.Prime 6 at hr
+      norm_num at hr
     · subst h49
-      first
-      | exact absurd hr (by norm_num)
-      | exact absurd hr (by decide)
-      | (rw [show Int.toNat 49 = 49 from rfl] at hr; norm_num at hr)
+      change Nat.Prime 49 at hr
+      norm_num at hr
 
 end Conjecture3.Regime2

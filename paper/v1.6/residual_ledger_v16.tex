@@ -1,0 +1,56 @@
+\section{The v1.6 Residual Ledger and Master Theorem}\label{sec:ledger}
+
+This section records what the reduction proves and what it leaves open. Theorem~\ref{thm:regime2-empty} is conditional on the narrow-strip hypothesis \eqref{eq:strip}, and the wide cubic regime below is open. Nothing in this section is a resolution of Conjecture~3.
+
+\begin{theorem}[v1.6 reduction ledger and conditional closure]\label{thm:master-v16}
+Let $N$ be a putative counterexample to Conjecture~3.
+\begin{enumerate}
+    \item[\textbf{(I)}] \textbf{Residual of the reduction.} Every counterexample $N$ lies in one of the following residual cases.
+    \begin{enumerate}
+        \item[(a)] \emph{The six finite square-free reciprocal boxes:} $N = p^2 q\, r_1 \cdots r_{k-2}$ square-free apart from $p^2$, with
+        \[
+        (p, k) \in \bigl\{(7, 6),\, (7, 7),\, (7, 8),\, (7, 9),\, (71, 6),\, (71, 7)\bigr\},
+        \]
+        where $p^2 q + 12$ splits into $k$ distinct primes satisfying the jump equations within the greedy reciprocal box. These boxes are \textbf{open}. Their computational status is recorded below as evidence only.
+        \item[(b)] \emph{The weak $2$-adic valuation cores (Theorem~E):} configurations $N = r^2 V$ ($m \in \{3, 4\}$) or $N = r_1^2 r_2^2 V$ ($m \in \{1, 2, 3, 4\}$) with $v_2(\sigma(r^2)) = 0$ and $r_1 r_2 \mid L(p)$. These are \textbf{open}.
+        \item[(c)] \emph{The wide cubic regime:} $N = r^3 V$ with
+        \[
+        (r - p)^2 \ge 15p \qquad \text{and} \qquad r^2 \mid L(p) = p^3 - p^2 - 12 .
+        \]
+        This regime is \textbf{explicitly open}. The jump equations for $N = r^3 V$ force $r^2 \mid L(p)$ and $r > p$ unconditionally, but they do not force $(r-p)^2 < 15p$. Theorem~\ref{thm:regime2-empty} removes only the narrow strip $(r-p)^2 < 15p$, and only as stated there; Corollary~\ref{cor:outside-strip} records that a counterexample of this shape must lie in the wide regime.
+    \end{enumerate}
+    \item[\textbf{(II)}] \textbf{Conditional closure.} Assume Schinzel's Hypothesis~H and the quantitative Hardy--Littlewood prime $k$-tuples conjecture. Every residual branch in \textup{(a)}, \textup{(b)} and \textup{(c)} then reduces to simultaneous prime values of coupled irreducible polynomials $L_1(q), \dots, L_k(q)$ with fixed congruence constraints. Any closure obtained this way is conditional on these hypotheses.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Status of the residual}
+\begin{center}
+\begin{tabular}{p{4.3cm}p{9.2cm}}
+\hline
+Item & Status \\
+\hline
+Narrow cubic strip, $(r-p)^2 < 15p$ & Empty under the narrow-strip hypothesis (Theorem~\ref{thm:regime2-empty}); Lean formalization under CI build in the private repository, kernel verification pending. \\
+Wide cubic regime, $(r-p)^2 \ge 15p$, $r^2 \mid L(p)$ & Open. The strip bound is assumed, not derived. \\
+Six reciprocal boxes $(p,k)$ & Open. Computational sweeps only (below); $(7,6)$, $(7,7)$, $(7,8)$ computationally exhausted (author's sweeps; evidence, not a kernel proof); $(71,6)$ reported by the author as exhausted, statistics not supplied; $(7,9)$ and $(71,7)$ not swept. Each box stays in the residual until a Lean certificate is kernel-checked. \\
+Weak $2$-adic cores & Open. \\
+Part II (Hypothesis~H / Hardy--Littlewood) & Conditional. \\
+Granville / $abc$ & Conditional; does not close the strip. \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Computational evidence (not proof)}
+Exhaustive prefix sweeps of the reciprocal boxes, run locally by the author, gave the following. Each box is recorded as \emph{computationally exhausted (author's sweep; evidence, not a kernel proof)}.
+\begin{itemize}
+    \item $(p,k) = (7,6)$: $6871$ prefixes checked, $0$ hits, $0$ incomplete (time $0.066$\,s);
+    \item $(p,k) = (7,7)$: $170347$ prefixes checked, $0$ hits, $0$ incomplete (time $2.314$\,s);
+    \item $(p,k) = (7,8)$: $4548918$ prefixes checked, $0$ hits, maximal $r$-bound $1871291$, $0$ incomplete, $0$ singular (time $3413$\,s, exit status $0$).
+\end{itemize}
+These are computational evidence only, not kernel-checked proofs. The boxes $(7,6)$, $(7,7)$ and $(7,8)$ stay in the residual until a Lean certificate for each is kernel-checked. For $(p,k) = (71,6)$ the author reports a zero-hit exhaustion, but no sweep statistics have been supplied, so it is not recorded here as evidence. The boxes $(7,9)$ and $(71,7)$ have not been swept. The wide cubic regime of item~(c) remains open.
+
+\subsection*{Conditional and non-claims}
+\begin{itemize}
+    \item Part~II is conditional on Schinzel's Hypothesis~H and the Hardy--Littlewood conjecture.
+    \item Granville's $abc$-based route is conditional and does not close the strip.
+    \item No claim is made about any Clay Millennium problem, and no full resolution of Conjecture~3 is claimed. The residual remains open.
+\end{itemize}

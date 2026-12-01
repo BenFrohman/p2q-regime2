@@ -15,7 +15,7 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 
 ## Update after audit of the t823u materials
 
-- Added Proposition `prop:r3V-symmetric-balance` with the exact cleared-denominator identities (Lean: `SymmetricBalance/Identities.lean`, branch `lean-symmetric-balance`; kernel verification pending) and expansions labelled as not formalized. The earlier `e_1/V ≈ 1/(2p^2)` and `(2δ+1)/(2p^2)` balances are replaced: the exact identity gives `e_2/V = δ/p^2 + O((δ^2+1)/p^3)` and `e_1/V = O(1/p^3 + δ^2/p^4)`.
+- Added Proposition `prop:r3V-symmetric-balance` with the exact cleared-denominator identities (Lean: `SymmetricBalance/Identities.lean`, branch `lean-symmetric-balance`; kernel-checked in private CI run 46765339717, standard axioms only) and expansions labelled as not formalized. The earlier `e_1/V ≈ 1/(2p^2)` and `(2δ+1)/(2p^2)` balances are replaced: the exact identity gives `e_2/V = δ/p^2 + O((δ^2+1)/p^3)` and `e_1/V = O(1/p^3 + δ^2/p^4)`.
 - Removed the "positive real hierarchy" consistency claim (it conflicts with the exact `e_1` balance for `δ ≪ p`).
 - Removed the corollary on `∑ 1/w < √15 p^{-3/2}` and the phrase "verified in Lean 4" / "unconditionally closed".
 - Added Corollary: an `r^3 V` counterexample lies in the wide regime `(r-p)^2 ≥ 15p`.

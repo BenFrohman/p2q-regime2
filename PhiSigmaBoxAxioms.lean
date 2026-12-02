@@ -27,3 +27,12 @@ import PhiSigmaBox
 #print axioms PhiSigmaBox.checkBox_sound
 #print axioms PhiSigmaBox.demo_cert
 #print axioms PhiSigmaBox.demo_phi_sigma_lt
+#print axioms PhiSigmaBox.sigma_p2q
+#print axioms PhiSigmaBox.sigma_p2q_eq_sigmaForm
+#print axioms PhiSigmaBox.phi_p2q
+#print axioms PhiSigmaBox.phi_p2q_eq_phiForm
+#print axioms PhiSigmaBox.phi_rhs_gap
+#print axioms PhiSigmaBox.phi_rhs_gap_nat
+#print axioms PhiSigmaBox.jumps_iff_forms
+#print axioms PhiSigmaBox.phi_rhs_gap_of_jump
+#print axioms PhiSigmaBox.boxEmpty_iff

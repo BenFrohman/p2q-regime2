@@ -26,3 +26,6 @@ globs = ["BenVerbatimFixed", "BenVerbatimFixed.+"]
 
 [[lean_lib]]
 name = "AbundancyCeiling"
+
+[[lean_lib]]
+name = "P7Box"

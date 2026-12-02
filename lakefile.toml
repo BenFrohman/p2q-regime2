@@ -16,3 +16,6 @@ name = "PhiSigmaBox"
 
 [[lean_lib]]
 name = "SymmetricBalance"
+
+[[lean_lib]]
+name = "BenT825uFix"

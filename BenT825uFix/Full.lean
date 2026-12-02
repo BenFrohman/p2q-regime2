@@ -273,13 +273,23 @@ lemma checkSmallRange_true : checkSmallRange = true := by
       constructor
       · split
         · rename_i hmod
-          simpa using checkSmallRange_root_excluded m d _ _ hm1 hd1 hS (Or.inl rfl)
+          have hx := checkSmallRange_root_excluded m d _ _ hm1 hd1 hS (Or.inl rfl)
             (beq_iff_eq.mp hmod)
+          simp
+          by_contra hc
+          push_neg at hc
+          obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hc
+          exact hx ⟨sub_pos.mpr h1, h2, h3, h4⟩
         · rfl
       · split
         · rename_i hmod
-          simpa using checkSmallRange_root_excluded m d _ _ hm1 hd1 hS (Or.inr rfl)
+          have hx := checkSmallRange_root_excluded m d _ _ hm1 hd1 hS (Or.inr rfl)
             (beq_iff_eq.mp hmod)
+          simp
+          by_contra hc
+          push_neg at hc
+          obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hc
+          exact hx ⟨sub_pos.mpr h1, h2, h3, h4⟩
         · rfl
 
 end Conjecture3.BenT825uFix

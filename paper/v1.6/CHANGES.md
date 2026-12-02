@@ -52,3 +52,11 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 - (71,7): three parts each past 7.05×10^8 solved prefixes, hits=0 and incomplete=0 on progress lines. Remains open until those runs complete.
 - (71,6) was not listed in this confirmation: kept as author-reported evidence only, not reconfirmed, and not among the closed entries.
 - The Cauchy bound is a per-prefix termination certificate only. No unfinished box is marked closed. The residual remains open.
+
+## t829u PhiSigmaBox names
+
+- The ledger now uses the exact names from the author's `PhiSigmaBox/Certificate.lean` (namespace `PhiSigmaBox`): `sigma` (defined as `sumFrom n 1 n`), `sigmaForm`, `phiForm`, `sigma_p2q`, `phi_rhs_gap`, `sigma_rhs_gap`, `gap_at_p_71`, `dvd_p2_mul_q_iff`, `IsSix`, `geSum`, `scan`, `sumFrom_eq_scan`, `six_distinct`, `six_sum_form`, `IsPhiSigmaHit`, and `BoxEmpty`.
+- `IsPhiSigmaHit` multiplies `phiForm p q + 12` and `sigma (p^2 q) + 12` and does not call Euler's totient. `phiForm` is not identified with `Nat.totient`.
+- `BoxEmpty` is a definition. Nothing proves `BoxEmpty 7 6` or `BoxEmpty 7 7`.
+- The earlier remark about `sumDivFrom` / `totient_eq` on branch `phisigma-box` is removed. The file containing the author's names was not found in this repository, in `p2q-jumps-lean`, or on the box; the ledger notes: names as in the author's `PhiSigmaBox/Certificate.lean`; file not yet in this repository.
+- The residual remains open.

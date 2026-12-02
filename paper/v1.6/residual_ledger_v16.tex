@@ -39,13 +39,28 @@ Statement & Location and axioms \\
 \end{center}
 
 \paragraph{Definitions only.}
-\texttt{BoxEmpty 7 6} and \texttt{BoxEmpty 7 7} are definitions only. Lean certificates for these boxes have not been written. A \texttt{decide} certificate for $(7,6)$ would require the abundancy ceiling, the $\varphi$ lower bound, and \texttt{v\_cutoff} to be Lean theorems first.
+\texttt{BoxEmpty} is a definition. Nothing proves \texttt{BoxEmpty 7 6} or \texttt{BoxEmpty 7 7}; those two remain unproved, and Lean certificates for these boxes have not been written. A \texttt{decide} certificate for $(7,6)$ would require the abundancy ceiling, the $\varphi$ lower bound, and \texttt{v\_cutoff} to be Lean theorems first.
 
-\paragraph{Closed forms in \texttt{PhiSigmaBox/Certificate.lean}.}
-The closed forms in \texttt{PhiSigmaBox/Certificate.lean} are \texttt{sumFrom}, \texttt{geSum}, \texttt{sigma\_p2q} and \texttt{phi\_rhs\_gap}. The form \texttt{phiForm} is not identified with Euler's totient.
-\begin{remark}[Names on the \texttt{phisigma-box} branch]
-Those four names are the author's list. On the branch \texttt{phisigma-box} of the private repository, as of commit \texttt{bb8d4c0}, the corresponding file uses different identifiers: \texttt{sumDivFrom}, \texttt{sumDivFrom\_\allowbreak closed\_form}, \texttt{sigma\_eq}, \texttt{totient\_identity}, \texttt{totient\_eq} and \texttt{totient\_eq\_\allowbreak expanded}; \texttt{phiForm} is defined in \texttt{PhiSigmaBox/\allowbreak BoxDefs.lean} as the algebraic expression $p(p-1)(q-1)$. This draft does not identify \texttt{phiForm} with Euler's totient, and it does not treat that identification as a kernel-checked claim of the residual ledger.
-\end{remark}
+\paragraph{Names in \texttt{PhiSigmaBox/Certificate.lean}.}
+The exact names, inside the namespace \texttt{PhiSigmaBox} in the author's \texttt{PhiSigmaBox/\allowbreak Certificate.lean}, are:
+\texttt{sigma}~$n$ (defined as \texttt{sumFrom}~$n$~$1$~$n$),
+\texttt{sigmaForm}~$p$~$q$,
+\texttt{phiForm}~$p$~$q$,
+\texttt{sigma\_p2q},
+\texttt{phi\_rhs\_gap},
+\texttt{sigma\_rhs\_gap},
+\texttt{gap\_at\_p\_71},
+\texttt{dvd\_p2\_mul\_q\_iff},
+\texttt{IsSix},
+\texttt{geSum},
+\texttt{scan},
+\texttt{sumFrom\_eq\_scan},
+\texttt{six\_distinct},
+\texttt{six\_sum\_form},
+\texttt{IsPhiSigmaHit},
+and \texttt{BoxEmpty}.
+\texttt{IsPhiSigmaHit} multiplies \texttt{phiForm}~$p$~$q$ $+ 12$ and \texttt{sigma}~$(p^2 q) + 12$; it does not call Euler's totient. \texttt{BoxEmpty} is a definition. Nothing proves \texttt{BoxEmpty 7 6} or \texttt{BoxEmpty 7 7}.
+This draft does not identify \texttt{phiForm} with \texttt{Nat.totient}. These names are as in the author's \texttt{PhiSigmaBox/Certificate.lean}; the file is not yet in this repository.
 
 \paragraph{Computational evidence (not proof).}
 No computational run is recorded as a kernel proof. No unfinished box is marked closed. Live status locked to the author's confirmation at 6:27\,PM CT, 1~December 2026:
@@ -75,7 +90,7 @@ Item & Status \\
 Hypothesis R2, strip $p < r < p^{3/2}$, $r^2 \mid L(p)$ & Open. This is the strip used in the notes of \texttt{p2q-jumps-lean}. \\
 Subcase $(r-p)^2 < 15p$ & Conditional lemma in the private repository \texttt{p2q-regime2-private} only (Lemma~\ref{thm:regime2-empty}); does not close R2. \\
 Complement of that subcase inside the R2 strip & Open. \\
-Boxes $(7,6)$, $(7,7)$ & Computationally empty under the corrected $\varphi/\sigma$ equations (entries only, not kernel proofs): $(7,6)$ has $6871$ prefixes, $\max r = 576$; $(7,7)$ has $170347$ prefixes, $\max r = 18210$; both have $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. Lean certificates have not been written. \texttt{BoxEmpty 7 6} and \texttt{BoxEmpty 7 7} are definitions only. Remain in the formal residual. \\
+Boxes $(7,6)$, $(7,7)$ & Computationally empty under the corrected $\varphi/\sigma$ equations (entries only, not kernel proofs): $(7,6)$ has $6871$ prefixes, $\max r = 576$; $(7,7)$ has $170347$ prefixes, $\max r = 18210$; both have $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. Lean certificates have not been written. \texttt{BoxEmpty} is a definition; nothing proves \texttt{BoxEmpty 7 6} or \texttt{BoxEmpty 7 7}. Remain in the formal residual. \\
 Box $(7,8)$ & Open. Finished $r_1 = 11$ and $r_1 = 13$ ($\texttt{incomplete} = 0$); has not reached $r_1 = 17$. Not empty until the process terminates with a final $\texttt{incomplete} = 0$ line. \\
 Box $(7,9)$ & Open; not started. Ceiling argument covering $646$ depth-$4$ prefixes is only at $25$ of $646$. A finite cutoff does not yet exist on every branch. \\
 Box $(71,6)$ & Author-reported evidence only, not reconfirmed, and not among the closed entries. Remains in the formal residual. \\

@@ -13,3 +13,6 @@ name = "Regime2"
 
 [[lean_lib]]
 name = "PhiSigmaBox"
+
+[[lean_lib]]
+name = "SymmetricBalance"

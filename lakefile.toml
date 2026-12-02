@@ -13,3 +13,7 @@ name = "Regime2"
 
 [[lean_lib]]
 name = "BenVerbatim"
+
+[[lean_lib]]
+name = "BenVerbatimFixed"
+globs = ["BenVerbatimFixed", "BenVerbatimFixed.+"]

@@ -3,28 +3,15 @@ Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
-import Mathlib
+import BenVerbatimFixed.Defs
 
-/-!
-FIXED variant of Ben's t825u source. Every deviation from the verbatim source
-(`BenVerbatim/Regime2.lean`, byte-identical to Ben's paste) is listed in
-`BEN_T825U_FIXES.diff`. The statement of `regime2_narrow_hensel_strip_empty` is unchanged;
-here it is proved in `BenVerbatimFixed/Final.lean` from `..._of_check` plus the certificate
-`checkSmallRange_true` (`BenVerbatimFixed/Check.lean`).
--/
+/-! Ben's `delta9_not_sq_large` and the main argument, fixed (see `BEN_T825U_FIXES.diff`).
+The statement of the main theorem is unchanged; the certificate `checkSmallRange = true` is a
+hypothesis here and is supplied by `Check.lean` in `Final.lean`. -/
 
 namespace Conjecture3.Regime2.BenVerbatimFixed
 
-def L (p : ℤ) : ℤ := p ^ 3 - p ^ 2 - 12
-
-def Q (m d : ℤ) : ℤ :=
-  9 * d ^ 2 + (6 - 2 * m) * d + ((36 - 36 * m) - (6 - 2 * m) ^ 2) / 18
-
-def Delta (m d : ℤ) : ℤ :=
-  (3 * d ^ 2 + 2 * d) ^ 2 - 4 * m * (d ^ 3 + d ^ 2 + 12)
-
-def Delta9 (m d : ℤ) : ℤ := 9 * Delta m d
-
+set_option maxHeartbeats 4000000 in
 lemma delta9_not_sq_large (m d : ℤ) (hm1 : 1 ≤ m) (hm2 : m ≤ 45) (hd : 4493 ≤ d) :
     (Q m d - 1) ^ 2 < Delta9 m d ∧ Delta9 m d < (Q m d + 1) ^ 2 ∧ Delta9 m d ≠ (Q m d) ^ 2 := by
   interval_cases m <;> dsimp [Q, Delta9, Delta] <;> refine ⟨?_, ?_, ?_⟩ <;> first | nlinarith | skip
@@ -93,35 +80,10 @@ lemma delta9_not_sq_large (m d : ℤ) (hm1 : 1 ≤ m) (hm2 : m ≤ 45) (hd : 449
     · have h2 : (0 : ℤ) ≤ d - 9434 := by linarith
       nlinarith [mul_nonneg h2 h2, h2]
 
-def checkSmallRange : Bool :=
-  (List.range 45).all fun m0 =>
-    let m : ℤ := ↑(m0 + 1)
-    (List.range 4492).all fun d0 =>
-      let d : ℤ := ↑(d0 + 1)
-      let disc := Delta m d
-      if disc < 0 then true
-      else
-        let s : ℤ := ↑(Nat.sqrt disc.toNat)
-        if s * s ≠ disc then true
-        else
-          let num1 := 3 * d ^ 2 + 2 * d + s
-          let num2 := 3 * d ^ 2 + 2 * d - s
-          let ok1 := if num1 % (2 * m) == 0 then
-            let r := num1 / (2 * m)
-            let p := r - d
-            !(0 < p && d ^ 2 < 15 * p && Nat.Prime r.toNat && Nat.Prime p.toNat)
-          else true
-          let ok2 := if num2 % (2 * m) == 0 then
-            let r := num2 / (2 * m)
-            let p := r - d
-            !(0 < p && d ^ 2 < 15 * p && Nat.Prime r.toNat && Nat.Prime p.toNat)
-          else true
-          ok1 && ok2
-
 theorem regime2_narrow_hensel_strip_empty_of_check (p r : ℤ)
     (hp : Nat.Prime p.toNat) (hr : Nat.Prime r.toNat)
     (h_lower : p < r) (h_strip : (r - p) ^ 2 < 15 * p)
-    (h_div : r ^ 2 ∣ L p) (checkSmallRange_true : checkSmallRange = true) : False := by
+    (h_div : r ^ 2 ∣ L p) : checkSmallRange = true → False := by
   have hp_pos : 2 ≤ p := by have := hp.two_le; omega
   have hr_pos : 3 ≤ r := by linarith
   set d : ℤ := r - p
@@ -181,8 +143,9 @@ theorem regime2_narrow_hensel_strip_empty_of_check (p r : ℤ)
     have h_lt1 : Q m d - 1 < 3 * s := by nlinarith
     have h_lt2 : 3 * s < Q m d + 1 := by nlinarith
     have h_eq : 3 * s = Q m d := by linarith
-    exact h_neq (by rw [← h9s, h_eq])
+    exact fun _ => h_neq (by rw [← h9s, h_eq])
   · have hd_le : d ≤ 4492 := by linarith
+    intro checkSmallRange_true
     have h_check := checkSmallRange_true
     simp only [checkSmallRange, List.all_eq_true, List.mem_range] at h_check
     specialize h_check (m - 1).toNat (by omega) (d - 1).toNat (by omega)
@@ -208,13 +171,11 @@ theorem regime2_narrow_hensel_strip_empty_of_check (p r : ℤ)
     have hp_eq : r - d = p := by dsimp [d]; ring
     have hpos : 0 < p := by omega
     split_ifs at h_check with h1 h2 h3 h4
-    · omega
-    · exact h2 (by rw [← hs_sq]; ring)
-    · rw [hdiv1, hp_eq] at h_check
-      simp [hpos, h_strip, hr, hp] at h_check
-    · rw [hdiv1, hp_eq] at h_check
-      simp [hpos, h_strip, hr, hp] at h_check
-    · exact h3 hmod1
-    · exact h3 hmod1
+    all_goals first
+      | omega
+      | exact h2 (by rw [← hs_sq]; ring)
+      | exact h3 hmod1
+      | (rw [hdiv1, hp_eq] at h_check
+         simp [hpos, h_strip, hr, hp] at h_check)
 
 end Conjecture3.Regime2.BenVerbatimFixed

@@ -3,7 +3,7 @@ Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
-import BenVerbatimFixed.Core
+import BenVerbatimFixed.Defs
 
 /-! Ben's `checkSmallRange_true`, with `decide` replaced by `decide +kernel`
 (plain `decide` fails with `maximum recursion depth has been reached`). -/

@@ -21,7 +21,8 @@ Setting: `p ≠ q` primes, `n = p²q`, `N = n + 12`, and the jumps
   through `phiForm` and `sigmaForm`.
 * `phi_rhs_gap`: the gap between `N = p²q + 12` and the right-hand side `φ(p²q) + 12` of the
   totient jump equals `p(p + q - 1)`.
-* `BoxEmpty p k`: the box `(p, k)` contains no solution (definition only, see below).
+* `BoxEmpty p k`: the box `(p, k)` (the real Regime 2 box, `N` not required to be square-free)
+  contains no solution. Instances are proved in `PhiSigmaBox/RealBox.lean`.
 
 ## Choices (the sources do not pin these down)
 
@@ -30,12 +31,18 @@ Setting: `p ≠ q` primes, `n = p²q`, `N = n + 12`, and the jumps
   `N - (φ(p²q) + 12) = p(p + q - 1)`, where `N - φ(N)` under the jump equals the same gap
   (`phi_rhs_gap_of_jump`). It is an unconditional identity in `ℤ` (`phi_rhs_gap`), also
   stated without subtraction in `ℕ` (`phi_rhs_gap_nat`).
-* `BoxEmpty p k`: the paper describes the box `(p, k)` as the square-free integers `N = p²q + 12`
-  with `k` distinct prime factors, `p`, `q` distinct primes, `q ≥ 3p²` (the table caption of the
-  box table), satisfying both jump equations. `BoxEmpty p k` says there is no such `q`.
+* `BoxEmpty p k`: the box `(p, k)` is the set of `N = p²q + 12` with `p`, `q` distinct primes,
+  `q ≥ 3p²` (the table caption of the box table), both jump equations, and exactly `k` distinct
+  prime factors (`ω(N) = k`). `BoxEmpty p k` says there is no such `q`.
 
-`BoxEmpty` is a definition only. Nothing in this file proves `BoxEmpty 7 6`, `BoxEmpty 7 7`,
-`BoxEmpty 7 8` or any other instance, and no residual case is closed here.
+  An earlier version also required `N` to be square-free. That made `BoxEmpty p k` vacuous:
+  `P2qJumps.no_squarefree` (public repository `p2q-jumps-lean`) proves that `N` is never
+  square-free when both jumps hold. The square-free conjunct is dropped, so `BoxEmpty` now
+  describes the real Regime 2 box. `ω(N) = k` is kept unchanged: it counts distinct prime
+  factors and makes sense for every `N`, square-free or not.
+
+This file only defines `BoxEmpty`. The instances `BoxEmpty 7 6`, `BoxEmpty 7 7`, `BoxEmpty 7 8`,
+`BoxEmpty 7 9`, `BoxEmpty 71 6`, `BoxEmpty 71 7` are proved in `PhiSigmaBox/RealBox.lean`.
 -/
 
 namespace PhiSigmaBox
@@ -107,22 +114,22 @@ theorem phi_rhs_gap_of_jump {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p �
   rw [h]
   exact phi_rhs_gap hp hq hpq
 
-/-- The box `(p, k)`: there is **no** prime `q ≠ p` with `q ≥ 3p²` such that `p²q` satisfies both
-jump equations and `N = p²q + 12` is square-free with exactly `k` distinct prime factors.
-This is a definition only; no instance is proved in this repository. -/
+/-- The box `(p, k)` (the real Regime 2 box): there is **no** prime `q ≠ p` with `q ≥ 3p²` such
+that `p²q` satisfies both jump equations and `N = p²q + 12` has exactly `k` distinct prime
+factors. `N` is not required to be square-free. -/
 def BoxEmpty (p k : ℕ) : Prop :=
   ¬ ∃ q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ 3 * p ^ 2 ≤ q ∧ Jumps (p ^ 2 * q) ∧
-    Squarefree (p ^ 2 * q + 12) ∧ (p ^ 2 * q + 12).primeFactors.card = k
+    (p ^ 2 * q + 12).primeFactors.card = k
 
 /-- Unfolding `BoxEmpty`: every candidate `q` fails one of the box conditions. -/
 theorem boxEmpty_iff (p k : ℕ) :
     BoxEmpty p k ↔ ∀ q : ℕ, p.Prime → q.Prime → p ≠ q → 3 * p ^ 2 ≤ q → Jumps (p ^ 2 * q) →
-      Squarefree (p ^ 2 * q + 12) → (p ^ 2 * q + 12).primeFactors.card ≠ k := by
+      (p ^ 2 * q + 12).primeFactors.card ≠ k := by
   unfold BoxEmpty
   constructor
-  · intro h q hp hq hpq h3 hJ hsq hk
-    exact h ⟨q, hp, hq, hpq, h3, hJ, hsq, hk⟩
-  · rintro h ⟨q, hp, hq, hpq, h3, hJ, hsq, hk⟩
-    exact h q hp hq hpq h3 hJ hsq hk
+  · intro h q hp hq hpq h3 hJ hk
+    exact h ⟨q, hp, hq, hpq, h3, hJ, hk⟩
+  · rintro h ⟨q, hp, hq, hpq, h3, hJ, hk⟩
+    exact h q hp hq hpq h3 hJ hk
 
 end PhiSigmaBox

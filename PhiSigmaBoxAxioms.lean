@@ -36,3 +36,17 @@ import PhiSigmaBox
 #print axioms PhiSigmaBox.jumps_iff_forms
 #print axioms PhiSigmaBox.phi_rhs_gap_of_jump
 #print axioms PhiSigmaBox.boxEmpty_iff
+#print axioms PhiSigmaBox.Real.dfs_sound
+#print axioms PhiSigmaBox.Real.good_of_final
+#print axioms PhiSigmaBox.Real.boxEmpty_seven_of_dfs
+#print axioms PhiSigmaBox.Real.boxEmpty_seventyone_of_dfs
+#print axioms PhiSigmaBox.Real.cert_7_6
+#print axioms PhiSigmaBox.Real.cert_7_7
+#print axioms PhiSigmaBox.Real.cert_7_8
+#print axioms PhiSigmaBox.Real.cert_71_6
+#print axioms PhiSigmaBox.Real.cert_71_7
+#print axioms PhiSigmaBox.Real.box_empty_7_6
+#print axioms PhiSigmaBox.Real.box_empty_7_7
+#print axioms PhiSigmaBox.Real.box_empty_7_8
+#print axioms PhiSigmaBox.Real.box_empty_71_6
+#print axioms PhiSigmaBox.Real.box_empty_71_7

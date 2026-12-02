@@ -39,7 +39,10 @@ Statement & Location and axioms \\
 \end{center}
 
 \paragraph{Definitions only.}
-\texttt{BoxEmpty} is a definition. Nothing proves \texttt{BoxEmpty 7 6}, \texttt{BoxEmpty 7 7} or \texttt{BoxEmpty 7 8}; those remain unproved, and Lean certificates for these boxes have not been written. A \texttt{decide} certificate for $(7,6)$ would require the abundancy ceiling, the $\varphi$ lower bound, and \texttt{v\_cutoff} to be Lean theorems first.
+\texttt{BoxEmpty}~$p$~$k$ (\texttt{PhiSigmaBox/Formalized.lean}) now states: there is no prime $q \neq p$ with $q \ge 3p^2$ such that $n = p^2 q$ satisfies both jumps $\varphi(N) = \varphi(n) + 12$, $\sigma(N) = \sigma(n) + 12$ and $N = p^2 q + 12$ has exactly $k$ distinct prime factors. The earlier square-free conjunct is dropped: with it the definition was vacuous, because \texttt{no\_squarefree} in \texttt{p2q-jumps-lean} shows $N$ is never square-free under both jumps.
+
+\paragraph{Kernel-checked boxes (this definition).}
+\texttt{PhiSigmaBox.Real.box\_empty\_7\_6}, \texttt{box\_empty\_7\_7}, \texttt{box\_empty\_7\_8}, \texttt{box\_empty\_71\_6} and \texttt{box\_empty\_71\_7} (\texttt{PhiSigmaBox/RealBoxMain.lean}) prove \texttt{BoxEmpty 7 6}, \texttt{BoxEmpty 7 7}, \texttt{BoxEmpty 7 8}, \texttt{BoxEmpty 71 6} and \texttt{BoxEmpty 71 7} unconditionally, with axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only. They do not use $(r-p)^2 < 15p$. The argument: $p\,\varphi(N) + L(p) = (p-1)N$, so a prime $r$ with $r^2 \mid N$ divides $L(p)$, and $r^3 \nmid N$ since $L(7) = 282$ and $L(71) = 352858$ are square-free; the remaining search over $N = \prod r^{e}$, $e \in \{1,2\}$, is evaluated by the kernel (\texttt{decide +kernel}, \texttt{PhiSigmaBox/RealBoxCert.lean}), not written by hand. \texttt{BoxEmpty 7 9} is \emph{not} proved and stays open. Whether \texttt{BoxEmpty}~$p$~$k$ is exactly the box of item (I)(a) (written there as $N = p^2 q\, r_1 \cdots r_{k-2}$) needs the author's sign-off; until then all six boxes stay listed in the residual.
 
 \paragraph{Names in \texttt{PhiSigmaBox/Certificate.lean}.}
 The exact names, inside the namespace \texttt{PhiSigmaBox} in the author's \texttt{PhiSigmaBox/\allowbreak Certificate.lean}, are:
@@ -59,7 +62,7 @@ The exact names, inside the namespace \texttt{PhiSigmaBox} in the author's \text
 \texttt{six\_sum\_form},
 \texttt{IsPhiSigmaHit},
 and \texttt{BoxEmpty}.
-\texttt{IsPhiSigmaHit} multiplies \texttt{phiForm}~$p$~$q$ $+ 12$ and \texttt{sigma}~$(p^2 q) + 12$; it does not call Euler's totient. \texttt{BoxEmpty} is a definition. Nothing proves \texttt{BoxEmpty 7 6}, \texttt{BoxEmpty 7 7} or \texttt{BoxEmpty 7 8}.
+\texttt{IsPhiSigmaHit} multiplies \texttt{phiForm}~$p$~$q$ $+ 12$ and \texttt{sigma}~$(p^2 q) + 12$; it does not call Euler's totient. \texttt{BoxEmpty} is defined in \texttt{PhiSigmaBox/Formalized.lean}; see the kernel-checked boxes above.
 This draft does not identify \texttt{phiForm} with \texttt{Nat.totient}. These names are as in the author's \texttt{PhiSigmaBox/Certificate.lean}; the file is not yet in this repository.
 
 \paragraph{Computational evidence (not proof).}
@@ -69,9 +72,9 @@ No computational run is recorded as a kernel proof. No unfinished box is marked 
 \hline
 Box $(p,k)$ & Live status (author's computation; not kernel-checked) \\
 \hline
-$(7,6)$ & Closed under the corrected $\varphi/\sigma$ equations as a computational entry only: $6871$ prefixes, $\max r = 576$, $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. Recorded as computationally empty. Not a kernel proof. \texttt{BoxEmpty 7 6} remains a definition. The box stays in the formal residual. \\
-$(7,7)$ & Closed under the corrected $\varphi/\sigma$ equations as a computational entry only: $170347$ prefixes, $\max r = 18210$, $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. Recorded as computationally empty. Not a kernel proof. \texttt{BoxEmpty 7 7} remains a definition. The box stays in the formal residual. \\
-$(7,8)$ & Closed under the corrected $\varphi/\sigma$ equations as a computational entry only. Final log: $\texttt{VERIFIED RESULT (p=7, k=8): time=4492.376s | checked=4548918 | hits=0 | max\_r\_bound=1871291 | incomplete=0 | singular=0}$. Recorded as computationally empty ($\texttt{incomplete} = 0$, $\texttt{hits} = 0$, $\texttt{singular} = 0$). Not a kernel proof. \texttt{BoxEmpty 7 8} remains a definition. The box stays in the formal residual. \\
+$(7,6)$ & Closed under the corrected $\varphi/\sigma$ equations as a computational entry only: $6871$ prefixes, $\max r = 576$, $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. Recorded as computationally empty. Not a kernel proof. \texttt{BoxEmpty 7 6} (the Lean definition) is kernel-checked as \texttt{box\_empty\_7\_6}. The box stays in the formal residual. \\
+$(7,7)$ & Closed under the corrected $\varphi/\sigma$ equations as a computational entry only: $170347$ prefixes, $\max r = 18210$, $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. Recorded as computationally empty. Not a kernel proof. \texttt{BoxEmpty 7 7} (the Lean definition) is kernel-checked as \texttt{box\_empty\_7\_7}. The box stays in the formal residual. \\
+$(7,8)$ & Closed under the corrected $\varphi/\sigma$ equations as a computational entry only. Final log: $\texttt{VERIFIED RESULT (p=7, k=8): time=4492.376s | checked=4548918 | hits=0 | max\_r\_bound=1871291 | incomplete=0 | singular=0}$. Recorded as computationally empty ($\texttt{incomplete} = 0$, $\texttt{hits} = 0$, $\texttt{singular} = 0$). Not a kernel proof. \texttt{BoxEmpty 7 8} (the Lean definition) is kernel-checked as \texttt{box\_empty\_7\_8}. The box stays in the formal residual. \\
 $(7,9)$ & Not started. The separate ceiling argument covering $646$ depth-$4$ prefixes is only at $25$ of $646$. A finite cutoff does not yet exist on every branch. \\
 $(71,6)$ & Not listed in the 6:27\,PM CT confirmation. Kept as author-reported evidence only ($216{,}892{,}242$ prefixes, max bound $2{,}029{,}123$, $0$ solutions, $\texttt{incomplete} = 0$), not reconfirmed, and not among the closed entries. The box stays in the formal residual. \\
 $(71,7)$ & Three parts, each past $7.05 \times 10^{8}$ solved prefixes, with $\texttt{hits} = 0$ and $\texttt{incomplete} = 0$ on the progress lines. Remains open until those runs complete. \\
@@ -92,7 +95,7 @@ Item & Status \\
 Hypothesis R2, strip $p < r < p^{3/2}$, $r^2 \mid L(p)$ & Open. This is the strip used in the notes of \texttt{p2q-jumps-lean}. \\
 Subcase $(r-p)^2 < 15p$ & Conditional lemma in the repository \texttt{p2q-regime2} only (Lemma~\ref{thm:regime2-empty}); does not close R2. \\
 Complement of that subcase inside the R2 strip & Open. \\
-Boxes $(7,6)$, $(7,7)$, $(7,8)$ & Computationally empty under the corrected $\varphi/\sigma$ equations (entries only, not kernel proofs): $(7,6)$ has $6871$ prefixes, $\max r = 576$; $(7,7)$ has $170347$ prefixes, $\max r = 18210$; $(7,8)$ has $4548918$ prefixes, $\max r = 1871291$, time $4492.376$\,s; all have $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. Lean certificates have not been written. \texttt{BoxEmpty} is a definition; nothing proves \texttt{BoxEmpty 7 6}, \texttt{BoxEmpty 7 7} or \texttt{BoxEmpty 7 8}. Remain in the formal residual. \\
+Boxes $(7,6)$, $(7,7)$, $(7,8)$ & Computationally empty under the corrected $\varphi/\sigma$ equations (entries only, not kernel proofs): $(7,6)$ has $6871$ prefixes, $\max r = 576$; $(7,7)$ has $170347$ prefixes, $\max r = 18210$; $(7,8)$ has $4548918$ prefixes, $\max r = 1871291$, time $4492.376$\,s; all have $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. The Lean statements \texttt{BoxEmpty 7 6}, \texttt{BoxEmpty 7 7}, \texttt{BoxEmpty 7 8} are kernel-checked (see above). Remain in the formal residual. \\
 Box $(7,9)$ & Open; not started. Ceiling argument covering $646$ depth-$4$ prefixes is only at $25$ of $646$. A finite cutoff does not yet exist on every branch. \\
 Box $(71,6)$ & Author-reported evidence only, not reconfirmed, and not among the closed entries. Remains in the formal residual. \\
 Box $(71,7)$ & Open. Three parts each past $7.05 \times 10^{8}$ solved prefixes, $\texttt{hits} = 0$ and $\texttt{incomplete} = 0$ on the progress lines. Remains open until those runs complete. \\

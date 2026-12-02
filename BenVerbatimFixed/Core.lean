@@ -80,6 +80,7 @@ lemma delta9_not_sq_large (m d : ℤ) (hm1 : 1 ≤ m) (hm2 : m ≤ 45) (hd : 449
     · have h2 : (0 : ℤ) ≤ d - 9434 := by linarith
       nlinarith [mul_nonneg h2 h2, h2]
 
+set_option maxHeartbeats 4000000 in
 theorem regime2_narrow_hensel_strip_empty_of_check (p r : ℤ)
     (hp : Nat.Prime p.toNat) (hr : Nat.Prime r.toNat)
     (h_lower : p < r) (h_strip : (r - p) ^ 2 < 15 * p)
@@ -133,7 +134,8 @@ theorem regime2_narrow_hensel_strip_empty_of_check (p r : ℤ)
   · obtain ⟨h_low, h_high, h_neq⟩ := delta9_not_sq_large m d hm_ge1 hm_le45 hd_large
     have hQ_nonneg : 0 ≤ Q m d := by
       dsimp only [Q]
-      have ht : -18000 ≤ (36 - 36 * m) - (6 - 2 * m) ^ 2 := by nlinarith
+      have ht : -18000 ≤ (36 - 36 * m) - (6 - 2 * m) ^ 2 := by
+        nlinarith [mul_nonneg (sub_nonneg.2 hm_ge1) (sub_nonneg.2 hm_le45)]
       have hc : -1000 ≤ ((36 - 36 * m) - (6 - 2 * m) ^ 2) / 18 := by
         generalize (36 - 36 * m) - (6 - 2 * m) ^ 2 = X at ht ⊢
         omega

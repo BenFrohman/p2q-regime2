@@ -65,3 +65,8 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 
 - (7,8) is now computationally empty under the corrected φ/σ equations, as a computational entry only. Final log: time=4492.376s, checked=4548918, hits=0, max_r_bound=1871291, incomplete=0, singular=0. `BoxEmpty 7 8` remains a definition; nothing proves it.
 - The residual remains open for (7,9) and (71,7), and for Hypothesis R2 and the weak 2-adic cores.
+
+## t831u classical totient bounds
+
+- Recorded that the classical bounds on Euler's totient (Rosser--Schoenfeld 1962, Nicolas-type bounds, and the relation to σ) are, per the author, sufficient for the finite-cutoff arguments in the Python certificate. They are cited classical results, not Lean theorems, and they do not close the open residual cases. No page-level bibliographic details are given (none were already in the bibliography).
+- The residual remains open for (7,9) and (71,7).

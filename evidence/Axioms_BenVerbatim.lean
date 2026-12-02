@@ -1,0 +1,8 @@
+/-
+Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Benjamin Stanley Frohman
+-/
+import BenVerbatim.Regime2
+
+#print axioms Conjecture3.Regime2.BenVerbatim.regime2_narrow_hensel_strip_empty

@@ -7,3 +7,4 @@ import PhiSigmaBox.BoxDefs
 import PhiSigmaBox.DemoCert
 import PhiSigmaBox.Certificate
 import PhiSigmaBox.Box
+import PhiSigmaBox.Formalized

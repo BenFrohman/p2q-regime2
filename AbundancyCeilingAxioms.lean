@@ -5,6 +5,9 @@ Authors: Benjamin Stanley Frohman
 -/
 import AbundancyCeiling
 
+#print axioms PhiSigmaBox.add_mul_core
+#print axioms PhiSigmaBox.mul_assoc_core
+#print axioms PhiSigmaBox.sq_core
 #print axioms PhiSigmaBox.cross_antitone
 #print axioms PhiSigmaBox.ceiling_coeff
 #print axioms PhiSigmaBox.abundancy_ceiling_sound

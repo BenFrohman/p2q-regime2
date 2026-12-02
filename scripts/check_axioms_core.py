@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check every `#print axioms` result uses at most propext / Quot.sound (no Classical.choice)."""
+"""Check every `#print axioms` result reports no axioms at all."""
 import re, sys
-ALLOWED = {"propext", "Quot.sound"}
+ALLOWED = set()
 text = open(sys.argv[1], encoding="utf-8").read()
 expected = int(sys.argv[2])
 results = re.findall(r"'([^']+)' (depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", text)
@@ -13,4 +13,4 @@ for name, msg, axs in results:
 print(f"{len(results)} #print axioms results (expected {expected})")
 if bad or len(results) != expected or "error" in text:
     print("FAIL"); print("\n".join(bad)); sys.exit(1)
-print("RESULT: every result uses no axioms or only propext / Quot.sound")
+print("RESULT: every result does not depend on any axioms")

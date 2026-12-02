@@ -23,3 +23,6 @@ name = "BenT825uFix"
 [[lean_lib]]
 name = "BenVerbatimFixed"
 globs = ["BenVerbatimFixed", "BenVerbatimFixed.+"]
+
+[[lean_lib]]
+name = "AbundancyCeiling"

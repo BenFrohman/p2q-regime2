@@ -1,0 +1,61 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
+name: AbundancyCeiling CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Manifest
+        run: |
+          mkdir -p ci-out
+          {
+            echo "commit: $(git rev-parse HEAD)"
+            echo "lean-toolchain: $(cat lean-toolchain)"
+            echo "lean --version: $(lean --version)"
+            echo "lake --version: $(lake --version)"
+            echo "date (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } | tee ci-out/manifest.txt
+          sha256sum AbundancyCeiling.lean AbundancyCeilingAxioms.lean | tee ci-out/lean-sha256.txt
+      - name: Zero imports and exact header
+        run: |
+          set -e
+          if grep -nE '^\s*import\b' AbundancyCeiling.lean; then echo "AbundancyCeiling.lean has an import"; exit 1; fi
+          printf '%s\n' '/-' \
+            'Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.' \
+            'Released under Apache 2.0 license as described in the file LICENSE.' \
+            'Authors: Benjamin Stanley Frohman' '-/' > /tmp/header.txt
+          head -n 5 AbundancyCeiling.lean | diff /tmp/header.txt -
+          echo "zero imports; header matches" | tee ci-out/header.txt
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: lake build AbundancyCeiling
+        run: |
+          set -o pipefail
+          lake build AbundancyCeiling 2>&1 | tee ci-out/build.log
+      - name: '#print axioms'
+        run: |
+          set -o pipefail
+          lake env lean AbundancyCeilingAxioms.lean 2>&1 | tee ci-out/axioms.txt
+          python3 scripts/check_axioms_core.py ci-out/axioms.txt 10 | tee ci-out/axioms-check.txt
+      - name: sorry / admit / native_decide / axiom scan (every .lean file + full log)
+        run: |
+          set -o pipefail
+          python3 scripts/scan.py ci-out/build.log 2>&1 | tee ci-out/scan.txt
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: abundancy-ceiling-ci
+          path: ci-out/

@@ -1,7 +1,7 @@
 # Audit of Ben's t825u source for `regime2_narrow_hensel_strip_empty` (private)
 
 Source: `/workspace/regime2-v16/ben_t825u/body_verbatim.lean` (104 lines, sha256 318168418f78ccee2e519419b218b792a44834e9a34b179859d1429838735325).
-Repo: BenFrohman/p2q-regime2-private (PRIVATE). Verbatim build: branch `ben-verbatim-t825u`, PR #4, file
+Repo: BenFrohman/p2q-regime2. Verbatim build: branch `ben-verbatim-t825u`, PR #4, file
 `BenVerbatim/Regime2.lean` (file line = body line + 16). Only wrapper: copyright header, `import Mathlib`,
 `namespace Conjecture3.Regime2.BenVerbatim` ... `end`. Toolchain `leanprover/lean4:v4.26.0`, Mathlib `v4.26.0`.
 

@@ -1,4 +1,4 @@
-# p2q-regime2-private (PRIVATE)
+# p2q-regime2
 
 Lean 4 / Mathlib formalization of `Conjecture3.Regime2.regime2_narrow_hensel_strip_empty`
 (Benjamin Stanley Frohman's statement, verbatim):

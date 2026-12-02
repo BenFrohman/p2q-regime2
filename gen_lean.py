@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the Lean sources of p2q-regime2-private (deterministic; rerun to regenerate)."""
+"""Generates the Lean sources of p2q-regime2 (deterministic; rerun to regenerate)."""
 from math import isqrt
 import os
 D0 = 4493

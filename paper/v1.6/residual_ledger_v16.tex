@@ -17,7 +17,7 @@ Let $N$ be a putative counterexample to Conjecture~3. The residual consists of t
         \[
         p < r < p^{3/2} \qquad \text{and} \qquad r^2 \mid L(p) = p^3 - p^2 - 12 .
         \]
-        There is no theorem named \texttt{regime2\_narrow\_hensel\_strip\_empty} in \texttt{p2q-jumps-lean}, and $(r-p)^2 < 15p$ is not the hypothesis used there. A narrower subcase $(r-p)^2 < 15p$ is treated only as Lemma~\ref{thm:regime2-empty} in the private repository \texttt{p2q-regime2-private}; that lemma does not close Hypothesis~R2.
+        There is no theorem named \texttt{regime2\_narrow\_hensel\_strip\_empty} in \texttt{p2q-jumps-lean}, and $(r-p)^2 < 15p$ is not the hypothesis used there. A narrower subcase $(r-p)^2 < 15p$ is treated only as Lemma~\ref{thm:regime2-empty} in the repository \texttt{p2q-regime2}; that lemma does not close Hypothesis~R2.
     \end{enumerate}
     \item[\textbf{(II)}] \textbf{Conditional closure.} Assume Schinzel's Hypothesis~H and the quantitative Hardy--Littlewood prime $k$-tuples conjecture. Any closure obtained this way is conditional on these hypotheses.
 \end{enumerate}
@@ -32,8 +32,8 @@ The following statements have been kernel-checked in Lean~4. Each is recorded wi
 \hline
 Statement & Location and axioms \\
 \hline
-\texttt{regime2\_narrow\_\allowbreak hensel\_\allowbreak strip\_\allowbreak empty} & Private repository \texttt{p2q-regime2-private} only, commit \texttt{377282b}, CI run 46764763350, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Hypothesis: $(r-p)^2 < 15p$, together with $p < r$ and $r^2 \mid L(p)$. This is Lemma~\ref{thm:regime2-empty}. It is not a theorem of \texttt{p2q-jumps-lean}, it is not the R2 strip $p < r < p^{3/2}$, and it does not close Hypothesis~R2. \\
-\texttt{r3V\_forces\_\allowbreak r\_sq\_dvd\_L}, \texttt{r3V\_exact\_\allowbreak e1\_balance}, \texttt{r3V\_exact\_\allowbreak e2\_balance} & Private repository \texttt{p2q-regime2-private}, branch \texttt{lean-symmetric-balance}, commit \texttt{2817ab9}, CI run 46765339717, axioms \texttt{propext}, \texttt{Quot.sound}. These are identities under the jump hypotheses; they do not close R2. \\
+\texttt{regime2\_narrow\_\allowbreak hensel\_\allowbreak strip\_\allowbreak empty} & Repository \texttt{p2q-regime2} only, commit \texttt{377282b}, CI run 46764763350, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Hypothesis: $(r-p)^2 < 15p$, together with $p < r$ and $r^2 \mid L(p)$. This is Lemma~\ref{thm:regime2-empty}. It is not a theorem of \texttt{p2q-jumps-lean}, it is not the R2 strip $p < r < p^{3/2}$, and it does not close Hypothesis~R2. \\
+\texttt{r3V\_forces\_\allowbreak r\_sq\_dvd\_L}, \texttt{r3V\_exact\_\allowbreak e1\_balance}, \texttt{r3V\_exact\_\allowbreak e2\_balance} & Repository \texttt{p2q-regime2}, branch \texttt{lean-symmetric-balance}, commit \texttt{2817ab9}, CI run 46765339717, axioms \texttt{propext}, \texttt{Quot.sound}. These are identities under the jump hypotheses; they do not close R2. \\
 \hline
 \end{tabular}}
 \end{center}
@@ -90,7 +90,7 @@ The classical bounds on Euler's totient (Rosser--Schoenfeld 1962, Nicolas-type b
 Item & Status \\
 \hline
 Hypothesis R2, strip $p < r < p^{3/2}$, $r^2 \mid L(p)$ & Open. This is the strip used in the notes of \texttt{p2q-jumps-lean}. \\
-Subcase $(r-p)^2 < 15p$ & Conditional lemma in the private repository \texttt{p2q-regime2-private} only (Lemma~\ref{thm:regime2-empty}); does not close R2. \\
+Subcase $(r-p)^2 < 15p$ & Conditional lemma in the repository \texttt{p2q-regime2} only (Lemma~\ref{thm:regime2-empty}); does not close R2. \\
 Complement of that subcase inside the R2 strip & Open. \\
 Boxes $(7,6)$, $(7,7)$, $(7,8)$ & Computationally empty under the corrected $\varphi/\sigma$ equations (entries only, not kernel proofs): $(7,6)$ has $6871$ prefixes, $\max r = 576$; $(7,7)$ has $170347$ prefixes, $\max r = 18210$; $(7,8)$ has $4548918$ prefixes, $\max r = 1871291$, time $4492.376$\,s; all have $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. Lean certificates have not been written. \texttt{BoxEmpty} is a definition; nothing proves \texttt{BoxEmpty 7 6}, \texttt{BoxEmpty 7 7} or \texttt{BoxEmpty 7 8}. Remain in the formal residual. \\
 Box $(7,9)$ & Open; not started. Ceiling argument covering $646$ depth-$4$ prefixes is only at $25$ of $646$. A finite cutoff does not yet exist on every branch. \\

@@ -10,22 +10,22 @@ A strictly narrower subcase,
 \begin{equation}\label{eq:strip}
 (r-p)^2 < 15p \qquad (\text{equivalently, for } p < r,\  0 < r-p < \sqrt{15p}\,),
 \end{equation}
-is treated only in the private repository \texttt{p2q-regime2-private}. Lemma~\ref{thm:regime2-empty} below is a conditional statement about that subcase alone. It is not a theorem of \texttt{p2q-jumps-lean}, it is not the R2 strip \eqref{eq:R2-strip}, and it does not close Hypothesis~R2. Neither Siegel's theorem nor the $abc$ conjecture is used; the argument is Runge's polynomial squeezing method together with a finite computation. For $N = r^3 V = p^2 q + 12$ with the totient jump $\varphi(N) = \varphi(p^2 q) + 12$, the divisibility $r^2 \mid L(p)$ is formalized in the same private repository as \texttt{r3V\_forces\_r\_sq\_dvd\_L} (kernel-checked there; see Section~\ref{sec:ledger}).
+is treated only in the repository \texttt{p2q-regime2}. Lemma~\ref{thm:regime2-empty} below is a conditional statement about that subcase alone. It is not a theorem of \texttt{p2q-jumps-lean}, it is not the R2 strip \eqref{eq:R2-strip}, and it does not close Hypothesis~R2. Neither Siegel's theorem nor the $abc$ conjecture is used; the argument is Runge's polynomial squeezing method together with a finite computation. For $N = r^3 V = p^2 q + 12$ with the totient jump $\varphi(N) = \varphi(p^2 q) + 12$, the divisibility $r^2 \mid L(p)$ is formalized in the same repository as \texttt{r3V\_forces\_r\_sq\_dvd\_L} (kernel-checked there; see Section~\ref{sec:ledger}).
 
-\begin{lemma}[Conditional emptiness of the subcase $(r-p)^2 < 15p$, in the private repository only]\label{thm:regime2-empty}
+\begin{lemma}[Conditional emptiness of the subcase $(r-p)^2 < 15p$, in the repository \texttt{p2q-regime2} only]\label{thm:regime2-empty}
 There exist no primes $p < r$ satisfying
 \[
 (r-p)^2 < 15p \qquad \text{and} \qquad r^2 \mid L(p) = p^3 - p^2 - 12 .
 \]
-This is a lemma of the private repository \texttt{p2q-regime2-private}. It is not a theorem of \texttt{p2q-\allowbreak jumps-lean}, and it does not close Hypothesis~R2.
+This is a lemma of the repository \texttt{p2q-regime2}. It is not a theorem of \texttt{p2q-\allowbreak jumps-lean}, and it does not close Hypothesis~R2.
 \end{lemma}
 
 \begin{remark}[Scope]
 Lemma~\ref{thm:regime2-empty} excludes only the subcase $(r-p)^2 < 15p$ of the cubic regime. The complementary part of the R2 strip, namely $p < r < p^{3/2}$ with $(r-p)^2 \ge 15p$ and $r^2 \mid L(p)$, is not covered and remains open, as does Hypothesis~R2 itself (see Section~\ref{sec:ledger}).
 \end{remark}
 
-\begin{remark}[Lean status, private repository]
-The Lean statement \texttt{Conjecture3.Regime2.\allowbreak regime2\_\allowbreak narrow\_\allowbreak hensel\_\allowbreak strip\_\allowbreak empty} lives only in \texttt{p2q-regime2-private}. It is kernel-checked there at commit \texttt{377282b}, CI run 46764763350, with standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; no \texttt{sorry}). Its hypothesis \texttt{h\_strip} is $(r-p)^2 < 15p$, together with $p < r$ and $r^2 \mid L(p)$. The equivalence of $(r-p)^2 < 15p$ with $0 < r - p < \sqrt{15p}$ for $p < r$ is elementary, but it is not itself locked in Lean. This statement is not present in \texttt{p2q-jumps-lean}.
+\begin{remark}[Lean status, repository \texttt{p2q-regime2}]
+The Lean statement \texttt{Conjecture3.Regime2.\allowbreak regime2\_\allowbreak narrow\_\allowbreak hensel\_\allowbreak strip\_\allowbreak empty} lives only in \texttt{p2q-regime2}. It is kernel-checked there at commit \texttt{377282b}, CI run 46764763350, with standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; no \texttt{sorry}). Its hypothesis \texttt{h\_strip} is $(r-p)^2 < 15p$, together with $p < r$ and $r^2 \mid L(p)$. The equivalence of $(r-p)^2 < 15p$ with $0 < r - p < \sqrt{15p}$ for $p < r$ is elementary, but it is not itself locked in Lean. This statement is not present in \texttt{p2q-jumps-lean}.
 \end{remark}
 
 \begin{proof}
@@ -102,7 +102,7 @@ Let $N = r^3 V = p^2 q + 12$ ($p \ne q$ primes, $\gcd(r, V) = 1$) with $V = w_1 
     B_2 &= 2p^4 r^3 + p^4 r + p^4 - 2p^3 r^2 - p^3 r - p^3 - 2p^2 r^6 + p^2 r^3 + p^2 r^2\\
         &\quad - 24 p r^3 - 12 p r - 12 p - 12 r^3 + 12 r^2 .
     \end{align*}
-    (Lean: \texttt{r3V\_exact\_e1\_balance}, \texttt{r3V\_exact\_e2\_balance}, kernel-checked in the private repository's CI with standard axioms only.)
+    (Lean: \texttt{r3V\_exact\_e1\_balance}, \texttt{r3V\_exact\_e2\_balance}, kernel-checked in this repository's CI with standard axioms only.)
     \item[(ii)] (\emph{expansions}) For $1 \le \delta \le p$ and $p \to \infty$, expanding (i) gives
     \[
     \frac{e_2}{V} = \frac{\delta}{p^2} + O\!\left(\frac{\delta^2 + 1}{p^3}\right) - \frac{1 + O((\delta+1)/p)}{V},

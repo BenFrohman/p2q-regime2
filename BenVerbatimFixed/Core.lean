@@ -172,10 +172,11 @@ theorem regime2_narrow_hensel_strip_empty_of_check (p r : ℤ)
       rw [h_num1]; exact Int.mul_ediv_cancel_left r (by omega)
     have hp_eq : r - d = p := by dsimp [d]; ring
     have hpos : 0 < p := by omega
-    split_ifs at h_check with h1 h2 h3 h4
+    have hss : s * s = Delta m d := by rw [← hs_sq]; ring
+    split_ifs at h_check with h1 h2 h3
     all_goals first
       | omega
-      | exact h2 (by rw [← hs_sq]; ring)
+      | exact h2 hss
       | exact h3 hmod1
       | (rw [hdiv1, hp_eq] at h_check
          simp [hpos, h_strip, hr, hp] at h_check)

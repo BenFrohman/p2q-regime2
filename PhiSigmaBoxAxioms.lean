@@ -1,0 +1,29 @@
+/-
+Copyright (c) 2026 Benjamin Stanley Frohman. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Benjamin Stanley Frohman
+-/
+import PhiSigmaBox
+
+#print axioms PhiSigmaBox.perm_sum_eq
+#print axioms PhiSigmaBox.sum_sixDivisors
+#print axioms PhiSigmaBox.mem_sixDivisors_iff
+#print axioms PhiSigmaBox.six_lt_facts
+#print axioms PhiSigmaBox.sixDivisors_nodup
+#print axioms PhiSigmaBox.dvd_iff_isDivisorForm
+#print axioms PhiSigmaBox.divisors_eq
+#print axioms PhiSigmaBox.sixDivisors_perm
+#print axioms PhiSigmaBox.sigma_eq
+#print axioms PhiSigmaBox.totient_identity
+#print axioms PhiSigmaBox.totient_eq
+#print axioms PhiSigmaBox.totient_eq_expanded
+#print axioms PhiSigmaBox.sumDivFrom_scan
+#print axioms PhiSigmaBox.sumDivFrom_eq_sigma
+#print axioms PhiSigmaBox.sumDivFrom_classify
+#print axioms PhiSigmaBox.sumDivFrom_closed_form
+#print axioms PhiSigmaBox.checkSigma_sound
+#print axioms PhiSigmaBox.sigma_twelve
+#print axioms PhiSigmaBox.isPrimeB_iff
+#print axioms PhiSigmaBox.checkBox_sound
+#print axioms PhiSigmaBox.demo_cert
+#print axioms PhiSigmaBox.demo_phi_sigma_lt

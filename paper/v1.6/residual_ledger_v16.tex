@@ -1,0 +1,113 @@
+\section{The v1.6 Residual Ledger}\label{sec:ledger}
+
+This section records what is kernel-checked, what is a definition only, and what is computational evidence. These three kinds of statement are kept separate. Nothing in this section is a resolution of Conjecture~3. The residual remains open.
+
+\begin{theorem}[v1.6 residual ledger]\label{thm:master-v16}
+Let $N$ be a putative counterexample to Conjecture~3. The residual consists of the following open cases.
+\begin{enumerate}
+    \item[\textbf{(I)}] \textbf{Residual of the reduction.}
+    \begin{enumerate}
+        \item[(a)] \emph{The six finite square-free reciprocal boxes:} $N = p^2 q\, r_1 \cdots r_{k-2}$ square-free apart from $p^2$, with
+        \[
+        (p, k) \in \bigl\{(7, 6),\, (7, 7),\, (7, 8),\, (7, 9),\, (71, 6),\, (71, 7)\bigr\}.
+        \]
+        All six boxes remain in the formal residual. No box is marked closed until the corresponding computational run finishes with $\texttt{incomplete} = 0$ \emph{and} a Lean certificate is kernel-checked. Live computational status is recorded below as evidence only.
+        \item[(b)] \emph{The weak $2$-adic valuation cores (Theorem~E):} configurations $N = r^2 V$ ($m \in \{3, 4\}$) or $N = r_1^2 r_2^2 V$ ($m \in \{1, 2, 3, 4\}$) with $v_2(\sigma(r^2)) = 0$ and $r_1 r_2 \mid L(p)$. These are open.
+        \item[(c)] \emph{Hypothesis R2 (open).} The remaining strip in the notes of \texttt{p2q-jumps-lean} is
+        \[
+        p < r < p^{3/2} \qquad \text{and} \qquad r^2 \mid L(p) = p^3 - p^2 - 12 .
+        \]
+        There is no theorem named \texttt{regime2\_narrow\_hensel\_strip\_empty} in \texttt{p2q-jumps-lean}, and $(r-p)^2 < 15p$ is not the hypothesis used there. A narrower subcase $(r-p)^2 < 15p$ is treated only as Lemma~\ref{thm:regime2-empty} in the private repository \texttt{p2q-regime2-private}; that lemma does not close Hypothesis~R2.
+    \end{enumerate}
+    \item[\textbf{(II)}] \textbf{Conditional closure.} Assume Schinzel's Hypothesis~H and the quantitative Hardy--Littlewood prime $k$-tuples conjecture. Any closure obtained this way is conditional on these hypotheses.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Separation of kernel-checked statements, definitions, and computational evidence}
+
+\paragraph{Kernel-checked statements.}
+The following statements have been kernel-checked in Lean~4. Each is recorded with its repository, commit, CI run and axioms. None of them closes the residual.
+\begin{center}
+{\small\begin{tabular}{p{3.4cm}p{10.0cm}}
+\hline
+Statement & Location and axioms \\
+\hline
+\texttt{regime2\_narrow\_\allowbreak hensel\_\allowbreak strip\_\allowbreak empty} & Private repository \texttt{p2q-regime2-private} only, commit \texttt{377282b}, CI run 46764763350, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Hypothesis: $(r-p)^2 < 15p$, together with $p < r$ and $r^2 \mid L(p)$. This is Lemma~\ref{thm:regime2-empty}. It is not a theorem of \texttt{p2q-jumps-lean}, it is not the R2 strip $p < r < p^{3/2}$, and it does not close Hypothesis~R2. \\
+\texttt{r3V\_forces\_\allowbreak r\_sq\_dvd\_L}, \texttt{r3V\_exact\_\allowbreak e1\_balance}, \texttt{r3V\_exact\_\allowbreak e2\_balance} & Private repository \texttt{p2q-regime2-private}, branch \texttt{lean-symmetric-balance}, commit \texttt{2817ab9}, CI run 46765339717, axioms \texttt{propext}, \texttt{Quot.sound}. These are identities under the jump hypotheses; they do not close R2. \\
+\hline
+\end{tabular}}
+\end{center}
+
+\paragraph{Definitions only.}
+\texttt{BoxEmpty} is a definition. Nothing proves \texttt{BoxEmpty 7 6}, \texttt{BoxEmpty 7 7} or \texttt{BoxEmpty 7 8}; those remain unproved, and Lean certificates for these boxes have not been written. A \texttt{decide} certificate for $(7,6)$ would require the abundancy ceiling, the $\varphi$ lower bound, and \texttt{v\_cutoff} to be Lean theorems first.
+
+\paragraph{Names in \texttt{PhiSigmaBox/Certificate.lean}.}
+The exact names, inside the namespace \texttt{PhiSigmaBox} in the author's \texttt{PhiSigmaBox/\allowbreak Certificate.lean}, are:
+\texttt{sigma}~$n$ (defined as \texttt{sumFrom}~$n$~$1$~$n$),
+\texttt{sigmaForm}~$p$~$q$,
+\texttt{phiForm}~$p$~$q$,
+\texttt{sigma\_p2q},
+\texttt{phi\_rhs\_gap},
+\texttt{sigma\_rhs\_gap},
+\texttt{gap\_at\_p\_71},
+\texttt{dvd\_p2\_mul\_q\_iff},
+\texttt{IsSix},
+\texttt{geSum},
+\texttt{scan},
+\texttt{sumFrom\_eq\_scan},
+\texttt{six\_distinct},
+\texttt{six\_sum\_form},
+\texttt{IsPhiSigmaHit},
+and \texttt{BoxEmpty}.
+\texttt{IsPhiSigmaHit} multiplies \texttt{phiForm}~$p$~$q$ $+ 12$ and \texttt{sigma}~$(p^2 q) + 12$; it does not call Euler's totient. \texttt{BoxEmpty} is a definition. Nothing proves \texttt{BoxEmpty 7 6}, \texttt{BoxEmpty 7 7} or \texttt{BoxEmpty 7 8}.
+This draft does not identify \texttt{phiForm} with \texttt{Nat.totient}. These names are as in the author's \texttt{PhiSigmaBox/Certificate.lean}; the file is not yet in this repository.
+
+\paragraph{Computational evidence (not proof).}
+No computational run is recorded as a kernel proof. No unfinished box is marked closed. Live status locked to the author's confirmation at 6:27\,PM CT, 1~December 2026:
+\begin{center}
+{\small\begin{tabular}{p{2.1cm}p{11.2cm}}
+\hline
+Box $(p,k)$ & Live status (author's computation; not kernel-checked) \\
+\hline
+$(7,6)$ & Closed under the corrected $\varphi/\sigma$ equations as a computational entry only: $6871$ prefixes, $\max r = 576$, $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. Recorded as computationally empty. Not a kernel proof. \texttt{BoxEmpty 7 6} remains a definition. The box stays in the formal residual. \\
+$(7,7)$ & Closed under the corrected $\varphi/\sigma$ equations as a computational entry only: $170347$ prefixes, $\max r = 18210$, $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. Recorded as computationally empty. Not a kernel proof. \texttt{BoxEmpty 7 7} remains a definition. The box stays in the formal residual. \\
+$(7,8)$ & Closed under the corrected $\varphi/\sigma$ equations as a computational entry only. Final log: $\texttt{VERIFIED RESULT (p=7, k=8): time=4492.376s | checked=4548918 | hits=0 | max\_r\_bound=1871291 | incomplete=0 | singular=0}$. Recorded as computationally empty ($\texttt{incomplete} = 0$, $\texttt{hits} = 0$, $\texttt{singular} = 0$). Not a kernel proof. \texttt{BoxEmpty 7 8} remains a definition. The box stays in the formal residual. \\
+$(7,9)$ & Not started. The separate ceiling argument covering $646$ depth-$4$ prefixes is only at $25$ of $646$. A finite cutoff does not yet exist on every branch. \\
+$(71,6)$ & Not listed in the 6:27\,PM CT confirmation. Kept as author-reported evidence only ($216{,}892{,}242$ prefixes, max bound $2{,}029{,}123$, $0$ solutions, $\texttt{incomplete} = 0$), not reconfirmed, and not among the closed entries. The box stays in the formal residual. \\
+$(71,7)$ & Three parts, each past $7.05 \times 10^{8}$ solved prefixes, with $\texttt{hits} = 0$ and $\texttt{incomplete} = 0$ on the progress lines. Remains open until those runs complete. \\
+\hline
+\end{tabular}}
+\end{center}
+
+The Cauchy bound is a per-prefix termination certificate only. It does not by itself close the full tree for higher $k$. No unfinished box is marked closed.
+
+The classical bounds on Euler's totient (Rosser--Schoenfeld 1962, Nicolas-type bounds, and the relation to $\sigma$) are, per the author, already sufficient for the finite-cutoff arguments in the Python certificate. They are cited classical results, not Lean theorems, and they do not close the open residual cases. The residual remains open for $(7,9)$ and $(71,7)$.
+
+\subsection*{Status of the residual}
+\begin{center}
+\begin{tabular}{p{4.3cm}p{9.2cm}}
+\hline
+Item & Status \\
+\hline
+Hypothesis R2, strip $p < r < p^{3/2}$, $r^2 \mid L(p)$ & Open. This is the strip used in the notes of \texttt{p2q-jumps-lean}. \\
+Subcase $(r-p)^2 < 15p$ & Conditional lemma in the private repository \texttt{p2q-regime2-private} only (Lemma~\ref{thm:regime2-empty}); does not close R2. \\
+Complement of that subcase inside the R2 strip & Open. \\
+Boxes $(7,6)$, $(7,7)$, $(7,8)$ & Computationally empty under the corrected $\varphi/\sigma$ equations (entries only, not kernel proofs): $(7,6)$ has $6871$ prefixes, $\max r = 576$; $(7,7)$ has $170347$ prefixes, $\max r = 18210$; $(7,8)$ has $4548918$ prefixes, $\max r = 1871291$, time $4492.376$\,s; all have $\texttt{incomplete} = 0$, $\texttt{singular} = 0$, $\texttt{hits} = 0$. Lean certificates have not been written. \texttt{BoxEmpty} is a definition; nothing proves \texttt{BoxEmpty 7 6}, \texttt{BoxEmpty 7 7} or \texttt{BoxEmpty 7 8}. Remain in the formal residual. \\
+Box $(7,9)$ & Open; not started. Ceiling argument covering $646$ depth-$4$ prefixes is only at $25$ of $646$. A finite cutoff does not yet exist on every branch. \\
+Box $(71,6)$ & Author-reported evidence only, not reconfirmed, and not among the closed entries. Remains in the formal residual. \\
+Box $(71,7)$ & Open. Three parts each past $7.05 \times 10^{8}$ solved prefixes, $\texttt{hits} = 0$ and $\texttt{incomplete} = 0$ on the progress lines. Remains open until those runs complete. \\
+Weak $2$-adic cores & Open. \\
+Part II (Hypothesis~H / Hardy--Littlewood) & Conditional. \\
+Granville / $abc$ & Conditional; does not close the strip. \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{Conditional and non-claims}
+\begin{itemize}
+    \item Part~II is conditional on Schinzel's Hypothesis~H and the Hardy--Littlewood conjecture.
+    \item Granville's $abc$-based route is conditional and does not close the strip.
+    \item No claim is made about any Clay Millennium problem, and no full resolution of Conjecture~3 is claimed.
+    \item Computational results are not kernel proofs. No unfinished box is marked closed. A box is not empty until its process terminates with a final $\texttt{incomplete} = 0$ line, and it stays in the formal residual until a Lean certificate is kernel-checked.
+    \item The residual remains open.
+\end{itemize}

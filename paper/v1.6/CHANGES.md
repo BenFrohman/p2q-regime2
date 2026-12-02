@@ -70,3 +70,13 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 
 - Recorded that the classical bounds on Euler's totient (Rosser--Schoenfeld 1962, Nicolas-type bounds, and the relation to σ) are, per the author, sufficient for the finite-cutoff arguments in the Python certificate. They are cited classical results, not Lean theorems, and they do not close the open residual cases. No page-level bibliographic details are given (none were already in the bibliography).
 - The residual remains open for (7,9) and (71,7).
+
+## t1251u exact PhiSigmaBox names (grepped)
+
+- The PhiSigmaBox name list is corrected to the identifiers actually declared on branch `phisigma-box`, commit `3e8a486`, after grepping `PhiSigmaBox/BoxDefs.lean` and `PhiSigmaBox/Certificate.lean`.
+- `BoxDefs.lean`: `sigmaForm`, `phiForm`.
+- `Certificate.lean`: `sixDivisors`, `sum_sixDivisors`, `sigma_eq`, `totient_identity`, `totient_eq`, `totient_eq_expanded`, `sumDivFrom`, `sumDivFrom_scan`, `sumDivFrom_eq_sigma`, `sumDivFrom_classify`, `sumDivFrom_closed_form`, `checkSigma`, `checkSigma_sound`.
+- The earlier list (`sigma_p2q`, `phi_rhs_gap`, `sigma_rhs_gap`, `gap_at_p_71`, `dvd_p2_mul_q_iff`, `IsSix`, `geSum`, `scan`, `sumFrom_eq_scan`, `six_distinct`, `six_sum_form`, `IsPhiSigmaHit`, and `BoxEmpty` as a declaration in those files) does not match the files and is withdrawn.
+- There is no declaration named `BoxEmpty` in those two files. Nothing proves emptiness of the boxes (7,6), (7,7) or (7,8). If the name appears at all, it is not a proved theorem.
+- `totient_eq` and `sigma_eq` are exact identities (the former uses Mathlib `Nat.totient_mul`, `Nat.totient_prime_pow`, `Nat.totient_prime`). No new claim about classical totient bounds is added here.
+- (7,6), (7,7) and (7,8) remain computational only (author's sweep: incomplete=0, hits=0, singular=0). (7,9) and (71,7) remain open. The residual remains open.

@@ -18,5 +18,8 @@ name = "PhiSigmaBox"
 name = "SymmetricBalance"
 
 [[lean_lib]]
+name = "BenT825uFix"
+
+[[lean_lib]]
 name = "BenVerbatimFixed"
 globs = ["BenVerbatimFixed", "BenVerbatimFixed.+"]

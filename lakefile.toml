@@ -12,5 +12,11 @@ rev = "v4.26.0"
 name = "Regime2"
 
 [[lean_lib]]
+name = "PhiSigmaBox"
+
+[[lean_lib]]
+name = "SymmetricBalance"
+
+[[lean_lib]]
 name = "BenVerbatimFixed"
 globs = ["BenVerbatimFixed", "BenVerbatimFixed.+"]

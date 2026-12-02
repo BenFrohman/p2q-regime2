@@ -42,3 +42,13 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 - Closed forms in `PhiSigmaBox/Certificate.lean` are named as the author listed them: `sumFrom`, `geSum`, `sigma_p2q`, `phi_rhs_gap`. `phiForm` is not identified with Euler's totient. A remark records that the `phisigma-box` branch currently uses different identifiers.
 - The Cauchy bound applies only at depth k-3 to one fixed prefix and does not by itself close the full tree for higher k.
 - No box is marked closed until its run finishes with incomplete=0 and a Lean certificate is kernel-checked. The residual remains open.
+
+## t828u lock (6:27 PM CT)
+
+- Locked the computational ledger to the author's confirmed wording.
+- (7,6) and (7,7) are computationally empty under the corrected φ/σ equations (entries only, not kernel proofs): (7,6) 6871 prefixes, max r=576; (7,7) 170347 prefixes, max r=18210; both incomplete=0, singular=0, hits=0.
+- (7,8): finished r1=11 and r1=13 (incomplete=0); has not reached r1=17. Not empty until the process terminates with a final incomplete=0 line. The earlier 4,548,918 row is replaced.
+- (7,9): not started. Separate ceiling argument covering 646 depth-4 prefixes is only at 25 of 646. A finite cutoff does not yet exist on every branch.
+- (71,7): three parts each past 7.05×10^8 solved prefixes, hits=0 and incomplete=0 on progress lines. Remains open until those runs complete.
+- (71,6) was not listed in this confirmation: kept as author-reported evidence only, not reconfirmed, and not among the closed entries.
+- The Cauchy bound is a per-prefix termination certificate only. No unfinished box is marked closed. The residual remains open.

@@ -16,7 +16,7 @@ Only proofs changed (see `docs/T825U_FIX.md`).
 
 * The finite range `d ≤ 4492` is closed with the kernel-checked certificates
   `Conjecture3.Regime2.allPairs` / `checkPair_sound` (fuelled Newton square root re-verified by a
-  bracket, no `Nat.sqrt` or `Nat.Prime` inside the checker; `decide +kernel`, no `native_decide`).
+  bracket, no `Nat.sqrt` or `Nat.Prime` inside the checker; checked by `decide +kernel` in the kernel).
 * `checkSmallRange_true` (Ben's own Boolean checker, definition unchanged) is now proved AFTER the
   main theorem, as a corollary of it, instead of by `decide` (which cannot evaluate `Nat.sqrt` /
   `Nat.Prime` in the kernel).

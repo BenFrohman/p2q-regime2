@@ -33,6 +33,11 @@ jobs:
         run: |
           set -o pipefail
           lake build BenVerbatimFixed.Core 2>&1 | tee ci-out/build.log
+      - name: '#print axioms (Core, certificate as hypothesis)'
+        run: |
+          set -o pipefail
+          lake env lean Axioms_BenVerbatimFixedCore.lean 2>&1 | tee ci-out/axioms.txt
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" ci-out/axioms.txt)" = 2
       - name: sorry / admit / native_decide / axiom scan (every .lean file + full log)
         if: always()
         run: |

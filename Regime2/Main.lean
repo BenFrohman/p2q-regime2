@@ -4,10 +4,50 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 import Regime2.Checker
-import Regime2.Certs1
-import Regime2.Certs2
-import Regime2.Certs3
-import Regime2.Certs4
+import Regime2.Certs.M1
+import Regime2.Certs.M2
+import Regime2.Certs.M3
+import Regime2.Certs.M4
+import Regime2.Certs.M5
+import Regime2.Certs.M6
+import Regime2.Certs.M7
+import Regime2.Certs.M8
+import Regime2.Certs.M9
+import Regime2.Certs.M10
+import Regime2.Certs.M11
+import Regime2.Certs.M12
+import Regime2.Certs.M13
+import Regime2.Certs.M14
+import Regime2.Certs.M15
+import Regime2.Certs.M16
+import Regime2.Certs.M17
+import Regime2.Certs.M18
+import Regime2.Certs.M19
+import Regime2.Certs.M20
+import Regime2.Certs.M21
+import Regime2.Certs.M22
+import Regime2.Certs.M23
+import Regime2.Certs.M24
+import Regime2.Certs.M25
+import Regime2.Certs.M26
+import Regime2.Certs.M27
+import Regime2.Certs.M28
+import Regime2.Certs.M29
+import Regime2.Certs.M30
+import Regime2.Certs.M31
+import Regime2.Certs.M32
+import Regime2.Certs.M33
+import Regime2.Certs.M34
+import Regime2.Certs.M35
+import Regime2.Certs.M36
+import Regime2.Certs.M37
+import Regime2.Certs.M38
+import Regime2.Certs.M39
+import Regime2.Certs.M40
+import Regime2.Certs.M41
+import Regime2.Certs.M42
+import Regime2.Certs.M43
+import Regime2.Certs.M44
 
 /-!
 # Regime 2: the narrow Hensel strip is empty
@@ -1541,14 +1581,10 @@ theorem regime2_narrow_hensel_strip_empty (p r : ℤ)
     have hc := allPairs m d hm1 hm44 hd1 (by omega)
     rcases checkPair_sound m d s r hm1 hs_sq h_num1 hc (by omega) h_strip with h6 | h49
     · subst h6
-      first
-      | exact absurd hr (by norm_num)
-      | exact absurd hr (by decide)
-      | (rw [show Int.toNat 6 = 6 from rfl] at hr; norm_num at hr)
+      change Nat.Prime 6 at hr
+      norm_num at hr
     · subst h49
-      first
-      | exact absurd hr (by norm_num)
-      | exact absurd hr (by decide)
-      | (rw [show Int.toNat 49 = 49 from rfl] at hr; norm_num at hr)
+      change Nat.Prime 49 at hr
+      norm_num at hr
 
 end Conjecture3.Regime2

@@ -60,3 +60,8 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 - `BoxEmpty` is a definition. Nothing proves `BoxEmpty 7 6` or `BoxEmpty 7 7`.
 - The earlier remark about `sumDivFrom` / `totient_eq` on branch `phisigma-box` is removed. The file containing the author's names was not found in this repository, in `p2q-jumps-lean`, or on the box; the ledger notes: names as in the author's `PhiSigmaBox/Certificate.lean`; file not yet in this repository.
 - The residual remains open.
+
+## t830u (7,8) final log
+
+- (7,8) is now computationally empty under the corrected φ/σ equations, as a computational entry only. Final log: time=4492.376s, checked=4548918, hits=0, max_r_bound=1871291, incomplete=0, singular=0. `BoxEmpty 7 8` remains a definition; nothing proves it.
+- The residual remains open for (7,9) and (71,7), and for Hypothesis R2 and the weak 2-adic cores.

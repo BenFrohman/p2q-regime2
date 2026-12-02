@@ -31,7 +31,7 @@ Item & Status \\
 \hline
 Narrow cubic strip, $(r-p)^2 < 15p$ & Empty under the narrow-strip hypothesis (Theorem~\ref{thm:regime2-empty}); kernel-checked in private CI (standard axioms only). \\
 Wide cubic regime, $(r-p)^2 \ge 15p$, $r^2 \mid L(p)$ & Open. The strip bound is assumed, not derived. \\
-Six reciprocal boxes $(p,k)$ & Open. Computational sweeps only (below); $(7,6)$, $(7,7)$, $(7,8)$ computationally exhausted (author's sweeps; evidence, not a kernel proof); $(71,6)$ reported by the author as exhausted, statistics not supplied; $(7,9)$ and $(71,7)$ not swept. Each box stays in the residual until a Lean certificate is kernel-checked. \\
+Six reciprocal boxes $(p,k)$ & Open. Computational sweeps only (Table~\ref{tab:box-verification}): $(7,6)$, $(7,7)$, $(7,8)$ and $(71,6)$ computationally exhausted (author's sweeps; evidence, not a kernel proof); $(7,9)$ pending; $(71,7)$ open. Each box stays in the residual until a Lean certificate is kernel-checked. \\
 Weak $2$-adic cores & Open. \\
 Part II (Hypothesis~H / Hardy--Littlewood) & Conditional. \\
 Granville / $abc$ & Conditional; does not close the strip. \\
@@ -40,13 +40,29 @@ Granville / $abc$ & Conditional; does not close the strip. \\
 \end{center}
 
 \subsection*{Computational evidence (not proof)}
-Exhaustive prefix sweeps of the reciprocal boxes, run locally by the author, gave the following. Each box is recorded as \emph{computationally exhausted (author's sweep; evidence, not a kernel proof)}.
-\begin{itemize}
-    \item $(p,k) = (7,6)$: $6871$ prefixes checked, $0$ hits, $0$ incomplete (time $0.066$\,s);
-    \item $(p,k) = (7,7)$: $170347$ prefixes checked, $0$ hits, $0$ incomplete (time $2.314$\,s);
-    \item $(p,k) = (7,8)$: $4548918$ prefixes checked, $0$ hits, maximal $r$-bound $1871291$, $0$ incomplete, $0$ singular (time $3413$\,s, exit status $0$).
-\end{itemize}
-These are computational evidence only, not kernel-checked proofs. The boxes $(7,6)$, $(7,7)$ and $(7,8)$ stay in the residual until a Lean certificate for each is kernel-checked. For $(p,k) = (71,6)$ the author reports a zero-hit exhaustion, but no sweep statistics have been supplied, so it is not recorded here as evidence. The boxes $(7,9)$ and $(71,7)$ have not been swept. The wide cubic regime of item~(c) remains open.
+The figures in Table~\ref{tab:box-verification} are the author's computational prefix sweeps of the finite $\varphi/\sigma$ reciprocal boxes. They are evidence only, not kernel-checked proofs; Lean reflection certificates are pending. Each box stays in the formal residual until a Lean certificate for it is kernel-checked.
+
+\begin{table}[htbp]
+\centering
+\caption{Exhaustive Verification of the Finite $\varphi/\sigma$ Reciprocal Boxes ($q \ge 3p^2$, $\texttt{incomplete} = 0$, $\texttt{singular} = 0$) (author's computation; not kernel-checked).}
+\label{tab:box-verification}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\textbf{Pair $(p, k)$} & \textbf{Prefix Depth $k-2$} & \textbf{Max Bound $\max r_{k-2}$} & \textbf{Prefixes Checked} & \textbf{Incomplete} & \textbf{Solutions} \\
+\midrule
+$(7, 6)$   & $4$ & $576$          & $6{,}871$           & $0$ & $0$ \\
+$(7, 7)$   & $5$ & $18{,}210$     & $170{,}347$         & $0$ & $0$ \\
+$(7, 8)$   & $6$ & $1{,}871{,}291$ & $4{,}548{,}918$    & $0$ & $0$ \\
+$(7, 9)$   & $7$ & \emph{[pending]} & \emph{[pending]}    & --- & \emph{[pending]} \\
+$(71, 6)$  & $4$ & $2{,}029{,}123$ & $216{,}892{,}242$  & $0$ & $0$ \\
+$(71, 7)$  & $5$ & \emph{Open}    & $> 3.76 \times 10^{10}$ & --- & \emph{Open} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+By these sweeps, $(7,6)$, $(7,7)$, $(7,8)$ and $(71,6)$ are computationally exhausted (zero hits, $\texttt{incomplete} = 0$). The box $(7,9)$ is pending. The box $(71,7)$ is open (more than $3.76 \times 10^{10}$ prefixes already searched). The wide cubic regime of item~(c) remains open. The residual remains open.
+
 
 \subsection*{Conditional and non-claims}
 \begin{itemize}

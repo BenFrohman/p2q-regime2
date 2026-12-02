@@ -22,3 +22,9 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 - `(71,6)`: reported by the author, no statistics supplied; not recorded as evidence.
 
 - Lean status remark now reads: kernel-checked in Lean 4 (commit 377282b, CI run 46764763350, standard axioms only), under the strip hypothesis `(r-p)^2 < 15p`; the equivalence with `0 < r-p < sqrt(15p)` is not Lean-locked.
+
+## t824u box table
+
+- Added Table `tab:box-verification` with the author's prefix-sweep counts (numbers verbatim). Caption kept, with the addition `(author's computation; not kernel-checked)`.
+- Surrounding text states that the sweeps are evidence only; Lean reflection certificates are pending; the boxes stay in the formal residual.
+- Ledger update: $(7,6)$, $(7,7)$, $(7,8)$ and $(71,6)$ computationally exhausted (author's sweeps; evidence only); $(7,9)$ pending; $(71,7)$ open; wide cubic regime open; residual open. Removed the earlier note that statistics for $(71,6)$ were not supplied.

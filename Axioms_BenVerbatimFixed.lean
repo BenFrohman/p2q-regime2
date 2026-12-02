@@ -5,4 +5,5 @@ Authors: Benjamin Stanley Frohman
 -/
 import BenVerbatimFixed
 
+#print axioms Conjecture3.Regime2.BenVerbatimFixed.delta9_not_sq_large
 #print axioms Conjecture3.Regime2.BenVerbatimFixed.regime2_narrow_hensel_strip_empty

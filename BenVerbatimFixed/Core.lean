@@ -4,10 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 import BenVerbatimFixed.Defs
+import Regime2.Main
 
-/-! Ben's `delta9_not_sq_large` and the main argument, fixed (see `BEN_T825U_FIXES.diff`).
-The statement of the main theorem is unchanged; the certificate `checkSmallRange = true` is a
-hypothesis here and is supplied by `Check.lean` in `Final.lean`. -/
+/-! Ben's `delta9_not_sq_large` and `regime2_narrow_hensel_strip_empty`, fixed (see
+`BEN_T825U_FIXES.diff`). Both statements are exactly Ben's. The theorem is unconditional: the
+finite range `d ≤ 4492` is closed by main's fuelled Newton checker (`Regime2.CheckerDefs`) and its
+chunked `decide +kernel` certificates (`Regime2.Certs.M1` .. `M44`), via
+`Conjecture3.Regime2.allPairs` and `Conjecture3.Regime2.checkPair_sound`. Ben's `checkSmallRange`
+(in `Defs.lean`) is kept as an unused definition: `decide` cannot evaluate it because `Nat.sqrt`
+and `Nat.Prime` do not reduce in the kernel. -/
 
 namespace Conjecture3.Regime2.BenVerbatimFixed
 
@@ -81,10 +86,10 @@ lemma delta9_not_sq_large (m d : ℤ) (hm1 : 1 ≤ m) (hm2 : m ≤ 45) (hd : 449
       nlinarith [mul_nonneg h2 h2, h2]
 
 set_option maxHeartbeats 4000000 in
-theorem regime2_narrow_hensel_strip_empty_of_check (p r : ℤ)
+theorem regime2_narrow_hensel_strip_empty (p r : ℤ)
     (hp : Nat.Prime p.toNat) (hr : Nat.Prime r.toNat)
     (h_lower : p < r) (h_strip : (r - p) ^ 2 < 15 * p)
-    (h_div : r ^ 2 ∣ L p) : checkSmallRange = true → False := by
+    (h_div : r ^ 2 ∣ L p) : False := by
   have hp_pos : 2 ≤ p := by have := hp.two_le; omega
   have hr_pos : 3 ≤ r := by linarith
   set d : ℤ := r - p
@@ -145,40 +150,25 @@ theorem regime2_narrow_hensel_strip_empty_of_check (p r : ℤ)
     have h_lt1 : Q m d - 1 < 3 * s := by nlinarith
     have h_lt2 : 3 * s < Q m d + 1 := by nlinarith
     have h_eq : 3 * s = Q m d := by linarith
-    exact fun _ => h_neq (by rw [← h9s, h_eq])
+    exact h_neq (by rw [← h9s, h_eq])
   · have hd_le : d ≤ 4492 := by linarith
-    intro checkSmallRange_true
-    have h_check := checkSmallRange_true
-    simp only [checkSmallRange, List.all_eq_true, List.mem_range] at h_check
-    specialize h_check (m - 1).toNat (by omega) (d - 1).toNat (by omega)
-    have hm_cast : (↑((m - 1).toNat + 1) : ℤ) = m := by omega
-    have hd_cast : (↑((d - 1).toNat + 1) : ℤ) = d := by omega
-    rw [hm_cast, hd_cast] at h_check
-    have h_disc_nonneg : 0 ≤ Delta m d := by rw [← hs_sq]; exact sq_nonneg s
-    have hσ : ((Delta m d).toNat.sqrt : ℤ) = s := by
-      have hnat : (Delta m d).toNat = s.toNat ^ 2 := by
-        have hz : ((Delta m d).toNat : ℤ) = ((s.toNat ^ 2 : ℕ) : ℤ) := by
-          rw [Int.toNat_of_nonneg h_disc_nonneg]
-          push_cast
-          rw [Int.toNat_of_nonneg hs_nonneg, hs_sq]
-        exact_mod_cast hz
-      rw [hnat, Nat.sqrt_eq']
-      exact Int.toNat_of_nonneg hs_nonneg
-    rw [hσ] at h_check
     have h_num1 : 3 * d ^ 2 + 2 * d + s = 2 * m * r := by dsimp [s]; ring
-    have hmod1 : ((3 * d ^ 2 + 2 * d + s) % (2 * m) == 0) = true := by
-      rw [h_num1, Int.mul_emod_right]; rfl
-    have hdiv1 : (3 * d ^ 2 + 2 * d + s) / (2 * m) = r := by
-      rw [h_num1]; exact Int.mul_ediv_cancel_left r (by omega)
     have hp_eq : r - d = p := by dsimp [d]; ring
-    have hpos : 0 < p := by omega
-    have hss : s * s = Delta m d := by rw [← hs_sq]; ring
-    split_ifs at h_check with h1 h2 h3
-    all_goals first
-      | omega
-      | exact h2 hss
-      | exact h3 hmod1
-      | (rw [hdiv1, hp_eq] at h_check
-         simp [hpos, h_strip, hr, hp] at h_check)
+    have hm44 : m ≤ 44 := by
+      by_contra h
+      push_neg at h
+      have h1 : 45 * r ^ 2 ≤ m * r ^ 2 := mul_le_mul_of_nonneg_right (by omega) (sq_nonneg r)
+      have hA : 3 * d ^ 2 + 2 * d < 45 * r := by nlinarith
+      have h2 : (3 * d ^ 2 + 2 * d) * r < 45 * r * r := mul_lt_mul_of_pos_right hA (by linarith)
+      nlinarith [pow_pos (by linarith : (0 : ℤ) < d) 3]
+    have hc := Conjecture3.Regime2.allPairs m d hm_ge1 hm44 hd_pos hd_le
+    rcases Conjecture3.Regime2.checkPair_sound m d s r hm_ge1 (hs_sq.trans rfl) h_num1 hc
+        (by rw [hp_eq]; omega) (by rw [hp_eq]; exact h_strip) with h6 | h49
+    · rw [h6] at hr
+      change Nat.Prime 6 at hr
+      norm_num at hr
+    · rw [h49] at hr
+      change Nat.Prime 49 at hr
+      norm_num at hr
 
 end Conjecture3.Regime2.BenVerbatimFixed

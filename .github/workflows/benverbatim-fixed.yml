@@ -1,134 +1,12 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
 name: BenVerbatimFixed CI
-
 on:
   push:
-    branches: ['ben-verbatim-t825u-fixed*']
   workflow_dispatch:
-
 jobs:
-  core:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install elan
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Manifest
-        run: |
-          mkdir -p ci-out
-          {
-            echo "commit: $(git rev-parse HEAD)"
-            echo "lean-toolchain: $(cat lean-toolchain)"
-            echo "lean --version: $(lean --version)"
-            echo "date (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          } | tee ci-out/manifest.txt
-          cp lake-manifest.json ci-out/lake-manifest.json
-          sha256sum $(git ls-files '*.lean') | tee ci-out/lean-sha256.txt
-      - name: Get Mathlib cache
-        run: lake exe cache get
-      - name: lake build BenVerbatimFixed.Core
-        run: |
-          set -o pipefail
-          lake build BenVerbatimFixed.Core 2>&1 | tee ci-out/build.log
-      - name: '#print axioms (Core, certificate as hypothesis)'
-        run: |
-          set -o pipefail
-          lake env lean Axioms_BenVerbatimFixedCore.lean 2>&1 | tee ci-out/axioms.txt
-          test "$(tr '\n' ' ' < ci-out/axioms.txt | sed 's/  */ /g' | grep -o "depends on axioms: \[propext, Classical.choice, Quot.sound\]" | wc -l)" = 2
-      - name: sorry / admit / native_decide / axiom scan (every .lean file + full log)
-        if: always()
-        run: |
-          set -o pipefail
-          python3 scripts/scan.py ci-out/build.log 2>&1 | tee ci-out/scan.txt
-      - name: Upload artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: fixed-core
-          path: ci-out/
-  check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install elan
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Manifest
-        run: |
-          mkdir -p ci-out
-          {
-            echo "commit: $(git rev-parse HEAD)"
-            echo "lean-toolchain: $(cat lean-toolchain)"
-            echo "lean --version: $(lean --version)"
-            echo "date (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          } | tee ci-out/manifest.txt
-          cp lake-manifest.json ci-out/lake-manifest.json
-          sha256sum $(git ls-files '*.lean') | tee ci-out/lean-sha256.txt
-      - name: Get Mathlib cache
-        run: lake exe cache get
-      - name: lake build BenVerbatimFixed.Check
-        run: |
-          set -o pipefail
-          lake build BenVerbatimFixed.Check 2>&1 | tee ci-out/build.log
-      - name: sorry / admit / native_decide / axiom scan (every .lean file + full log)
-        if: always()
-        run: |
-          set -o pipefail
-          python3 scripts/scan.py ci-out/build.log 2>&1 | tee ci-out/scan.txt
-      - name: Upload artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: fixed-check
-          path: ci-out/
-  diag:
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install elan
-        run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Manifest
-        run: |
-          mkdir -p ci-out
-          {
-            echo "commit: $(git rev-parse HEAD)"
-            echo "lean-toolchain: $(cat lean-toolchain)"
-            echo "lean --version: $(lean --version)"
-            echo "date (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          } | tee ci-out/manifest.txt
-          cp lake-manifest.json ci-out/lake-manifest.json
-          sha256sum $(git ls-files '*.lean') | tee ci-out/lean-sha256.txt
-      - name: Get Mathlib cache
-        run: lake exe cache get
-      - name: lake build BenVerbatimFixed.CheckDiag
-        run: |
-          set -o pipefail
-          lake build BenVerbatimFixed.CheckDiag 2>&1 | tee ci-out/build.log
-      - name: sorry / admit / native_decide / axiom scan (every .lean file + full log)
-        if: always()
-        run: |
-          set -o pipefail
-          python3 scripts/scan.py ci-out/build.log 2>&1 | tee ci-out/scan.txt
-      - name: Upload artifact
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: fixed-diag
-          path: ci-out/
-  final:
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    needs: [core, check]
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - name: Install elan
@@ -157,7 +35,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Axioms_BenVerbatimFixed.lean 2>&1 | tee ci-out/axioms.txt
-          grep -q "depends on axioms: \[propext, Classical.choice, Quot.sound\]" ci-out/axioms.txt
+          test "$(tr '\n' ' ' < ci-out/axioms.txt | sed 's/  */ /g' | grep -o "depends on axioms: \[propext, Classical.choice, Quot.sound\]" | wc -l)" = 2
       - name: sorry / admit / native_decide / axiom scan (every .lean file + full log)
         if: always()
         run: |
@@ -167,5 +45,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fixed-final
+          name: benverbatim-fixed
           path: ci-out/

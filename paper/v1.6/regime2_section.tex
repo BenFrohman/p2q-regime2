@@ -1,0 +1,118 @@
+\section{Hypothesis R2 and a narrower subcase}\label{sec:regime2}
+
+Hypothesis~R2 is open. In the notes of the repository \texttt{p2q-jumps-lean}, the remaining strip for this hypothesis is
+\begin{equation}\label{eq:R2-strip}
+p < r < p^{3/2} \qquad \text{and} \qquad r^2 \mid L(p) = p^3 - p^2 - 12 .
+\end{equation}
+There is no theorem named \texttt{regime2\_narrow\_hensel\_strip\_empty} in \texttt{p2q-jumps-lean}, and $(r-p)^2 < 15p$ is not the hypothesis used there.
+
+A strictly narrower subcase,
+\begin{equation}\label{eq:strip}
+(r-p)^2 < 15p \qquad (\text{equivalently, for } p < r,\  0 < r-p < \sqrt{15p}\,),
+\end{equation}
+is treated only in the private repository \texttt{p2q-regime2-private}. Lemma~\ref{thm:regime2-empty} below is a conditional statement about that subcase alone. It is not a theorem of \texttt{p2q-jumps-lean}, it is not the R2 strip \eqref{eq:R2-strip}, and it does not close Hypothesis~R2. Neither Siegel's theorem nor the $abc$ conjecture is used; the argument is Runge's polynomial squeezing method together with a finite computation. For $N = r^3 V = p^2 q + 12$ with the totient jump $\varphi(N) = \varphi(p^2 q) + 12$, the divisibility $r^2 \mid L(p)$ is formalized in the same private repository as \texttt{r3V\_forces\_r\_sq\_dvd\_L} (kernel-checked there; see Section~\ref{sec:ledger}).
+
+\begin{lemma}[Conditional emptiness of the subcase $(r-p)^2 < 15p$, in the private repository only]\label{thm:regime2-empty}
+There exist no primes $p < r$ satisfying
+\[
+(r-p)^2 < 15p \qquad \text{and} \qquad r^2 \mid L(p) = p^3 - p^2 - 12 .
+\]
+This is a lemma of the private repository \texttt{p2q-regime2-private}. It is not a theorem of \texttt{p2q-\allowbreak jumps-lean}, and it does not close Hypothesis~R2.
+\end{lemma}
+
+\begin{remark}[Scope]
+Lemma~\ref{thm:regime2-empty} excludes only the subcase $(r-p)^2 < 15p$ of the cubic regime. The complementary part of the R2 strip, namely $p < r < p^{3/2}$ with $(r-p)^2 \ge 15p$ and $r^2 \mid L(p)$, is not covered and remains open, as does Hypothesis~R2 itself (see Section~\ref{sec:ledger}).
+\end{remark}
+
+\begin{remark}[Lean status, private repository]
+The Lean statement \texttt{Conjecture3.Regime2.\allowbreak regime2\_\allowbreak narrow\_\allowbreak hensel\_\allowbreak strip\_\allowbreak empty} lives only in \texttt{p2q-regime2-private}. It is kernel-checked there at commit \texttt{377282b}, CI run 46764763350, with standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; no \texttt{sorry}). Its hypothesis \texttt{h\_strip} is $(r-p)^2 < 15p$, together with $p < r$ and $r^2 \mid L(p)$. The equivalence of $(r-p)^2 < 15p$ with $0 < r - p < \sqrt{15p}$ for $p < r$ is elementary, but it is not itself locked in Lean. This statement is not present in \texttt{p2q-jumps-lean}.
+\end{remark}
+
+\begin{proof}
+Suppose primes $p < r$ satisfy $0 < r - p < \sqrt{15p}$ and $r^2 \mid L(p)$. Set $\delta = r - p \in \mathbb{Z}_{\ge 1}$, so that $p = r - \delta$ and
+\[
+1 \le \delta^2 < 15p = 15(r-\delta).
+\]
+Expanding $L(r - \delta)$ in descending powers of $r$ gives
+\[
+L(p) = L(r - \delta) = r^3 - (3\delta + 1)r^2 + (3\delta^2 + 2\delta)r - (\delta^3 + \delta^2 + 12).
+\]
+Since $r^2 \mid L(p)$, we have $r^2 \mid (3\delta^2 + 2\delta)r - (\delta^3 + \delta^2 + 12)$, so there is an integer $m$ with
+\begin{equation}\label{eq:hensel-quad}
+m r^2 = (3\delta^2 + 2\delta)r - (\delta^3 + \delta^2 + 12).
+\end{equation}
+
+\paragraph{Step 1: Bounding the quotient $m$.}
+We show $1 \le m \le 44$. Because $p \ge 2$ and $\delta \ge 1$, we have $r = p + \delta \ge \delta + 2$, hence $(3\delta^2 + 2\delta)r > \delta^3 + \delta^2 + 12$, since $(3\delta^2+2\delta)(\delta+2) = 3\delta^3 + 8\delta^2 + 4\delta > \delta^3 + \delta^2 + 12$ for $\delta \ge 1$. Thus $m r^2 > 0$ and $m \ge 1$.
+For the upper bound, $3\delta^2 < 45p = 45r - 45\delta$ gives $3\delta^2 + 2\delta < 45r - 43\delta < 45 r$. Dropping the positive term $\delta^3 + \delta^2 + 12$ in \eqref{eq:hensel-quad},
+\[
+m r^2 < (3\delta^2 + 2\delta) r < 45 r^2 ,
+\]
+so $m < 45$. Therefore
+\[
+m \in \{1, 2, \dots, 44\}.
+\]
+
+\paragraph{Step 2: Runge's polynomial squeeze for $\delta \ge 4493$.}
+Viewing \eqref{eq:hensel-quad} as a quadratic in $r$, namely $m r^2 - (3\delta^2 + 2\delta)r + (\delta^3 + \delta^2 + 12) = 0$, its discriminant
+\[
+\Delta_m(\delta) = (3\delta^2 + 2\delta)^2 - 4m(\delta^3 + \delta^2 + 12) = 9\delta^4 + (12 - 4m)\delta^3 + (4 - 4m)\delta^2 - 48m
+\]
+equals $s^2$ with $s = 2mr - (3\delta^2 + 2\delta)$ an integer. Hence $9\Delta_m(\delta) = (3s)^2$ is a perfect square. Approximate $\sqrt{9\Delta_m(\delta)}$ by the integer-coefficient quadratic
+\[
+Q_m(\delta) = 9\delta^2 + (6 - 2m)\delta + b_m, \qquad b_m = \left\lfloor \frac{(36 - 36m) - (6 - 2m)^2}{18} \right\rfloor .
+\]
+Expanding,
+\[
+Q_m(\delta)^2 = 81\delta^4 + (108 - 36m)\delta^3 + \bigl((6 - 2m)^2 + 18b_m\bigr)\delta^2 + 2(6 - 2m)b_m\delta + b_m^2 ,
+\]
+and $9\Delta_m(\delta) = 81\delta^4 + (108 - 36m)\delta^3 + (36-36m)\delta^2 - 432m$, so the $\delta^4$ and $\delta^3$ coefficients agree identically. Writing $(6 - 2m)^2 + 18b_m = (36 - 36m) - \rho_m$ with remainder $\rho_m \in \{0, 1, \dots, 17\}$,
+\[
+9\Delta_m(\delta) - Q_m(\delta)^2 = \rho_m \delta^2 - 2(6 - 2m)b_m\delta - (432m + b_m^2).
+\]
+Since $(Q_m(\delta) \pm 1)^2 - Q_m(\delta)^2 = \pm 2Q_m(\delta) + 1$ is of size about $\pm 18\delta^2$ and $0 \le \rho_m \le 17 < 18$, both gaps $9\Delta_m(\delta) - (Q_m(\delta)-1)^2$ and $(Q_m(\delta)+1)^2 - 9\Delta_m(\delta)$ have leading term of degree exactly $2$ in $\delta$ with positive coefficient ($18 + \rho_m$ and $18 - \rho_m \ge 1$ respectively), and these dominate the linear drift for all $\delta \ge 4493$ and every $m \in \{1, \dots, 44\}$. Explicitly, for $1 \le m \le 44$ and $\delta \ge 4493$,
+\[
+(Q_m(\delta) - 1)^2 < 9\Delta_m(\delta) < (Q_m(\delta) + 1)^2 \qquad \text{and} \qquad 9\Delta_m(\delta) \neq Q_m(\delta)^2 .
+\]
+A perfect square $(3s)^2$ with $3s \ge 0$ and $Q_m(\delta) \ge 1$ strictly between $(Q_m(\delta)-1)^2$ and $(Q_m(\delta)+1)^2$ must equal $Q_m(\delta)^2$, which is excluded. Hence there are no solutions with $\delta \ge 4493$.
+
+\paragraph{Step 3: Exhaustion of the bounded range $\delta \le 4492$.}
+An exhaustive check over all $44 \times 4492 = 197{,}648$ pairs $(m, \delta) \in \{1, \dots, 44\} \times \{1, \dots, 4492\}$, requiring $\Delta_m(\delta) = s^2$ and $2m \mid (3\delta^2 + 2\delta \pm s)$, with $r = (3\delta^2 + 2\delta \pm s)/(2m)$, $p = r - \delta > 0$ and $\delta^2 < 15p$, leaves exactly two tuples $(m, \delta, r, p)$:
+\begin{enumerate}
+    \item $(m, \delta, r, p) = (2, 2, 6, 4)$, excluded since $r = 6$ and $p = 4$ are composite;
+    \item $(m, \delta, r, p) = (4, 8, 49, 41)$, excluded since $r = 49 = 7^2$ is composite.
+\end{enumerate}
+Hence no prime pair $(p, r)$ satisfies the hypotheses, contradicting the assumption. (The exhaustive search was also carried out independently in Python and PARI/GP as evidence; the Lean certificates for this range are part of the build described in the Lean status remark.)
+\end{proof}
+
+\begin{corollary}[The subcase $(r-p)^2 < 15p$ is empty, conditionally]\label{cor:outside-strip}
+If $N = r^3 V = p^2 q + 12$ is a counterexample with $r > p$ prime and $r^2 \mid L(p)$, then it does not lie in the subcase $(r-p)^2 < 15p$.
+\end{corollary}
+\noindent This is the contrapositive of Lemma~\ref{thm:regime2-empty} together with $r^2 \mid L(p)$. It does not exclude the rest of the R2 strip $p < r < p^{3/2}$, and it does not close Hypothesis~R2.
+
+\begin{proposition}[Symmetric-function balance for $N = r^3 V$]\label{prop:r3V-symmetric-balance}
+Let $N = r^3 V = p^2 q + 12$ ($p \ne q$ primes, $\gcd(r, V) = 1$) with $V = w_1 w_2 w_3$ a product of three distinct primes satisfy $\varphi(N) = \varphi(p^2 q) + 12$ and $\sigma(N) = \sigma(p^2 q) + 12$. Put $\delta = r - p$, $e_1 = w_1 + w_2 + w_3$, $e_2 = w_1 w_2 + w_1 w_3 + w_2 w_3$, and $D = 2p^2 r^2 (r-1)(r^3 + r^2 + r + 1)$. Then:
+\begin{enumerate}
+    \item[(i)] (\emph{exact identities}) $D\, e_1 = A_1 V + B_1$ and $D\, e_2 = A_2 V + B_2$, where
+    \begin{align*}
+    A_1 &= r^2\bigl(r^4 - r^3 - 2pr^3 + p^2 r^2 - p r^2 + p^2 r - p r + 2p^2\bigr),\\
+    B_1 &= -2p^4 r^2 - p^4 r - p^4 + 2p^3 r^3 + p^3 r + p^3 + p^2 r^3 - p^2 r^2\\
+        &\quad + 24 p r^2 + 12 p r + 12 p - 12 r^3 + 12 r^2,\\
+    A_2 &= -r^3\bigl(2p^2 r^2 + p^2 r + p^2 - 2p r^3 - p r - p - r^3 + r^2\bigr),\\
+    B_2 &= 2p^4 r^3 + p^4 r + p^4 - 2p^3 r^2 - p^3 r - p^3 - 2p^2 r^6 + p^2 r^3 + p^2 r^2\\
+        &\quad - 24 p r^3 - 12 p r - 12 p - 12 r^3 + 12 r^2 .
+    \end{align*}
+    (Lean: \texttt{r3V\_exact\_e1\_balance}, \texttt{r3V\_exact\_e2\_balance}, kernel-checked in the private repository's CI with standard axioms only.)
+    \item[(ii)] (\emph{expansions}) For $1 \le \delta \le p$ and $p \to \infty$, expanding (i) gives
+    \[
+    \frac{e_2}{V} = \frac{\delta}{p^2} + O\!\left(\frac{\delta^2 + 1}{p^3}\right) - \frac{1 + O((\delta+1)/p)}{V},
+    \qquad
+    \frac{e_1}{V} = O\!\left(\frac{1}{p^3} + \frac{\delta^2}{p^4}\right) + O\!\left(\frac{\delta + 1}{p^3 V}\right).
+    \]
+\end{enumerate}
+The identities in~(i) are the part checked by Lean. The expansions in~(ii) were obtained by symbolic series expansion of~(i), with uniformity in $\delta$ checked numerically; they are not formalized, and the $O$-constants are not made explicit.
+\end{proposition}
+
+\begin{remark}[What the balances do and do not show]\label{rem:balance-scope}
+Since $1/w_1 \le e_2/V$, the expansion of $e_2/V$ gives, heuristically, $\min_i w_i \gtrsim p^2/\delta$; in particular $\delta^2 < 15p$ corresponds to $\min_i w_i \gtrsim p^{3/2}/\sqrt{15}$. This is an unproved heuristic consequence of~(ii), not a theorem. The balances do not exclude the wide regime $\delta^2 \ge 15p$, and no claim is made here that the wide regime is consistent with them either. Closing it requires ruling out $r^2 \mid L(p)$ for $\delta \ge \sqrt{15p}$ by other means.
+\end{remark}

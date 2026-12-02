@@ -37,7 +37,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Axioms_BenVerbatimFixedCore.lean 2>&1 | tee ci-out/axioms.txt
-          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" ci-out/axioms.txt)" = 2
+          test "$(tr '\n' ' ' < ci-out/axioms.txt | sed 's/  */ /g' | grep -o "depends on axioms: \[propext, Classical.choice, Quot.sound\]" | wc -l)" = 2
       - name: sorry / admit / native_decide / axiom scan (every .lean file + full log)
         if: always()
         run: |

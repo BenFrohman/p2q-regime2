@@ -2,7 +2,7 @@ name: PhiSigmaBox CI
 
 on:
   push:
-    branches: [phisigma-box]
+    branches: [phisigma-box, formalize-phisigma-names]
   pull_request:
   workflow_dispatch:
 
@@ -40,7 +40,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean PhiSigmaBoxAxioms.lean 2>&1 | tee ci-out/axioms.txt
-          python3 scripts/check_axioms.py ci-out/axioms.txt 22 | tee ci-out/axioms-check.txt
+          python3 scripts/check_axioms.py ci-out/axioms.txt 31 | tee ci-out/axioms-check.txt
       - name: sorry / admit / native_decide / axiom scan (every .lean file + full log)
         run: |
           set -o pipefail

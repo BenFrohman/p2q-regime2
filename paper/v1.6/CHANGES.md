@@ -28,3 +28,17 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 - Added Table `tab:box-verification` with the author's prefix-sweep counts (numbers verbatim). Caption kept, with the addition `(author's computation; not kernel-checked)`.
 - Surrounding text states that the sweeps are evidence only; Lean reflection certificates are pending; the boxes stay in the formal residual.
 - Ledger update: $(7,6)$, $(7,7)$, $(7,8)$ and $(71,6)$ computationally exhausted (author's sweeps; evidence only); $(7,9)$ pending; $(71,7)$ open; wide cubic regime open; residual open. Removed the earlier note that statistics for $(71,6)$ were not supplied.
+
+## t826u / t827u audit rewrite
+
+- Hypothesis R2 is stated as open, with the strip `p < r < p^{3/2}` and `r^2 | L(p)` as in the notes of `p2q-jumps-lean`. There is no theorem `regime2_narrow_hensel_strip_empty` in that repository, and `(r-p)^2 < 15p` is not the hypothesis used there.
+- The former Theorem 1 is recast as a Lemma in the private repository `p2q-regime2-private` only: a conditional emptiness result for the narrower subcase `(r-p)^2 < 15p`. It is not presented as a theorem of `p2q-jumps-lean` and does not close R2.
+- A three-way separation is added: kernel-checked statements (with repo, commit, CI run and axioms); definitions only (`BoxEmpty 7 6`, `BoxEmpty 7 7`); and computational evidence.
+- (7,6) and (7,7) are computationally empty under the φ/σ equations (`q ≥ 147`; incomplete=0, hits=0, singular=0), as computational entries only. Lean certificates have not been written. A `decide` certificate for (7,6) would require the abundancy ceiling, the φ lower bound and `v_cutoff` to be Lean theorems first.
+- (7,8) is open and still running (after 1h20m): finished r1=11 (1,379,717) and r1=13 (1,980,450) with hits=0 and incomplete=0; has not printed r1=17 yet. Not an empty box. The earlier 4,548,918 "exhausted" row is superseded and removed as a closure.
+- (7,9) is not started. 646 depth-4 prefixes lack an ordinary ratio ceiling or are past the sieve; the separate ceiling proof is at 25 of 646 (running max ceiling 1,798). Until that file closes, (7,9) does not have a proved finite cutoff on every branch.
+- (71,7) is running in three parts, each past 705,691,648 solved prefixes, with hits=0 and incomplete=0 on the progress lines. Open.
+- (71,6): the earlier author report is kept as author-reported evidence only and is marked as not reconfirmed in the live 6:24 PM CT status (Ben did not restate it in t827u).
+- Closed forms in `PhiSigmaBox/Certificate.lean` are named as the author listed them: `sumFrom`, `geSum`, `sigma_p2q`, `phi_rhs_gap`. `phiForm` is not identified with Euler's totient. A remark records that the `phisigma-box` branch currently uses different identifiers.
+- The Cauchy bound applies only at depth k-3 to one fixed prefix and does not by itself close the full tree for higher k.
+- No box is marked closed until its run finishes with incomplete=0 and a Lean certificate is kernel-checked. The residual remains open.

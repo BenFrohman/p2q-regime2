@@ -57,6 +57,23 @@ import ResidualArith
 #print axioms ResidualArith.no_p_below_41
 #print axioms ResidualArith.narrow_strip_r41_empty
 
+#print axioms ResidualArith.L_pos_iff
+#print axioms ResidualArith.L_lt_cube
+#print axioms ResidualArith.Lnat_coe
+#print axioms ResidualArith.r2_dvd_L
+#print axioms ResidualArith.r2_sq_le_L_lt_cube
+#print axioms ResidualArith.r2_sq_le_Lnat_lt_cube
+#print axioms ResidualArith.r2_closes_ge_three_halves
+#print axioms ResidualArith.r2_closes_ge_three_halves_nat
+#print axioms ResidualArith.r2_closes_ge_three_halves_real
+#print axioms ResidualArith.r2_form_sq_lt_cube
+#print axioms ResidualArith.L_seven
+#print axioms ResidualArith.L_seven_lt_19_sq
+#print axioms ResidualArith.factsOf_mem
+#print axioms ResidualArith.r2_hits_p_le_500
+#print axioms ResidualArith.r2_hit_quotients
+#print axioms ResidualArith.r2_strip_empty_p_le_500
+#print axioms ResidualArith.r2_dvd_le_500_implies_r_lt_p
 #print axioms ResidualArith.L_pos
 #print axioms ResidualArith.L_lt_cube
 #print axioms ResidualArith.r2_exact_identity

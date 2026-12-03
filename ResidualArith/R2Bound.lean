@@ -50,10 +50,43 @@ theorem L_pos (p : ℤ) (hp : p ≥ 5) : 0 < L p := by
   have : p ^ 3 - p ^ 2 = p ^ 2 * (p - 1) := by ring
   linarith
 
+/-- Exact positivity range: `0 < L(p)` if and only if `3 ≤ p`. -/
+theorem L_pos_iff (p : ℤ) : 0 < L p ↔ 3 ≤ p := by
+  constructor
+  · intro h
+    by_contra hne
+    have : p ≤ 2 := by omega
+    have := L_nonpos_of_le_two p this
+    linarith
+  · exact L_pos_of_ge_three p
+
+/-- `L(p) < p³` for every integer `p`. -/
 /-- `L(p) < p³` for every integer `p` (in particular for `p ≥ 5`). -/
 theorem L_lt_cube (p : ℤ) : L p < p ^ 3 := by
   unfold L
   linarith [sq_nonneg p]
+
+/-- On `3 ≤ p`, the natural-number form `Lnat p` matches `L ↑p`. -/
+theorem Lnat_coe (p : ℕ) (hp : 3 ≤ p) : (Lnat p : ℤ) = L p := by
+  unfold Lnat L
+  have hLpos := L_pos_of_ge_three (p : ℤ) (by exact_mod_cast hp)
+  have hle : (p : ℤ) ^ 2 + 12 < (p : ℤ) ^ 3 := by
+    unfold L at hLpos
+    linarith
+  have hleN : p ^ 2 + 12 ≤ p ^ 3 := by
+    have : (p ^ 2 + 12 : ℤ) ≤ (p : ℤ) ^ 3 := by linarith
+    exact_mod_cast this
+  have hpow : p ^ 2 ≤ p ^ 3 := le_trans (Nat.le_add_right _ 12) hleN
+  have h12 : 12 ≤ p ^ 3 - p ^ 2 := Nat.le_sub_of_add_le (by simpa [Nat.add_comm] using hleN)
+  rw [Nat.cast_sub h12, Nat.cast_sub hpow]
+  simp
+
+/-- `Lnat p` is positive for `p ≥ 3`. -/
+theorem Lnat_pos (p : ℕ) (hp : 3 ≤ p) : 0 < Lnat p := by
+  have := L_pos_of_ge_three (p : ℤ) (by exact_mod_cast hp)
+  have hcoe := Lnat_coe p hp
+  have : (0 : ℤ) < Lnat p := by simpa [hcoe]
+  exact_mod_cast this
 
 /-- Exact R2 identity: for `N = r³ s` and `P = r²(r-1)(s-1)`,
 `(p-1)N - p P = r² (p(r-1) + (p-r)s)`. -/
@@ -79,6 +112,112 @@ theorem r2_dvd_L (p q r s : ℤ)
   rw [hN, hP, r2_exact_identity] at h
   exact ⟨p * (r - 1) + (p - r) * s, h.symm⟩
 
+/-- If `3 ≤ p` and `r² ∣ L(p)`, then `r² ≤ L(p) < p³`, hence `r² < p³`. -/
+theorem r2_sq_le_L_lt_cube {p r : ℤ} (hp : 3 ≤ p) (hdvd : r ^ 2 ∣ L p) :
+    r ^ 2 ≤ L p ∧ L p < p ^ 3 ∧ r ^ 2 < p ^ 3 := by
+  obtain ⟨k, hk⟩ := hdvd
+  have hLpos := L_pos_of_ge_three p hp
+  have hLlt := L_lt_cube p
+  have hr2nonneg : (0 : ℤ) ≤ r ^ 2 := sq_nonneg r
+  have hkpos : 0 < k := by
+    have hprod : 0 < r ^ 2 * k := by
+      rw [← hk]
+      exact hLpos
+    have hr2ne : r ^ 2 ≠ 0 := by
+      intro h0
+      have : L p = 0 := by rw [hk, h0, zero_mul]
+      linarith
+    have hr2pos : 0 < r ^ 2 := lt_of_le_of_ne hr2nonneg (Ne.symm hr2ne)
+    nlinarith
+  have hk1 : 1 ≤ k := by omega
+  have hle : r ^ 2 ≤ r ^ 2 * k := by
+    have : r ^ 2 * 1 ≤ r ^ 2 * k := mul_le_mul_of_nonneg_left hk1 hr2nonneg
+    simpa using this
+  refine ⟨?_, hLlt, ?_⟩
+  · linarith
+  · linarith
+
+/-- Natural-number form of the bound: if `3 ≤ p` and `r² ∣ Lnat p`, then
+`r² ≤ Lnat p < p³`, hence `r² < p³`. -/
+theorem r2_sq_le_Lnat_lt_cube {p r : ℕ} (hp : 3 ≤ p) (hdvd : r ^ 2 ∣ Lnat p) :
+    r ^ 2 ≤ Lnat p ∧ Lnat p < p ^ 3 ∧ r ^ 2 < p ^ 3 := by
+  obtain ⟨k, hk⟩ := hdvd
+  have hpos := Lnat_pos p hp
+  have hk1 : 1 ≤ k := by
+    have : 0 < r ^ 2 * k := by
+      rw [← hk]
+      exact hpos
+    have : 0 < k := Nat.pos_of_mul_pos_left this
+    omega
+  have hle : r ^ 2 ≤ Lnat p := by
+    have : r ^ 2 * 1 ≤ r ^ 2 * k := Nat.mul_le_mul_left _ hk1
+    simpa [hk] using this
+  have hLt : Lnat p < p ^ 3 := by
+    have hcoe := Lnat_coe p hp
+    have hLlt := L_lt_cube (p : ℤ)
+    have : (Lnat p : ℤ) < (p : ℤ) ^ 3 := by simpa [hcoe] using hLlt
+    exact_mod_cast this
+  exact ⟨hle, hLt, lt_of_le_of_lt hle hLt⟩
+
+/-- Divisibility closes `r ≥ p^{3/2}` in integer form: `p³ ≤ r²` is
+impossible once `3 ≤ p` and `r² ∣ L(p)`. -/
+theorem r2_closes_ge_three_halves {p r : ℤ}
+    (hp : 3 ≤ p) (hdvd : r ^ 2 ∣ L p) : ¬ p ^ 3 ≤ r ^ 2 := by
+  have h := r2_sq_le_L_lt_cube hp hdvd
+  linarith
+
+/-- Natural-number form of the closure: `p³ ≤ r²` is impossible once
+`3 ≤ p` and `r² ∣ Lnat p`. -/
+theorem r2_closes_ge_three_halves_nat {p r : ℕ}
+    (hp : 3 ≤ p) (hdvd : r ^ 2 ∣ Lnat p) : ¬ p ^ 3 ≤ r ^ 2 := by
+  have h := r2_sq_le_Lnat_lt_cube hp hdvd
+  omega
+
+/-- The same closure in real form: if `3 ≤ p`, `0 ≤ r` and `r² ∣ L(p)`,
+then it is not the case that `p^{3/2} ≤ r`. -/
+theorem r2_closes_ge_three_halves_real {p r : ℤ}
+    (hp : 3 ≤ p) (_hr : 0 ≤ r) (hdvd : r ^ 2 ∣ L p) :
+    ¬ ((p : ℝ) ^ ((3 : ℝ) / 2) ≤ (r : ℝ)) := by
+  intro h
+  have hp0ℤ : (0 : ℤ) ≤ p := le_trans (by norm_num : (0 : ℤ) ≤ 3) hp
+  have hp0 : (0 : ℝ) ≤ (p : ℝ) := by exact_mod_cast hp0ℤ
+  have hpow0 : 0 ≤ (p : ℝ) ^ ((3 : ℝ) / 2) := Real.rpow_nonneg hp0 _
+  have hsq : ((p : ℝ) ^ ((3 : ℝ) / 2)) ^ 2 ≤ (r : ℝ) ^ 2 :=
+    pow_le_pow_left₀ hpow0 h 2
+  have hpow3 : ((p : ℝ) ^ ((3 : ℝ) / 2)) ^ 2 = (p : ℝ) ^ (3 : ℝ) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hp0]
+    norm_num
+  have hp3 : (p : ℝ) ^ (3 : ℝ) = (p ^ 3 : ℝ) := by
+    rw [Real.rpow_ofNat]
+  have hr2 : (r : ℝ) ^ 2 = (r ^ 2 : ℝ) := by
+    simp [pow_two]
+  have : (p ^ 3 : ℝ) ≤ (r ^ 2 : ℝ) := by
+    rw [← hp3, ← hr2, ← hpow3]
+    exact hsq
+  have : p ^ 3 ≤ r ^ 2 := by exact_mod_cast this
+  exact r2_closes_ge_three_halves hp hdvd this
+
+/-- R2 shape used in this repo and in `HenselNarrow`: if
+`N = r³ s = p²q + 12` and the totient jump
+`P = r²(r-1)(s-1) = p(p-1)(q-1)+12` hold and `3 ≤ p`, then
+`r² ≤ L(p) < p³`, hence `r² < p³`. Combined with the closure theorems,
+this rules out `r ≥ p^{3/2}`. -/
+theorem r2_form_sq_lt_cube {p q r s : ℤ}
+    (hp : 3 ≤ p)
+    (hN : p ^ 2 * q + 12 = r ^ 3 * s)
+    (hP : p * (p - 1) * (q - 1) + 12 = r ^ 2 * (r - 1) * (s - 1)) :
+    r ^ 2 ≤ L p ∧ L p < p ^ 3 ∧ r ^ 2 < p ^ 3 :=
+  r2_sq_le_L_lt_cube hp (r2_dvd_L p q r s hN hP)
+
+/-- Sanity fact: `L(7) = 282`. -/
+theorem L_seven : L 7 = 282 := by
+  unfold L
+  norm_num
+
+/-- Sanity fact: `L(7) = 282 < 19² = 361`. -/
+theorem L_seven_lt_19_sq : L 7 < 19 ^ 2 ∧ 19 ^ 2 = 361 ∧ L 7 = 282 := by
+  unfold L
+  norm_num
 /-- From `r² k = L(p)` with `p ≥ 5` and `r ≠ 0`, conclude `k ≥ 1`.
 This uses `L(p) > 0`; `k ≥ 1` is not an extra assumption. -/
 theorem r2_k_ge_one (p r k : ℤ) (hp : p ≥ 5) (hr : r ≠ 0) (heq : r ^ 2 * k = L p) :

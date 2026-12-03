@@ -1,0 +1,117 @@
+R2 strip probe
+==============
+range: primes 5 <= p <= 500, 5 <= r <= 20000, r != p
+test: r^2 divides L(p) = p^3 - p^2 - 12
+primes p in range: 93
+primes r in range: 2260
+floor(sqrt(500^3 - 1)) = 11180 < 20000 (search bound is sufficient)
+elapsed_s: 0.015682
+
+hits (p, r, L(p), L(p)/r^2):
+  p=41  r=7  L(p)=67228  L(p)/r^2=1372  r<p=True  r^2<p^3=True
+  p=139  r=7  L(p)=2666286  L(p)/r^2=54414  r<p=True  r^2<p^3=True
+  p=433  r=7  L(p)=80995236  L(p)/r^2=1652964  r<p=True  r^2<p^3=True
+
+hit count: 3
+matches reference (41,7,67228,1372), (139,7,2666286,54414), (433,7,80995236,1652964): True
+strip hits with p < r and r^2 < p^3: (none)
+
+factorizations of L(p) for primes 5 <= p <= 500:
+  L(5) = 88 = 2^3 * 11   square-dividing primes: [2]
+  L(7) = 282 = 2 * 3 * 47   square-dividing primes: (none)
+  L(11) = 1198 = 2 * 599   square-dividing primes: (none)
+  L(13) = 2016 = 2^5 * 3^2 * 7   square-dividing primes: [2, 3]
+  L(17) = 4612 = 2^2 * 1153   square-dividing primes: [2]
+  L(19) = 6486 = 2 * 3 * 23 * 47   square-dividing primes: (none)
+  L(23) = 11626 = 2 * 5813   square-dividing primes: (none)
+  L(29) = 23536 = 2^4 * 1471   square-dividing primes: [2]
+  L(31) = 28818 = 2 * 3^2 * 1601   square-dividing primes: [3]
+  L(37) = 49272 = 2^3 * 3 * 2053   square-dividing primes: [2]
+  L(41) = 67228 = 2^2 * 7^5   square-dividing primes: [2, 7]
+  L(43) = 77646 = 2 * 3 * 12941   square-dividing primes: (none)
+  L(47) = 101602 = 2 * 37 * 1373   square-dividing primes: (none)
+  L(53) = 146056 = 2^3 * 18257   square-dividing primes: [2]
+  L(59) = 201886 = 2 * 100943   square-dividing primes: (none)
+  L(61) = 223248 = 2^4 * 3 * 4651   square-dividing primes: [2]
+  L(67) = 296262 = 2 * 3^2 * 109 * 151   square-dividing primes: [3]
+  L(71) = 352858 = 2 * 11 * 43 * 373   square-dividing primes: (none)
+  L(73) = 383676 = 2^2 * 3 * 31973   square-dividing primes: [2]
+  L(79) = 486786 = 2 * 3 * 81131   square-dividing primes: (none)
+  L(83) = 564886 = 2 * 7 * 157 * 257   square-dividing primes: (none)
+  L(89) = 697036 = 2^2 * 174259   square-dividing primes: [2]
+  L(97) = 903252 = 2^2 * 3 * 7 * 10753   square-dividing primes: [2]
+  L(101) = 1020088 = 2^3 * 47 * 2713   square-dividing primes: [2]
+  L(103) = 1082106 = 2 * 3^3 * 29 * 691   square-dividing primes: [3]
+  L(107) = 1213582 = 2 * 606791   square-dividing primes: (none)
+  L(109) = 1283136 = 2^6 * 3 * 41 * 163   square-dividing primes: [2]
+  L(113) = 1430116 = 2^2 * 47 * 7607   square-dividing primes: [2]
+  L(127) = 2032242 = 2 * 3 * 338707   square-dividing primes: (none)
+  L(131) = 2230918 = 2 * 229 * 4871   square-dividing primes: (none)
+  L(137) = 2552572 = 2^2 * 11 * 58013   square-dividing primes: [2]
+  L(139) = 2666286 = 2 * 3^2 * 7^2 * 3023   square-dividing primes: [3, 7]
+  L(149) = 3285736 = 2^3 * 410717   square-dividing primes: [2]
+  L(151) = 3420138 = 2 * 3 * 41 * 13903   square-dividing primes: (none)
+  L(157) = 3845232 = 2^4 * 3^5 * 23 * 43   square-dividing primes: [2, 3]
+  L(163) = 4304166 = 2 * 3 * 47 * 15263   square-dividing primes: (none)
+  L(167) = 4629562 = 2 * 7 * 330683   square-dividing primes: (none)
+  L(173) = 5147776 = 2^7 * 131 * 307   square-dividing primes: [2]
+  L(179) = 5703286 = 2 * 2851643   square-dividing primes: (none)
+  L(181) = 5896968 = 2^3 * 3 * 7 * 11 * 3191   square-dividing primes: [2]
+  L(191) = 6931378 = 2 * 41 * 137 * 617   square-dividing primes: (none)
+  L(193) = 7151796 = 2^2 * 3^2 * 257 * 773   square-dividing primes: [2, 3]
+  L(197) = 7606552 = 2^3 * 950819   square-dividing primes: [2]
+  L(199) = 7840986 = 2 * 3 * 1306831   square-dividing primes: (none)
+  L(211) = 9349398 = 2 * 3^3 * 173137   square-dividing primes: [3]
+  L(223) = 11039826 = 2 * 3 * 7 * 262853   square-dividing primes: (none)
+  L(227) = 11645542 = 2 * 149 * 39079   square-dividing primes: (none)
+  L(229) = 11956536 = 2^3 * 3^2 * 166063   square-dividing primes: [2, 3]
+  L(233) = 12595036 = 2^2 * 41 * 61 * 1259   square-dividing primes: [2]
+  L(239) = 13594786 = 2 * 257 * 26449   square-dividing primes: (none)
+  L(241) = 13939428 = 2^2 * 3 * 1161619   square-dividing primes: [2]
+  L(251) = 15750238 = 2 * 7 * 1125017   square-dividing primes: (none)
+  L(257) = 16908532 = 2^2 * 47 * 89939   square-dividing primes: [2]
+  L(263) = 18122266 = 2 * 9061133   square-dividing primes: (none)
+  L(269) = 19392736 = 2^5 * 11 * 37 * 1489   square-dividing primes: [2]
+  L(271) = 19829058 = 2 * 3 * 3304843   square-dividing primes: (none)
+  L(277) = 21177192 = 2^3 * 3 * 29 * 30427   square-dividing primes: [2]
+  L(281) = 22109068 = 2^2 * 313 * 17659   square-dividing primes: [2]
+  L(283) = 22585086 = 2 * 3^2 * 1031 * 1217   square-dividing primes: [3]
+  L(293) = 25067896 = 2^3 * 7 * 447641   square-dividing primes: [2]
+  L(307) = 28840182 = 2 * 3 * 7 * 686671   square-dividing primes: (none)
+  L(311) = 29983498 = 2 * 14991749   square-dividing primes: (none)
+  L(313) = 30566316 = 2^2 * 3 * 11 * 231563   square-dividing primes: [2]
+  L(317) = 31754512 = 2^4 * 251 * 7907   square-dividing primes: [2]
+  L(331) = 36155118 = 2 * 3 * 317 * 19009   square-dividing primes: (none)
+  L(337) = 38159172 = 2^2 * 3^2 * 811 * 1307   square-dividing primes: [2, 3]
+  L(347) = 41661502 = 2 * 20830751   square-dividing primes: (none)
+  L(349) = 42386736 = 2^4 * 3 * 7 * 126151   square-dividing primes: [2]
+  L(353) = 43862356 = 2^2 * 1117 * 9817   square-dividing primes: [2]
+  L(359) = 46139386 = 2 * 1471 * 15683   square-dividing primes: (none)
+  L(367) = 49296162 = 2 * 3 * 137 * 59971   square-dividing primes: (none)
+  L(373) = 51755976 = 2^3 * 3^3 * 239611   square-dividing primes: [2, 3]
+  L(379) = 54296286 = 2 * 3 * 11 * 822671   square-dividing primes: (none)
+  L(383) = 56035186 = 2 * 47 * 596119   square-dividing primes: (none)
+  L(389) = 58712536 = 2^3 * 653 * 11239   square-dividing primes: [2]
+  L(397) = 62413152 = 2^5 * 3 * 41 * 101 * 157   square-dividing primes: [2]
+  L(401) = 64320388 = 2^2 * 11 * 157 * 9311   square-dividing primes: [2]
+  L(409) = 68250636 = 2^2 * 3^2 * 1895851   square-dividing primes: [2, 3]
+  L(419) = 73384486 = 2 * 7 * 541 * 9689   square-dividing primes: (none)
+  L(421) = 74441208 = 2^3 * 3 * 173 * 17929   square-dividing primes: [2]
+  L(431) = 79877218 = 2 * 4373 * 9133   square-dividing primes: (none)
+  L(433) = 80995236 = 2^2 * 3 * 7^2 * 23 * 53 * 113   square-dividing primes: [2, 7]
+  L(439) = 84411786 = 2 * 3 * 14068631   square-dividing primes: (none)
+  L(443) = 86742046 = 2 * 43371023   square-dividing primes: (none)
+  L(449) = 90317236 = 2^2 * 22579309   square-dividing primes: [2]
+  L(457) = 95235132 = 2^2 * 3 * 79 * 100459   square-dividing primes: [2]
+  L(461) = 97759648 = 2^5 * 7 * 436427   square-dividing primes: [2]
+  L(463) = 99038466 = 2 * 3^2 * 191 * 28807   square-dividing primes: [3]
+  L(467) = 101629462 = 2 * 11 * 4619521   square-dividing primes: (none)
+  L(479) = 109672786 = 2 * 23 * 41 * 58151   square-dividing primes: (none)
+  L(487) = 115264122 = 2 * 3 * 19210687   square-dividing primes: (none)
+  L(491) = 118129678 = 2 * 37 * 1596347   square-dividing primes: (none)
+  L(499) = 124002486 = 2 * 3^2 * 6889027   square-dividing primes: [3]
+
+CONCLUSION
+  The only hits are (41, 7), (139, 7), (433, 7), all with r < p.
+  The strip p < r < p^{3/2} has no prime r with r^2 | L(p), for primes 5 <= p <= 500.
+  This is a finite-range result. It does not cover every prime p.

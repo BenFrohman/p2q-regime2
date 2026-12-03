@@ -18,7 +18,19 @@ Closed forms (the repository convention, see `PhiSigmaBox/RealBoxDefs.lean`): fo
 and `C_p > 0` for `p ≥ 3` (in particular for every odd prime). For `p = 7`, `q₀ = 147`:
 `2816 (49q + 12) = 2405 (57 (q + 1) + 12) + 899 (q - 147)`.
 
-Pure arithmetic over `ℤ`. It proves nothing about `BoxEmpty`; the residual remains open.
+A second, equivalent packaging uses constant coefficients
+`A_p = 3p⁴ + 3p³ + 4p² + p + 13`, `B_p = 3p⁴ + 12` and the same `C_p`:
+
+  `A_p (p²q + 12) = B_p ((p² + p + 1)(q + 1) + 12) + C_p (q - 3p²)`.
+
+This is a pure polynomial identity over `ℤ` (no restriction on `p` or `q`).
+For `p ≥ 3` and `q ≥ 3p²` it yields the ceiling inequality
+`((p²+p+1)(q+1)+12) B_p ≤ A_p (p²q+12)`, using `C_p > 0`. At `p = 7` the
+coefficients are `3 · (2816, 2405, 899)`, so the identity is three times
+`p7_ceiling_specialization`. This is a ceiling inequality, not a residual
+closure; it proves nothing about `BoxEmpty`.
+
+Pure arithmetic over `ℤ`. The residual remains open.
 -/
 
 namespace ResidualArith
@@ -74,5 +86,55 @@ theorem p7_specialization_from_general (q : ℤ) :
   rw [ceilC_seven] at h
   unfold ceilA ceilB at h
   linarith
+
+
+/-- Coefficient `A_p = 3p⁴ + 3p³ + 4p² + p + 13` of the shifted ceiling identity. -/
+def Ap (p : ℤ) : ℤ := 3 * p ^ 4 + 3 * p ^ 3 + 4 * p ^ 2 + p + 13
+
+/-- Coefficient `B_p = 3p⁴ + 12` of the shifted ceiling identity. -/
+def Bp (p : ℤ) : ℤ := 3 * p ^ 4 + 12
+
+/-- General shifted ceiling identity: a pure polynomial identity over `ℤ`.
+It holds for every pair of integers `p, q`; the hypotheses `p ≥ 3` and
+`q ≥ 3p²` are not used here. This is not a residual closure. -/
+theorem shift_ceiling_identity (p q : ℤ) :
+    Ap p * (p ^ 2 * q + 12) =
+      Bp p * ((p ^ 2 + p + 1) * (q + 1) + 12) + ceilC p * (q - 3 * p ^ 2) := by
+  unfold Ap Bp ceilC
+  ring
+
+/-- Ceiling inequality, not a residual closure. If `p ≥ 3` and `q ≥ 3p²`, then
+`((p²+p+1)(q+1)+12) B_p ≤ A_p (p²q+12)`. The proof uses `C_p > 0` and
+`q - 3p² ≥ 0`. It does not close any residual case, and it does not by itself
+justify the threshold `q ≥ 3p²` in the paper. -/
+theorem shift_ceiling_inequality {p q : ℤ} (hp : 3 ≤ p) (hq : 3 * p ^ 2 ≤ q) :
+    ((p ^ 2 + p + 1) * (q + 1) + 12) * Bp p ≤ Ap p * (p ^ 2 * q + 12) := by
+  have hid := shift_ceiling_identity p q
+  have hprod : 0 ≤ ceilC p * (q - 3 * p ^ 2) :=
+    mul_nonneg (ceilC_pos hp).le (sub_nonneg.mpr hq)
+  linarith
+
+/-- At `p = 7`, `(A_7, B_7, C_7) = 3 · (2816, 2405, 899)`. -/
+theorem p7_shift_coefficients :
+    Ap 7 = 3 * 2816 ∧ Bp 7 = 3 * 2405 ∧ ceilC 7 = 3 * 899 := by
+  unfold Ap Bp ceilC
+  norm_num
+
+/-- The general identity specialized at `p = 7`. -/
+theorem p7_shift_identity (q : ℤ) :
+    Ap 7 * (49 * q + 12) =
+      Bp 7 * (57 * (q + 1) + 12) + ceilC 7 * (q - 147) := by
+  have h := shift_ceiling_identity 7 q
+  norm_num at h
+  exact h
+
+/-- The `p = 7` case of the general identity is three times the existing
+`(2816, 2405, 899)` specialization `p7_ceiling_specialization`. -/
+theorem p7_shift_is_triple (q : ℤ) :
+    Ap 7 * (49 * q + 12) - Bp 7 * (57 * (q + 1) + 12) - ceilC 7 * (q - 147) =
+      3 * (2816 * (49 * q + 12) - 2405 * (57 * (q + 1) + 12) - 899 * (q - 147)) := by
+  rcases p7_shift_coefficients with ⟨hA, hB, hC⟩
+  rw [hA, hB, hC]
+  ring
 
 end ResidualArith

@@ -64,3 +64,8 @@ import ResidualArith
 #print axioms ResidualArith.r2_dvd_L
 #print axioms ResidualArith.r2_k_ge_one
 #print axioms ResidualArith.r2_sq_lt_cube
+#print axioms ResidualArith.shift_ceiling_identity
+#print axioms ResidualArith.shift_ceiling_inequality
+#print axioms ResidualArith.p7_shift_coefficients
+#print axioms ResidualArith.p7_shift_identity
+#print axioms ResidualArith.p7_shift_is_triple

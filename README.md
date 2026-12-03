@@ -29,3 +29,8 @@ with `L p = p^3 - p^2 - 12`.
 
 Built only by GitHub Actions (`.github/workflows/lean-ci.yml` and the per-library workflows, e.g. `ci.yml`); the artifact `regime2-ci` holds the
 build log, axioms output, scan result and manifest.
+
+
+## ResidualArith (bound, not a closure)
+
+Library `ResidualArith` (`docs/RESIDUAL_ARITH.md`; CI also in `.github/workflows/residual-arith.yml`) formalizes proved arithmetic pieces of the residual ledger. `ResidualArith/R2Bound.lean` adds the exact R2 identity for `N = r³ s`, the divisibility `r² ∣ L(p)`, and the bound `r² < p³` (for `p ≥ 5`, `r ≠ 0`). That bound is the integer form of `r < p^{3/2}` already used by the ledger to place R2 in the strip `p < r < p^{3/2}`. It is **not** a closure of residual R2. Wide R2 (the part of that strip outside the narrow Hensel window `(r-p)² < 15p`) remains open, as do box `(7,9)` and `ω(N) ≥ 4`. Shape R3 (`N = r²st`) is recorded as closed on the ledger under the jump hypotheses by `P2qJumps.r2st_empty` / `N_ne_r2st` in p2q-jumps-lean (not proved in this repo). The σ elimination constant, when mentioned, is `p⁴ + p³ + p² - 12p - 12`. `ResidualArith/GeneralCeiling.lean` also has the shifted ceiling identity `A_p(p²q+12) = B_p((p²+p+1)(q+1)+12) + C_p(q-3p²)` with `A_p=3p⁴+3p³+4p²+p+13`, `B_p=3p⁴+12` (a pure polynomial identity over `ℤ`), the ceiling inequality for `p≥3` and `q≥3p²`, and the fact that the `p=7` case is three times the existing `(2816, 2405, 899)` identity. That is a ceiling inequality, not a residual closure.

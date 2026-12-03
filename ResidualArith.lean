@@ -8,4 +8,3 @@ import ResidualArith.EliminationInvariants
 import ResidualArith.TelescopingCutoff
 import ResidualArith.HenselNarrow
 import ResidualArith.R2Bound
-import ResidualArith.R2StripCheck

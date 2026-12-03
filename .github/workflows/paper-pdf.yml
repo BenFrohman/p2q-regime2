@@ -37,12 +37,22 @@ jobs:
             sha256sum paper/v1.6/*.tex ci-out/standalone_v16.pdf
             pdfinfo ci-out/standalone_v16.pdf || true
           } | tee ci-out/provenance.txt
-      - name: PDF contains the R3 ledger line and no stale open-R3 text
+      - name: Install poppler (for text extraction)
+        run: sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: PDF contains the R3 ledger line
         run: |
-          sudo apt-get install -y --no-install-recommends poppler-utils
+          set -eo pipefail
           pdftotext ci-out/standalone_v16.pdf ci-out/standalone_v16.txt
-          grep -q "r2st_empty" ci-out/standalone_v16.txt
+          # pdftotext turns TeX underscores into spaces, so "r2st_empty" appears as "r2st empty".
+          if ! grep -E -q 'r2st[[:space:]_]*empty' ci-out/standalone_v16.txt; then
+            echo "FAIL: extracted text has no r2st_empty / r2st empty"
+            grep -n -E -C2 'r2st|R3' ci-out/standalone_v16.txt || true
+            exit 1
+          fi
+          echo "OK: found r2st empty in extracted text"
+          grep -n -E 'r2st[[:space:]_]*empty' ci-out/standalone_v16.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: standalone_v16-pdf
           path: ci-out/

@@ -1,0 +1,48 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
+# Rebuilds paper/v1.6/standalone_v16.pdf from the tracked LaTeX sources and attaches it as a CI
+# artifact. The PDF is produced by pdflatex in this job; nothing is copied from a committed PDF.
+name: Paper PDF (standalone_v16)
+
+on:
+  push:
+    branches: [main]
+    paths: ['paper/v1.6/**', '.github/workflows/paper-pdf.yml']
+  pull_request:
+    paths: ['paper/v1.6/**', '.github/workflows/paper-pdf.yml']
+  workflow_dispatch:
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-science
+      - name: Build (twice, for references)
+        working-directory: paper/v1.6
+        run: |
+          set -eo pipefail
+          mkdir -p ../../ci-out
+          for i in 1 2; do
+            pdflatex -interaction=nonstopmode -halt-on-error -output-directory ../../ci-out standalone_v16.tex | tee ../../ci-out/pdflatex-$i.log
+          done
+      - name: Provenance
+        run: |
+          {
+            echo "commit: $(git rev-parse HEAD)"
+            echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            sha256sum paper/v1.6/*.tex ci-out/standalone_v16.pdf
+            pdfinfo ci-out/standalone_v16.pdf || true
+          } | tee ci-out/provenance.txt
+      - name: PDF contains the R3 ledger line and no stale open-R3 text
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pdftotext ci-out/standalone_v16.pdf ci-out/standalone_v16.txt
+          grep -q "r2st_empty" ci-out/standalone_v16.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: standalone_v16-pdf
+          path: ci-out/

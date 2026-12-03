@@ -1,0 +1,66 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
+name: ResidualArith CI
+
+on:
+  push:
+    branches: [ga49-residual-arith]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Manifest
+        run: |
+          mkdir -p ci-out
+          {
+            echo "commit: $(git rev-parse HEAD)"
+            echo "lean-toolchain: $(cat lean-toolchain)"
+            echo "lean --version: $(lean --version)"
+            echo "lake --version: $(lake --version)"
+            echo "date (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } | tee ci-out/manifest.txt
+          cp lake-manifest.json ci-out/lake-manifest.json
+          sha256sum lake-manifest.json lean-toolchain lakefile.toml | tee ci-out/config-sha256.txt
+          sha256sum $(git ls-files '*.lean') | tee ci-out/lean-sha256.txt
+      - name: Exact header on every ResidualArith file
+        run: |
+          set -e
+          printf '%s\n' '/-' \
+            'Copyright (c) 2026 Benjamin Stanley Frohman.' \
+            'Released under Apache 2.0 license as described in the file LICENSE.' \
+            'Authors: Benjamin Stanley Frohman' '-/' > /tmp/header.txt
+          for f in ResidualArith.lean ResidualArithAxioms.lean ResidualArith/*.lean; do
+            head -n 5 "$f" | diff /tmp/header.txt -
+          done
+          if grep -n 'All rights reserved' ResidualArith.lean ResidualArithAxioms.lean ResidualArith/*.lean; then exit 1; fi
+          echo "headers match" | tee ci-out/header.txt
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: lake build ResidualArith
+        run: |
+          set -o pipefail
+          lake build ResidualArith 2>&1 | tee ci-out/build.log
+      - name: '#print axioms'
+        run: |
+          set -o pipefail
+          lake env lean ResidualArithAxioms.lean 2>&1 | tee ci-out/axioms.txt
+          python3 scripts/check_axioms_std.py ci-out/axioms.txt 51 | tee ci-out/axioms-check.txt
+      - name: sorry / admit / native_decide / axiom scan (every .lean file + full log)
+        run: |
+          set -o pipefail
+          python3 scripts/scan.py ci-out/build.log 2>&1 | tee ci-out/scan.txt
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-arith-ci
+          path: ci-out/

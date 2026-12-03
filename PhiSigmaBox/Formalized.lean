@@ -42,7 +42,8 @@ Setting: `p ≠ q` primes, `n = p²q`, `N = n + 12`, and the jumps
   factors and makes sense for every `N`, square-free or not.
 
 This file only defines `BoxEmpty`. The instances `BoxEmpty 7 6`, `BoxEmpty 7 7`, `BoxEmpty 7 8`,
-`BoxEmpty 7 9`, `BoxEmpty 71 6`, `BoxEmpty 71 7` are proved in `PhiSigmaBox/RealBox.lean`.
+`BoxEmpty 71 6`, `BoxEmpty 71 7` are proved in `PhiSigmaBox/RealBox.lean` (stated in
+`PhiSigmaBox/RealBoxMain.lean`). `BoxEmpty 7 9` is **open**: no theorem proves it.
 -/
 
 namespace PhiSigmaBox

@@ -11,7 +11,9 @@ import PhiSigmaBox.RealBoxCert
 
 `BoxEmpty p k` does not require `N = p²q + 12` to be square-free. Each theorem below is
 unconditional: no hypothesis beyond the definition, and `h_strip` is not used.
-`BoxEmpty 7 9` is **not** proved here and stays open.
+`BoxEmpty 7 9` is not proved in this file; it is `PhiSigmaBox.Real.B79.box_empty_7_9` in
+`PhiSigmaBox/Box79/Main.lean` (merge commit 73b1b8d, PR #20, CI runs 47111117493 and 47187161004,
+standard axioms only).
 -/
 
 namespace PhiSigmaBox.Real

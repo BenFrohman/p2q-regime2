@@ -56,3 +56,11 @@ import ResidualArith
 #print axioms ResidualArith.simple_root_27_lift
 #print axioms ResidualArith.no_p_below_41
 #print axioms ResidualArith.narrow_strip_r41_empty
+
+#print axioms ResidualArith.L_pos
+#print axioms ResidualArith.L_lt_cube
+#print axioms ResidualArith.r2_exact_identity
+#print axioms ResidualArith.elim_phi_L
+#print axioms ResidualArith.r2_dvd_L
+#print axioms ResidualArith.r2_k_ge_one
+#print axioms ResidualArith.r2_sq_lt_cube

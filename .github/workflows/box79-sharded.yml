@@ -7,10 +7,21 @@ name: Box79 sharded kernel check
 on:
   push:
     branches: [ga53-box79-sharded]
+    # A workflow-only fix should not rebuild every shard; use workflow_dispatch instead.
+    paths:
+      - 'PhiSigmaBox/Box79/**'
+      - 'PhiSigmaBox/RealBoxDefs.lean'
+      - 'scripts/gen_box79_shards.py'
   workflow_dispatch:
+    inputs:
+      reuse_run_id:
+        description: 'Skip shards and assemble from this prior run id (all shards must already be green)'
+        required: false
+        type: string
 
 jobs:
   list:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.reuse_run_id == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -91,11 +102,78 @@ jobs:
         run: |
           set -eo pipefail
           mkdir -p b/PhiSigmaBox/Box79 ci-out
+          # Compile Defs the same way the shard jobs did (core Lean only), so the
+          # module hash matches the imported shard oleans. Put b first on LEAN_PATH
+          # so Lean does not look for Box79.Defs under .lake (that was the assemble
+          # failure on run 47097248428).
+          export LEAN_PATH="$PWD/b"
+          lean -o b/PhiSigmaBox/RealBoxDefs.olean PhiSigmaBox/RealBoxDefs.lean
+          lean -o b/PhiSigmaBox/Box79/Defs.olean PhiSigmaBox/Box79/Defs.lean
           find shard-artifacts -name 'S*.olean' -exec cp {} b/PhiSigmaBox/Box79/ \;
           ls b/PhiSigmaBox/Box79 | tee ci-out/shard-oleans.txt
           LP="$(lake env printenv LEAN_PATH)"
-          export LEAN_PATH="$LP:$PWD/b"
+          export LEAN_PATH="$PWD/b:$LP"
+          lean -o b/PhiSigmaBox/Box79/Main.olean PhiSigmaBox/Box79/Main.lean 2>&1 | tee ci-out/main.log
+      - name: Axioms are standard only, theorem present
+        run: |
+          python3 - <<'PY'
+          import re
+          t = open("ci-out/main.log").read()
+          assert "error" not in t, t
+          m = re.search(r"'PhiSigmaBox\.Real\.B79\.box_empty_7_9' depends on axioms: \[([^\]]*)\]", t)
+          assert m, t
+          used = {a.strip() for a in m.group(1).split(",") if a.strip()}
+          assert used <= {"propext", "Classical.choice", "Quot.sound"}, used
+          print("OK box_empty_7_9 axioms:", sorted(used))
+          PY
+          ! grep -rnE 'sorry|admit|native_decide|ofReduceBool|^axiom' PhiSigmaBox/Box79
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: box79-assembly
+          path: ci-out/
+
+
+  assemble-reuse:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.reuse_run_id != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Regenerate shards and require byte-identical files
+        run: |
+          python3 scripts/gen_box79_shards.py
+          git diff --exit-code -- PhiSigmaBox/Box79
+      - name: Download shard artifacts from run ${{ inputs.reuse_run_id }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p shard-artifacts
+          gh run download "${{ inputs.reuse_run_id }}" -D shard-artifacts
+          find shard-artifacts -name 'S*.olean' | wc -l
+      - name: Mathlib cache and PhiSigmaBox.RealBox
+        run: |
+          lake exe cache get
+          lake build PhiSigmaBox.RealBox
+      - name: Compile Main.lean against the shard oleans
+        run: |
+          set -eo pipefail
+          mkdir -p b/PhiSigmaBox/Box79 ci-out
+          # Compile Defs the same way the shard jobs did (core Lean only), so the
+          # module hash matches the imported shard oleans. Put b first on LEAN_PATH
+          # so Lean does not look for Box79.Defs under .lake (that was the assemble
+          # failure on run 47097248428).
+          export LEAN_PATH="$PWD/b"
+          lean -o b/PhiSigmaBox/RealBoxDefs.olean PhiSigmaBox/RealBoxDefs.lean
           lean -o b/PhiSigmaBox/Box79/Defs.olean PhiSigmaBox/Box79/Defs.lean
+          find shard-artifacts -name 'S*.olean' -exec cp {} b/PhiSigmaBox/Box79/ \;
+          ls b/PhiSigmaBox/Box79 | tee ci-out/shard-oleans.txt
+          LP="$(lake env printenv LEAN_PATH)"
+          export LEAN_PATH="$PWD/b:$LP"
           lean -o b/PhiSigmaBox/Box79/Main.olean PhiSigmaBox/Box79/Main.lean 2>&1 | tee ci-out/main.log
       - name: Axioms are standard only, theorem present
         run: |

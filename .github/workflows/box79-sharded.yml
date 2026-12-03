@@ -7,15 +7,11 @@ name: Box79 sharded kernel check
 on:
   push:
     branches: [ga53-box79-sharded]
-    # A workflow-only fix should not rebuild every shard; use workflow_dispatch instead.
-    paths:
-      - 'PhiSigmaBox/Box79/**'
-      - 'PhiSigmaBox/RealBoxDefs.lean'
-      - 'scripts/gen_box79_shards.py'
+  pull_request:
   workflow_dispatch:
     inputs:
       reuse_run_id:
-        description: 'Skip shards and assemble from this prior run id (all shards must already be green)'
+        description: 'Skip shards and assemble from this prior run id (all shards must already be green). Unused on pull_request: the PR always builds every shard from scratch.'
         required: false
         type: string
 

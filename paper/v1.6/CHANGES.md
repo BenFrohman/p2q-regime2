@@ -1,3 +1,9 @@
+## Update, 3 December 2026 (supersedes the older lines below that say nothing proves `BoxEmpty 7 6/7/8`)
+
+- `BoxEmpty p k` has no square-free conjunct (PR #12, commit e3d4847). `PhiSigmaBox.Real.box_empty_7_6`, `box_empty_7_7`, `box_empty_7_8`, `box_empty_71_6`, `box_empty_71_7` prove it for all `N`, kernel-checked with `decide +kernel`, axioms `propext`, `Classical.choice`, `Quot.sound` (main CI run 47035788547).
+- `PhiSigmaBox/P7Box.lean` now proves `PhiSigmaBox.P7.box_empty_7_6/7/8 : BoxEmpty 7 k` by deriving them from the `Real` theorems, and keeps its original square-free search as `BoxEmptySqfree` / `box_empty_sqfree_7_6/7/8`. Nothing is weakened.
+- Box `(7,9)` is open. The overall residual (wide Hypothesis R2, R3, `omega(N) >= 4` in general) stays open.
+
 # v1.6 paper section (Regime 2) and residual ledger
 
 Files: `regime2_section.tex`, `residual_ledger_v16.tex`, `standalone_v16.tex` (build wrapper).

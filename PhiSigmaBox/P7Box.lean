@@ -8,6 +8,7 @@ import PhiSigmaBox.Box
 import PhiSigmaBox.Formalized
 import PhiSigmaBox.P7BoxDefs
 import PhiSigmaBox.P7BoxCert
+import PhiSigmaBox.RealBoxMain
 
 /-!
 # PhiSigmaBox.P7Box: the square-free boxes `(7, 6)`, `(7, 7)`, `(7, 8)`
@@ -19,8 +20,9 @@ square-free statement, now named `BoxEmptySqfree` (the former definition of `Box
   `BoxEmptySqfree p k := ¬ ∃ q, p.Prime ∧ q.Prime ∧ p ≠ q ∧ 3 * p ^ 2 ≤ q ∧ Jumps (p ^ 2 * q) ∧`
   `  Squarefree (p ^ 2 * q + 12) ∧ (p ^ 2 * q + 12).primeFactors.card = k`.
 
-It is **not** the real box and makes no claim about `BoxEmpty` (which `P2qJumps.no_squarefree`
-shows is the stronger statement).
+The square-free search proves only `BoxEmptySqfree` (`box_empty_sqfree_7_6/7/8`). The theorems
+`box_empty_7_6/7/8 : BoxEmpty 7 k` (no square-free restriction, the real box) are obtained from the
+kernel-checked `PhiSigmaBox.Real.box_empty_7_6/7/8` of `PhiSigmaBox/RealBoxMain.lean`; nothing is weakened.
 
 ## Argument
 
@@ -267,5 +269,14 @@ theorem box_empty_sqfree_7_7 : BoxEmptySqfree 7 7 := boxEmpty_seven_of_dfs dfs_c
 
 /-- **The square-free box `(7, 8)` is empty.** -/
 theorem box_empty_sqfree_7_8 : BoxEmptySqfree 7 8 := boxEmpty_seven_of_dfs dfs_cert_8
+
+/-- **The real box `(7, 6)` is empty** (no square-free restriction), from `PhiSigmaBox.Real`. -/
+theorem box_empty_7_6 : BoxEmpty 7 6 := PhiSigmaBox.Real.box_empty_7_6
+
+/-- **The real box `(7, 7)` is empty** (no square-free restriction), from `PhiSigmaBox.Real`. -/
+theorem box_empty_7_7 : BoxEmpty 7 7 := PhiSigmaBox.Real.box_empty_7_7
+
+/-- **The real box `(7, 8)` is empty** (no square-free restriction), from `PhiSigmaBox.Real`. -/
+theorem box_empty_7_8 : BoxEmpty 7 8 := PhiSigmaBox.Real.box_empty_7_8
 
 end PhiSigmaBox.P7

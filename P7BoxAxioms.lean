@@ -9,6 +9,12 @@ import P7Box
 #check @PhiSigmaBox.P7.box_empty_sqfree_7_7
 #check @PhiSigmaBox.P7.box_empty_sqfree_7_8
 #print PhiSigmaBox.BoxEmpty
+#check @PhiSigmaBox.P7.box_empty_7_6
+#check @PhiSigmaBox.P7.box_empty_7_7
+#check @PhiSigmaBox.P7.box_empty_7_8
+#print axioms PhiSigmaBox.P7.box_empty_7_6
+#print axioms PhiSigmaBox.P7.box_empty_7_7
+#print axioms PhiSigmaBox.P7.box_empty_7_8
 #print PhiSigmaBox.P7.BoxEmptySqfree
 #print axioms PhiSigmaBox.P7.box_empty_sqfree_7_6
 #print axioms PhiSigmaBox.P7.box_empty_sqfree_7_7

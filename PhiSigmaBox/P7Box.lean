@@ -10,12 +10,17 @@ import PhiSigmaBox.P7BoxDefs
 import PhiSigmaBox.P7BoxCert
 
 /-!
-# PhiSigmaBox.P7Box: `BoxEmpty 7 6`, `BoxEmpty 7 7`, `BoxEmpty 7 8`
+# PhiSigmaBox.P7Box: the square-free boxes `(7, 6)`, `(7, 7)`, `(7, 8)`
 
-`BoxEmpty` is the definition in `PhiSigmaBox/Formalized.lean`, unchanged:
+`PhiSigmaBox/Formalized.lean` no longer requires `N` to be square-free in `BoxEmpty` (PR #12);
+the real boxes are proved in `PhiSigmaBox/RealBoxMain.lean`. This file keeps its original
+square-free statement, now named `BoxEmptySqfree` (the former definition of `BoxEmpty`, unchanged):
 
-  `BoxEmpty p k := ¬ ∃ q, p.Prime ∧ q.Prime ∧ p ≠ q ∧ 3 * p ^ 2 ≤ q ∧ Jumps (p ^ 2 * q) ∧`
+  `BoxEmptySqfree p k := ¬ ∃ q, p.Prime ∧ q.Prime ∧ p ≠ q ∧ 3 * p ^ 2 ≤ q ∧ Jumps (p ^ 2 * q) ∧`
   `  Squarefree (p ^ 2 * q + 12) ∧ (p ^ 2 * q + 12).primeFactors.card = k`.
+
+It is **not** the real box and makes no claim about `BoxEmpty` (which `P2qJumps.no_squarefree`
+shows is the stronger statement).
 
 ## Argument
 
@@ -39,6 +44,11 @@ namespace PhiSigmaBox.P7
 
 open ArithmeticFunction
 open scoped ArithmeticFunction.sigma Nat
+
+/-- The square-free box `(p, k)`: the former definition of `BoxEmpty`, kept verbatim. -/
+def BoxEmptySqfree (p k : ℕ) : Prop :=
+  ¬ ∃ q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ 3 * p ^ 2 ≤ q ∧ Jumps (p ^ 2 * q) ∧
+    Squarefree (p ^ 2 * q + 12) ∧ (p ^ 2 * q + 12).primeFactors.card = k
 
 /-- The exact equations for `N = A`, `σ(N) = S`, `φ(N) = P` in the box `p = 7`. -/
 def Final (A S P : ℕ) : Prop := 49 * S = 57 * A + 2697 ∧ 7 * P + 282 = 6 * A ∧ 7215 ≤ A
@@ -242,19 +252,20 @@ theorem good_of_box {k q : ℕ} (hq : q.Prime) (h7q : 7 ≠ q) (h3 : 3 * 7 ^ 2 �
     simp only [one_mul, sigmaForm, phiForm, hN]
     refine ⟨?_, ?_, ?_⟩ <;> norm_num <;> omega
 
-/-- Any kernel certificate `dfs fuel k 2 1 1 1 = true` proves `BoxEmpty 7 k`. -/
-theorem boxEmpty_seven_of_dfs {fuel k : ℕ} (h : dfs fuel k 2 1 1 1 = true) : BoxEmpty 7 k := by
+/-- Any kernel certificate `dfs fuel k 2 1 1 1 = true` proves `BoxEmptySqfree 7 k`. -/
+theorem boxEmpty_seven_of_dfs {fuel k : ℕ} (h : dfs fuel k 2 1 1 1 = true) :
+    BoxEmptySqfree 7 k := by
   rintro ⟨q, -, hq, h7q, h3, hJ, hsq, hk⟩
   obtain ⟨L, hL, hG⟩ := good_of_box hq h7q h3 hJ hsq hk
   exact dfs_sound fuel k 2 1 1 1 h L hL hG
 
-/-- **The box `(7, 6)` is empty.** -/
-theorem box_empty_7_6 : BoxEmpty 7 6 := boxEmpty_seven_of_dfs dfs_cert_6
+/-- **The square-free box `(7, 6)` is empty.** -/
+theorem box_empty_sqfree_7_6 : BoxEmptySqfree 7 6 := boxEmpty_seven_of_dfs dfs_cert_6
 
-/-- **The box `(7, 7)` is empty.** -/
-theorem box_empty_7_7 : BoxEmpty 7 7 := boxEmpty_seven_of_dfs dfs_cert_7
+/-- **The square-free box `(7, 7)` is empty.** -/
+theorem box_empty_sqfree_7_7 : BoxEmptySqfree 7 7 := boxEmpty_seven_of_dfs dfs_cert_7
 
-/-- **The box `(7, 8)` is empty.** -/
-theorem box_empty_7_8 : BoxEmpty 7 8 := boxEmpty_seven_of_dfs dfs_cert_8
+/-- **The square-free box `(7, 8)` is empty.** -/
+theorem box_empty_sqfree_7_8 : BoxEmptySqfree 7 8 := boxEmpty_seven_of_dfs dfs_cert_8
 
 end PhiSigmaBox.P7

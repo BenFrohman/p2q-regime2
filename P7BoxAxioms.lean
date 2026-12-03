@@ -5,13 +5,14 @@ Authors: Benjamin Stanley Frohman
 -/
 import P7Box
 
-#check @PhiSigmaBox.P7.box_empty_7_6
-#check @PhiSigmaBox.P7.box_empty_7_7
-#check @PhiSigmaBox.P7.box_empty_7_8
+#check @PhiSigmaBox.P7.box_empty_sqfree_7_6
+#check @PhiSigmaBox.P7.box_empty_sqfree_7_7
+#check @PhiSigmaBox.P7.box_empty_sqfree_7_8
 #print PhiSigmaBox.BoxEmpty
-#print axioms PhiSigmaBox.P7.box_empty_7_6
-#print axioms PhiSigmaBox.P7.box_empty_7_7
-#print axioms PhiSigmaBox.P7.box_empty_7_8
+#print PhiSigmaBox.P7.BoxEmptySqfree
+#print axioms PhiSigmaBox.P7.box_empty_sqfree_7_6
+#print axioms PhiSigmaBox.P7.box_empty_sqfree_7_7
+#print axioms PhiSigmaBox.P7.box_empty_sqfree_7_8
 #print axioms PhiSigmaBox.P7.boxEmpty_seven_of_dfs
 #print axioms PhiSigmaBox.P7.good_of_box
 #print axioms PhiSigmaBox.P7.dfs_sound

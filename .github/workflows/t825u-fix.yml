@@ -2,9 +2,7 @@ name: T825U Fix CI
 
 on:
   push:
-    branches: [fix-t825u-build]
   pull_request:
-    paths: ["BenT825uFix/**", "BenT825uFix*.lean", ".github/workflows/t825u-fix.yml"]
   workflow_dispatch:
 
 jobs:

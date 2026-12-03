@@ -103,17 +103,26 @@ jobs:
           set -eo pipefail
           mkdir -p b/PhiSigmaBox/Box79 ci-out
           # Compile Defs the same way the shard jobs did (core Lean only), so the
-          # module hash matches the imported shard oleans. Put b first on LEAN_PATH
-          # so Lean does not look for Box79.Defs under .lake (that was the assemble
-          # failure on run 47097248428).
+          # module hash matches the imported shard oleans.
           export LEAN_PATH="$PWD/b"
           lean -o b/PhiSigmaBox/RealBoxDefs.olean PhiSigmaBox/RealBoxDefs.lean
           lean -o b/PhiSigmaBox/Box79/Defs.olean PhiSigmaBox/Box79/Defs.lean
           find shard-artifacts -name 'S*.olean' -exec cp {} b/PhiSigmaBox/Box79/ \;
           ls b/PhiSigmaBox/Box79 | tee ci-out/shard-oleans.txt
-          LP="$(lake env printenv LEAN_PATH)"
-          export LEAN_PATH="$PWD/b:$LP"
-          lean -o b/PhiSigmaBox/Box79/Main.olean PhiSigmaBox/Box79/Main.lean 2>&1 | tee ci-out/main.log
+          # Overlay into the lake tree (do not put b first on LEAN_PATH: Lean would then
+          # look for PhiSigmaBox.RealBox under b/ and miss the lake olean, run 47108113173).
+          LAKE_LIB=".lake/build/lib/lean"
+          test -f "$LAKE_LIB/PhiSigmaBox/RealBox.olean"
+          # RealBoxDefs is import-free; the shard oleans must see the same olean lake used.
+          if ! cmp -s b/PhiSigmaBox/RealBoxDefs.olean "$LAKE_LIB/PhiSigmaBox/RealBoxDefs.olean"; then
+            echo "FAIL: core-only RealBoxDefs.olean differs from the lake build"
+            sha256sum b/PhiSigmaBox/RealBoxDefs.olean "$LAKE_LIB/PhiSigmaBox/RealBoxDefs.olean"
+            exit 1
+          fi
+          mkdir -p "$LAKE_LIB/PhiSigmaBox/Box79"
+          cp -f b/PhiSigmaBox/Box79/*.olean "$LAKE_LIB/PhiSigmaBox/Box79/"
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          lean -o "$LAKE_LIB/PhiSigmaBox/Box79/Main.olean" PhiSigmaBox/Box79/Main.lean 2>&1 | tee ci-out/main.log
       - name: Axioms are standard only, theorem present
         run: |
           python3 - <<'PY'
@@ -164,17 +173,26 @@ jobs:
           set -eo pipefail
           mkdir -p b/PhiSigmaBox/Box79 ci-out
           # Compile Defs the same way the shard jobs did (core Lean only), so the
-          # module hash matches the imported shard oleans. Put b first on LEAN_PATH
-          # so Lean does not look for Box79.Defs under .lake (that was the assemble
-          # failure on run 47097248428).
+          # module hash matches the imported shard oleans.
           export LEAN_PATH="$PWD/b"
           lean -o b/PhiSigmaBox/RealBoxDefs.olean PhiSigmaBox/RealBoxDefs.lean
           lean -o b/PhiSigmaBox/Box79/Defs.olean PhiSigmaBox/Box79/Defs.lean
           find shard-artifacts -name 'S*.olean' -exec cp {} b/PhiSigmaBox/Box79/ \;
           ls b/PhiSigmaBox/Box79 | tee ci-out/shard-oleans.txt
-          LP="$(lake env printenv LEAN_PATH)"
-          export LEAN_PATH="$PWD/b:$LP"
-          lean -o b/PhiSigmaBox/Box79/Main.olean PhiSigmaBox/Box79/Main.lean 2>&1 | tee ci-out/main.log
+          # Overlay into the lake tree (do not put b first on LEAN_PATH: Lean would then
+          # look for PhiSigmaBox.RealBox under b/ and miss the lake olean, run 47108113173).
+          LAKE_LIB=".lake/build/lib/lean"
+          test -f "$LAKE_LIB/PhiSigmaBox/RealBox.olean"
+          # RealBoxDefs is import-free; the shard oleans must see the same olean lake used.
+          if ! cmp -s b/PhiSigmaBox/RealBoxDefs.olean "$LAKE_LIB/PhiSigmaBox/RealBoxDefs.olean"; then
+            echo "FAIL: core-only RealBoxDefs.olean differs from the lake build"
+            sha256sum b/PhiSigmaBox/RealBoxDefs.olean "$LAKE_LIB/PhiSigmaBox/RealBoxDefs.olean"
+            exit 1
+          fi
+          mkdir -p "$LAKE_LIB/PhiSigmaBox/Box79"
+          cp -f b/PhiSigmaBox/Box79/*.olean "$LAKE_LIB/PhiSigmaBox/Box79/"
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          lean -o "$LAKE_LIB/PhiSigmaBox/Box79/Main.olean" PhiSigmaBox/Box79/Main.lean 2>&1 | tee ci-out/main.log
       - name: Axioms are standard only, theorem present
         run: |
           python3 - <<'PY'

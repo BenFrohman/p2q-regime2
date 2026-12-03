@@ -1,5 +1,13 @@
 # p2q-regime2
 
+[![Lean CI (build + axioms)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-ci.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-ci.yml) [![Regime2 CI (lake build, standard axioms)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/ci.yml) [![Lean header](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-header.yml) [![PhiSigmaBox](https://github.com/BenFrohman/p2q-regime2/actions/workflows/phisigma.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/phisigma.yml) [![P7Box](https://github.com/BenFrohman/p2q-regime2/actions/workflows/p7-box.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/p7-box.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
+
+Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
+
+Related paper: *Further constraints on simultaneous totient and divisor-sum jumps of length 12: the form n = p²q*, concept DOI [10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135) (all versions; see [p2q-jumps-lean](https://github.com/BenFrohman/p2q-jumps-lean)). This repository has no Zenodo record of its own yet, so it has no DOI badge.
+
+**CI.** `lean-ci.yml` checks that `lean-toolchain`, `lakefile.toml` and `lake-manifest.json` are present and consistent and that every `.lean` file has the exact header, then runs `lake build` of every library (Mathlib from `lake exe cache get`), compiles every other `.lean` file, and runs `Lean.collectAxioms` over every theorem (only `propext`, `Classical.choice`, `Quot.sound` allowed). The scan for `sorry`/`admit`/`native_decide`/`axiom` covers every `.lean` file and the full log. The log and axiom output are uploaded as the `lean-ci-certificate` artifact. There is no Truth Gate in this repository.
+
 Lean 4 / Mathlib formalization of `Conjecture3.Regime2.regime2_narrow_hensel_strip_empty`
 (Benjamin Stanley Frohman's statement, verbatim):
 
@@ -19,5 +27,5 @@ with `L p = p^3 - p^2 - 12`.
 - `Axioms.lean`: `#print axioms` for the main theorem (built in CI).
 - `gen_lean.py`: regenerates all Lean sources. `sim.py`: Python cross-check (evidence only).
 
-Built only by GitHub Actions (`.github/workflows/ci.yml`); the artifact `regime2-ci` holds the
+Built only by GitHub Actions (`.github/workflows/lean-ci.yml` and the per-library workflows, e.g. `ci.yml`); the artifact `regime2-ci` holds the
 build log, axioms output, scan result and manifest.

@@ -14,4 +14,4 @@ Not here: the search "no primes 5 ≤ p < r ≤ 10⁶ with r² ∣ L(p)" is the 
 `PhiSigmaBox/RealBoxMain.lean` (`BoxEmpty 7 6/7/8`, `71 6/7`); `BoxEmpty 7 9` is open.
 
 Residual remains open: box (7,9) (partial), wide R2 (r > 10⁶ or outside the narrow strip),
-R3 (N = r²st), ω(N) ≥ 4.
+ω(N) ≥ 4 in general. (Shape R3, N = r²st, is closed under the jump hypotheses by `P2qJumps.r2st_empty` / `N_ne_r2st` in `p2q-jumps-lean`, main 47071f1, CI run 47025357268; not proved in this repo.)

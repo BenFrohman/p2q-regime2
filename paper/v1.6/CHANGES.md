@@ -2,7 +2,8 @@
 
 - `BoxEmpty p k` has no square-free conjunct (PR #12, commit e3d4847). `PhiSigmaBox.Real.box_empty_7_6`, `box_empty_7_7`, `box_empty_7_8`, `box_empty_71_6`, `box_empty_71_7` prove it for all `N`, kernel-checked with `decide +kernel`, axioms `propext`, `Classical.choice`, `Quot.sound` (main CI run 47035788547).
 - `PhiSigmaBox/P7Box.lean` now proves `PhiSigmaBox.P7.box_empty_7_6/7/8 : BoxEmpty 7 k` by deriving them from the `Real` theorems, and keeps its original square-free search as `BoxEmptySqfree` / `box_empty_sqfree_7_6/7/8`. Nothing is weakened.
-- Box `(7,9)` is open. The overall residual (wide Hypothesis R2, R3, `omega(N) >= 4` in general) stays open.
+- Box `(7,9)` is open. The overall residual (wide Hypothesis R2, `omega(N) >= 4` in general) stays open.
+- R3 split (GA-53): shape `N = r^2 s t` (distinct primes) is closed under the jump hypotheses by `P2qJumps.r2st_empty` / `P2qJumps.N_ne_r2st` in `BenFrohman/p2q-jumps-lean` (main 47071f1, kernel-certificate run 47025357268, axioms propext/Quot.sound/Classical.choice, no sorryAx). Those lemmas are not in this repository. `omega(N) >= 4` is its own open line.
 
 # v1.6 paper section (Regime 2) and residual ledger
 

@@ -8,10 +8,16 @@ Library `ResidualArith` (CI: `.github/workflows/residual-arith.yml`). Pure arith
 | `EliminationInvariants.lean` | `elim_phi` ((p−1)N − pP = p³−p²−12), `elim_sigma` (p²S − (p²+p+1)N = p⁴+p³+p²−12p−12), `elim_sigma_seven` (49S − 57N = 2697), `three_dvd_S_seven` (3 ∣ S), `seven_not_dvd_N`; `stated_elim1_ne`, `stated_elim2_ne` record that the constants `p²−13p−12` and `p⁴+p³+13p²−12p−12` quoted in the task summary are not the values of these expressions |
 | `TelescopingCutoff.lean` | `tail_ceiling`, `no_hit_of_ceiling`, `no_hit_k6` (all factors ≥ 41), `no_hit_k7` (≥ 47), `no_hit_k8` (≥ 53) for the square-free p = 7 model 49∏(x+1) = 57∏x + 2697; `threshold_k6/7/8` (numeric thresholds 40/46/53) |
 | `HenselNarrow.lean` | `disc_L` (Δ = −3936), `factor_3936`, `bezout_L`, `repeated_root_dvd`, `prime_dvd_3936`, `root_simple`, `L_taylor`, `hensel_unique`, `hensel_exists`, `sq_root_determined_mod_r`, `L41_sq_residues` (`decide +kernel`), `L41_sq_dvd_iff` (41² ∣ L(p) ↔ p ≡ 1257 mod 1681), `L_mod41_factor`, `double_root_28_no_lift`, `no_p_below_41`, `narrow_strip_r41_empty` |
+| `R2Bound.lean` | `L_pos_iff` (0 < L(p) iff 3 ≤ p), `L_lt_cube`, `Lnat`, `r2_dvd_L` (the R2 equations force r² ∣ L(p)), `r2_sq_le_L_lt_cube` / `r2_sq_le_Lnat_lt_cube` (if 3 ≤ p and r² ∣ L(p) then r² ≤ L(p) < p³, hence r² < p³), `r2_closes_ge_three_halves` / `_nat` / `_real` (divisibility closes r ≥ p^{3/2}), `r2_form_sq_lt_cube`, `L_seven`, `L_seven_lt_19_sq` (L(7)=282 < 19²=361) |
+| `R2StripData.lean` | `L_facts_500`: certified factorizations of Lnat p for every prime 5 ≤ p ≤ 500 |
+| `R2StripCheck.lean` | `factsOf_mem` (those factorizations are complete and consist of primes), `r2_hits_p_le_500` (the only prime pairs with 5 ≤ p ≤ 500, 5 ≤ r, r ≠ p and r² ∣ Lnat p are (41,7), (139,7) and (433,7)), `r2_hit_quotients` (L/r² = 1372, 54414, 1652964), `r2_strip_empty_p_le_500` (no prime r with p < r, r² < p³ and r² ∣ Lnat p, for 5 ≤ p ≤ 500), `r2_dvd_le_500_implies_r_lt_p` (combined with the bound: every such r ≠ p has r < p) |
+
+The probe `scripts/r2_strip_probe.py` (log `docs/r2_strip_probe_p500.log`) independently reproduces the same three pairs; it is a computation, not the certificate. The certificate is the Lean theorems above, proved with `interval_cases` and `norm_num` (no `native_decide`).
 
 Not here: the search "no primes 5 ≤ p < r ≤ 10⁶ with r² ∣ L(p)" is the kernel theorem
-`hensel_r_le_1e6` in `BenFrohman/p2q-jumps-lean` (`P2qJumps/Hensel.lean`). The boxes are in
+`hensel_r_le_1e6` in `BenFrohman/p2q-jumps-lean` (`P2qJumps/Hensel.lean`). This repository does not prove that bound. The boxes are in
 `PhiSigmaBox/RealBoxMain.lean` (`BoxEmpty 7 6/7/8`, `71 6/7`); `BoxEmpty 7 9` is open.
 
-Residual remains open: box (7,9) (partial), wide R2 (r > 10⁶ or outside the narrow strip),
-R3 (N = r²st), ω(N) ≥ 4.
+Closed by divisibility, for every integer p ≥ 3: the region r ≥ p^{3/2} with r² ∣ L(p). Empty and kernel-checked in this library, for primes 5 ≤ p ≤ 500 only: the strip p < r < p^{3/2} with r² ∣ L(p). The same strip stays open for p > 500.
+
+Residual remains open: the R2 strip p < r < p^{3/2} for p > 500 (Hypothesis R2 in full is therefore still open), box (7,9) (partial), R3 (N = r²st), ω(N) ≥ 4.

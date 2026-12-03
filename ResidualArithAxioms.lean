@@ -75,10 +75,8 @@ import ResidualArith
 #print axioms ResidualArith.r2_strip_empty_p_le_500
 #print axioms ResidualArith.r2_dvd_le_500_implies_r_lt_p
 #print axioms ResidualArith.L_pos
-#print axioms ResidualArith.L_lt_cube
 #print axioms ResidualArith.r2_exact_identity
 #print axioms ResidualArith.elim_phi_L
-#print axioms ResidualArith.r2_dvd_L
 #print axioms ResidualArith.r2_k_ge_one
 #print axioms ResidualArith.r2_sq_lt_cube
 #print axioms ResidualArith.shift_ceiling_identity

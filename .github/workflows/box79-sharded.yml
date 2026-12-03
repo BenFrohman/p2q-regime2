@@ -1,0 +1,117 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
+# Sharded kernel check of `BoxEmpty 7 9`. Every shard is its own job (own runner, own memory);
+# the assembly job imports the shard .olean files and compiles Main.lean, which proves
+# `PhiSigmaBox.Real.B79.box_empty_7_9`. No `|| true`, no continue-on-error, no skip list.
+name: Box79 sharded kernel check
+
+on:
+  push:
+    branches: [ga53-box79-sharded]
+  workflow_dispatch:
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      shards: ${{ steps.l.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shard list (from the generated files on disk)
+        id: l
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, glob, os
+          names = sorted(os.path.basename(f)[:-5] for f in glob.glob("PhiSigmaBox/Box79/S[12]_*.lean"))
+          print("shards=" + json.dumps(names))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+  shard:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.list.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile shard ${{ matrix.shard }} (core Lean only; kernel `decide +kernel`)
+        run: |
+          set -eo pipefail
+          mkdir -p b/PhiSigmaBox/Box79 ci-out
+          export LEAN_PATH="$PWD/b"
+          lean --version | tee ci-out/lean-version.txt
+          lean -o b/PhiSigmaBox/RealBoxDefs.olean PhiSigmaBox/RealBoxDefs.lean
+          lean -o b/PhiSigmaBox/Box79/Defs.olean PhiSigmaBox/Box79/Defs.lean
+          start=$(date +%s)
+          /usr/bin/time -v lean -o "b/PhiSigmaBox/Box79/${{ matrix.shard }}.olean" \
+            "PhiSigmaBox/Box79/${{ matrix.shard }}.lean" 2>&1 | tee ci-out/shard.log
+          echo "elapsed seconds: $(( $(date +%s) - start ))" | tee -a ci-out/shard.log
+          sha256sum "PhiSigmaBox/Box79/${{ matrix.shard }}.lean" | tee ci-out/shard.sha256
+      - name: Forbidden-token scan of the shard
+        run: |
+          ! grep -nE 'sorry|admit|native_decide|ofReduceBool|^axiom' "PhiSigmaBox/Box79/${{ matrix.shard }}.lean"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: |
+            b/PhiSigmaBox/Box79/${{ matrix.shard }}.olean
+            ci-out/
+
+  assemble:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Regenerate shards and require byte-identical files (generator is untrusted but deterministic)
+        run: |
+          python3 scripts/gen_box79_shards.py
+          git diff --exit-code -- PhiSigmaBox/Box79
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: shard-artifacts
+      - name: Mathlib cache and PhiSigmaBox.RealBox
+        run: |
+          lake exe cache get
+          lake build PhiSigmaBox.RealBox
+      - name: Compile Main.lean against the shard oleans
+        run: |
+          set -eo pipefail
+          mkdir -p b/PhiSigmaBox/Box79 ci-out
+          find shard-artifacts -name 'S*.olean' -exec cp {} b/PhiSigmaBox/Box79/ \;
+          ls b/PhiSigmaBox/Box79 | tee ci-out/shard-oleans.txt
+          LP="$(lake env printenv LEAN_PATH)"
+          export LEAN_PATH="$LP:$PWD/b"
+          lean -o b/PhiSigmaBox/Box79/Defs.olean PhiSigmaBox/Box79/Defs.lean
+          lean -o b/PhiSigmaBox/Box79/Main.olean PhiSigmaBox/Box79/Main.lean 2>&1 | tee ci-out/main.log
+      - name: Axioms are standard only, theorem present
+        run: |
+          python3 - <<'PY'
+          import re
+          t = open("ci-out/main.log").read()
+          assert "error" not in t, t
+          m = re.search(r"'PhiSigmaBox\.Real\.B79\.box_empty_7_9' depends on axioms: \[([^\]]*)\]", t)
+          assert m, t
+          used = {a.strip() for a in m.group(1).split(",") if a.strip()}
+          assert used <= {"propext", "Classical.choice", "Quot.sound"}, used
+          print("OK box_empty_7_9 axioms:", sorted(used))
+          PY
+          ! grep -rnE 'sorry|admit|native_decide|ofReduceBool|^axiom' PhiSigmaBox/Box79
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: box79-assembly
+          path: ci-out/

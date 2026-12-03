@@ -4,48 +4,65 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 import ResidualArith.HenselNarrow
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# ResidualArith.R2Bound: the exact R2 identity and the bound `r² < p³`
+# ResidualArith.R2Bound: divisibility closes `r ≥ p^{3/2}`
 
-This module records what the linear elimination actually gives for an R2 form
-`N = r³ s`. It is a **bound**, not a closure of residual R2.
+This module kernel-checks Ben's divisibility bound for an R2 form `N = r³ s`.
 
+* `L_pos_iff`: for `p : ℤ`, `0 < L(p)` if and only if `3 ≤ p`. In particular
+  `L(p) > 0` for every natural number `p ≥ 3` (and not for `p = 0, 1, 2`).
+* `L_lt_cube`: `L(p) < p³` for every integer `p`.
 * `r2_exact_identity`: substituting `N = r³ s` and `P = r²(r-1)(s-1)` into
   `(p-1)N - p P` yields `r² (p(r-1) + (p-r)s)`.
-* `elim_phi_L`: the same left-hand side, written at `N = p²q + 12` and
-  `P = p(p-1)(q-1)+12`, equals `L(p) = p³ - p² - 12` (the existing `L`).
-* `r2_dvd_L`: those two substitutions together give the exact divisibility
-  `r² ∣ L(p)`.
-* `r2_sq_lt_cube`: if `p ≥ 5`, `r ≠ 0` and `r² k = L(p)`, then `r² < p³`.
-  The hypothesis `k ≥ 1` is not assumed; it is derived from `L(p) > 0`
-  (`r2_k_ge_one`).
+* `elim_phi_L`: the same left-hand side at `N = p²q + 12` and
+  `P = p(p-1)(q-1)+12` equals `L(p)`.
+* `r2_dvd_L`: those two substitutions give `r² ∣ L(p)`.
+* `r2_sq_le_L_lt_cube` (and the `ℕ` form `r2_sq_le_Lnat_lt_cube`): if
+  `3 ≤ p` and `r² ∣ L(p)`, then `r² ≤ L(p) < p³`, hence `r² < p³`.
+* `r2_closes_ge_three_halves` and `r2_closes_ge_three_halves_real`: under the
+  same hypotheses, and `0 ≤ r` in the real form, one cannot have `p³ ≤ r²`,
+  equivalently `p^{3/2} ≤ r`. This closes the region `r ≥ p^{3/2}`.
+* `r2_form_sq_lt_cube`: the same bound in the R2 shape used by this repo
+  (`N = r³ s = p²q + 12` and the totient jump for `P`).
+* `L_seven` and `L_seven_lt_19_sq`: the sanity fact `L(7) = 282 < 19² = 361`.
 
-For a positive prime `r` this is the integer form of `r < p^{3/2}`. The residual
-ledger already places R2 inside `p < r < p^{3/2}`. The open “wide R2” line of
-that ledger is the part of the strip **outside** the narrow Hensel window
-`(r-p)² < 15p`, not the region `r ≥ p^{3/2}`. This file does not close that
-open case, does not close the narrow strip, and does not change the ledger.
-
-The second (σ) elimination constant, if referred to, is
-`p⁴ + p³ + p² - 12p - 12` (not `13p²`); it is not used in the proofs below.
-
-Pure arithmetic. Residual R2 remains open.
+The remaining open region of Hypothesis R2 is the strip `p < r < p^{3/2}`
+with `r² ∣ L(p)`. That strip is treated separately in `R2StripCheck` for
+primes `5 ≤ p ≤ 500`; it stays open for `p > 500`. This file does not close
+the narrow Hensel window, box `(7,9)`, R3, or `ω(N) ≥ 4`.
 -/
 
 namespace ResidualArith
 
-/-- `0 < L(p)` for every integer `p ≥ 5`. -/
-theorem L_pos (p : ℤ) (hp : p ≥ 5) : 0 < L p := by
+/-- `L(p)` as a natural number: `p³ - p² - 12`. This equals `L ↑p` once
+`3 ≤ p`, which is the exact range where the right-hand side is positive, so
+the `ℕ`-subtraction is faithful. -/
+def Lnat (p : ℕ) : ℕ := p ^ 3 - p ^ 2 - 12
+
+/-- `L(p) ≤ 0` for every integer `p ≤ 2`. -/
+theorem L_nonpos_of_le_two (p : ℤ) (hp : p ≤ 2) : L p ≤ 0 := by
+  unfold L
+  have hshape : p ^ 3 - p ^ 2 = p ^ 2 * (p - 1) := by ring
+  rcases le_or_gt p 1 with h | h
+  · have : p ^ 2 * (p - 1) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (sq_nonneg p) (by omega)
+    linarith
+  · have hp2 : p = 2 := by omega
+    subst hp2
+    norm_num
+
+/-- `0 < L(p)` for every integer `p ≥ 3`. -/
+theorem L_pos_of_ge_three (p : ℤ) (hp : 3 ≤ p) : 0 < L p := by
   have hp0 : (0 : ℤ) ≤ p := by omega
-  have hsq : 25 ≤ p ^ 2 := by
-    have : (5 : ℤ) * 5 ≤ p * p := mul_le_mul hp hp (by omega) hp0
+  have hsq : (9 : ℤ) ≤ p ^ 2 := by
+    have : (3 : ℤ) * 3 ≤ p * p := mul_le_mul hp hp (by omega) hp0
     simpa [pow_two] using this
-  have hfac : 100 ≤ p ^ 2 * (p - 1) := by
-    have : (25 : ℤ) * 4 ≤ p ^ 2 * (p - 1) :=
+  have hfac : (18 : ℤ) ≤ p ^ 2 * (p - 1) := by
+    have : (9 : ℤ) * 2 ≤ p ^ 2 * (p - 1) :=
       mul_le_mul hsq (by omega) (by omega) (sq_nonneg p)
-    norm_num at this
-    exact this
+    simpa using this
   unfold L
   have : p ^ 3 - p ^ 2 = p ^ 2 * (p - 1) := by ring
   linarith
@@ -61,7 +78,6 @@ theorem L_pos_iff (p : ℤ) : 0 < L p ↔ 3 ≤ p := by
   · exact L_pos_of_ge_three p
 
 /-- `L(p) < p³` for every integer `p`. -/
-/-- `L(p) < p³` for every integer `p` (in particular for `p ≥ 5`). -/
 theorem L_lt_cube (p : ℤ) : L p < p ^ 3 := by
   unfold L
   linarith [sq_nonneg p]
@@ -218,6 +234,18 @@ theorem L_seven : L 7 = 282 := by
 theorem L_seven_lt_19_sq : L 7 < 19 ^ 2 ∧ 19 ^ 2 = 361 ∧ L 7 = 282 := by
   unfold L
   norm_num
+
+/-! ### Bound-form corollaries (names kept from the earlier bound-only module)
+
+These keep the `p ≥ 5`, `r ≠ 0` statements that the earlier merged R2 bound module
+proved, now derived from the sharper `L_pos_of_ge_three` and `L_lt_cube`. They are a bound,
+not a closure: the strip `p < r < p^{3/2}` outside the narrow Hensel window (wide R2) is
+not closed here. -/
+
+/-- `0 < L(p)` for every integer `p ≥ 5` (corollary of `L_pos_of_ge_three`). -/
+theorem L_pos (p : ℤ) (hp : p ≥ 5) : 0 < L p :=
+  L_pos_of_ge_three p (by omega)
+
 /-- From `r² k = L(p)` with `p ≥ 5` and `r ≠ 0`, conclude `k ≥ 1`.
 This uses `L(p) > 0`; `k ≥ 1` is not an extra assumption. -/
 theorem r2_k_ge_one (p r k : ℤ) (hp : p ≥ 5) (hr : r ≠ 0) (heq : r ^ 2 * k = L p) :

@@ -13,8 +13,8 @@ name = "Regime2"
 
 [[lean_lib]]
 name = "PhiSigmaBox"
-# Box79 (the (7,9) shards and glue) is built only by .github/workflows/box79-sharded.yml,
-# one job per shard plus assemble, not by a single lake build.
+# Box79 (the (7,9) shards and glue) is built here via PhiSigmaBox.Box79.Main (which imports every
+# shard) and, in parallel per shard, by .github/workflows/box79-sharded.yml.
 globs = [
   "PhiSigmaBox",
   "PhiSigmaBox.Box",
@@ -29,6 +29,7 @@ globs = [
   "PhiSigmaBox.RealBoxCert",
   "PhiSigmaBox.RealBoxDefs",
   "PhiSigmaBox.RealBoxMain",
+  "PhiSigmaBox.Box79.Main",
 ]
 
 [[lean_lib]]

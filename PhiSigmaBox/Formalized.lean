@@ -43,7 +43,8 @@ Setting: `p ≠ q` primes, `n = p²q`, `N = n + 12`, and the jumps
 
 This file only defines `BoxEmpty`. The instances `BoxEmpty 7 6`, `BoxEmpty 7 7`, `BoxEmpty 7 8`,
 `BoxEmpty 71 6`, `BoxEmpty 71 7` are proved in `PhiSigmaBox/RealBox.lean` (stated in
-`PhiSigmaBox/RealBoxMain.lean`). `BoxEmpty 7 9` is **open**: no theorem proves it.
+`PhiSigmaBox/RealBoxMain.lean`). `BoxEmpty 7 9` is proved as `PhiSigmaBox.Real.B79.box_empty_7_9` in `PhiSigmaBox/Box79/Main.lean`
+(merge commit 73b1b8d, PR #20, CI runs 47111117493 and 47187161004, standard axioms only).
 -/
 
 namespace PhiSigmaBox

@@ -77,3 +77,10 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 
 - Recorded that the classical bounds on Euler's totient (Rosser--Schoenfeld 1962, Nicolas-type bounds, and the relation to σ) are, per the author, sufficient for the finite-cutoff arguments in the Python certificate. They are cited classical results, not Lean theorems, and they do not close the open residual cases. No page-level bibliographic details are given (none were already in the bibliography).
 - The residual remains open for (7,9) and (71,7).
+
+## Update, 3 December 2026 (ledger repair after #19)
+
+- Wide R2 is now defined exactly: the primes `r` with `p < r < p^{3/2}`, `r² | L(p)` and `(r−p)² ≥ 15p`, i.e. the part of the strip not covered by the narrow case `(r−p)² < 15p`. `r ≥ p^{3/2}` is not wide R2; it is closed by divisibility (`r² ≤ L(p) < p³`). Wide R2 is empty for `5 ≤ p ≤ 500` and open for `p > 500`.
+- Box `(7,9)`: `PhiSigmaBox.Real.B79.box_empty_7_9` (PR #20, 73b1b8d; runs 47111117493, 47187161004). All six boxes are kernel-checked empty.
+- R3 statements quoted verbatim; stale "Certificate.lean is not yet in this repository" removed.
+- The residual remains open: wide R2 for `p > 500`, and `omega(N) >= 4` in general.

@@ -37,6 +37,7 @@ Statement & Location and axioms \\
 \texttt{regime2\_narrow\_\allowbreak hensel\_\allowbreak strip\_\allowbreak empty} & Repository \texttt{p2q-regime2} only, commit \texttt{377282b}, CI run 46764763350, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Hypothesis: $(r-p)^2 < 15p$, together with $p < r$ and $r^2 \mid L(p)$. This is Lemma~\ref{thm:regime2-empty}. It is not a theorem of \texttt{p2q-jumps-lean}, it is not the R2 strip $p < r < p^{3/2}$, and it does not close Hypothesis~R2. \\
 \texttt{r3V\_forces\_\allowbreak r\_sq\_dvd\_L}, \texttt{r3V\_exact\_\allowbreak e1\_balance}, \texttt{r3V\_exact\_\allowbreak e2\_balance} & Repository \texttt{p2q-regime2}, branch \texttt{lean-symmetric-balance}, commit \texttt{2817ab9}, CI run 46765339717, axioms \texttt{propext}, \texttt{Quot.sound}. These are identities under the jump hypotheses; they do not close R2. \\
 \texttt{PhiSigmaBox.Real.\allowbreak box\_empty\_7\_6}, \texttt{box\_empty\_7\_7}, \texttt{box\_empty\_7\_8}, \texttt{box\_empty\_71\_6}, \texttt{box\_empty\_71\_7} & Repository \texttt{p2q-regime2}, \texttt{PhiSigmaBox/RealBoxMain.lean}, commit \texttt{e3d4847}, CI run 47035788547, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. These prove \texttt{BoxEmpty 7 6}, \texttt{BoxEmpty 7 7}, \texttt{BoxEmpty 7 8}, \texttt{BoxEmpty 71 6} and \texttt{BoxEmpty 71 7} unconditionally; they do not use $(r-p)^2 < 15p$. They close those five boxes and do not close $(7,9)$, Hypothesis~R2, R3, or $\omega(N)\ge 4$ in general. \\
+\texttt{P2qJumps.r2st\_empty}, \texttt{P2qJumps.N\_ne\_r2st} & Repository \texttt{p2q-jumps-lean} (not \texttt{p2q-regime2}), \texttt{P2qJumps/Main.lean} and \texttt{P2qJumps/ClosedLedger.lean}, main commit \texttt{47071f1}, CI run 47025357268 (job \texttt{kernel-certificate}), axioms \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}, no \texttt{sorryAx}. Statement: for distinct primes $p, q$ with both jumps holding for $n = p^2 q$ (\texttt{Jumps (p\^{}2 * q)}) and pairwise distinct primes $r, s, t$, $p^2 q + 12 \neq r^2 s t$. In \texttt{r2st\_empty} the hypotheses $r, s, t \ge 5$ are explicit; \texttt{N\_ne\_r2st} derives them from $\gcd(N,6)=1$. This closes shape R3 only; it does not close wide R2, $(7,9)$, or $\omega(N) \ge 4$. \\
 \hline
 \end{tabular}}
 \end{center}
@@ -87,7 +88,7 @@ $(71,7)$ & Computational evidence only: three parts, each past $7.05 \times 10^{
 
 The Cauchy bound is a per-prefix termination certificate only. It does not by itself close the full tree for higher $k$. No unfinished box is marked closed.
 
-The classical bounds on Euler's totient (Rosser--Schoenfeld 1962, Nicolas-type bounds, and the relation to $\sigma$) are, per the author, already sufficient for the finite-cutoff arguments in the Python certificate. They are cited classical results, not Lean theorems, and they do not close the open residual cases. The residual remains open for $(7,9)$, for the wide Hypothesis~R2 strip, for R3, and for $\omega(N)\ge 4$ in general.
+The classical bounds on Euler's totient (Rosser--Schoenfeld 1962, Nicolas-type bounds, and the relation to $\sigma$) are, per the author, already sufficient for the finite-cutoff arguments in the Python certificate. They are cited classical results, not Lean theorems, and they do not close the open residual cases. Shape R3 ($N = r^2 s t$) is closed by the kernel-checked \texttt{P2qJumps.r2st\_empty} and \texttt{P2qJumps.N\_ne\_r2st} (see the kernel-checked table). The residual remains open for $(7,9)$, for the wide Hypothesis~R2 strip, and for $\omega(N)\ge 4$ in general.
 
 \subsection*{Status of the residual}
 \begin{center}
@@ -100,8 +101,8 @@ Subcase $(r-p)^2 < 15p$ & Conditional lemma in the repository \texttt{p2q-regime
 Complement of that subcase inside the R2 strip & Open. \\
 Boxes $(7,6)$, $(7,7)$, $(7,8)$, $(71,6)$, $(71,7)$ & Kernel-checked empty, and removed from the residual: \texttt{PhiSigmaBox.Real.box\_empty\_7\_6}, \texttt{box\_empty\_7\_7}, \texttt{box\_empty\_7\_8}, \texttt{box\_empty\_71\_6} and \texttt{box\_empty\_71\_7} (\texttt{PhiSigmaBox/RealBoxMain.lean}), commit \texttt{e3d4847}, CI run 47035788547, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Unconditional; they do not use $(r-p)^2 < 15p$. Earlier computational sweeps and the former ``evidence only'' wording for $(71,6)$ remain evidence only and are not the proof. \\
 Box $(7,9)$ & Open. \texttt{BoxEmpty 7 9} is not proved. The computational ceiling argument covering $646$ depth-$4$ prefixes is only at $25$ of $646$. A finite cutoff does not yet exist on every branch. Stays in the residual. \\
-R3 (as recorded in \texttt{p2q-jumps-lean}) & Open. \\
-$\omega(N)\ge 4$, other than the five closed boxes & Open; in particular box $(7,9)$ is open. \\
+Shape R3, $N = r^2 s t$ with $r,s,t$ pairwise distinct primes & Closed under the jump hypotheses: \texttt{P2qJumps.r2st\_empty} and \texttt{P2qJumps.N\_ne\_r2st} in \texttt{p2q-jumps-lean} (commit \texttt{47071f1}, CI run 47025357268, axioms \texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}). Shapes with a repeated or additional factor (for example $r^2 s^2 \cdots$, covered by the weak $2$-adic cores, or $\omega(N)\ge 4$) are not covered by this statement. \\
+$\omega(N)\ge 4$ in general (its own line), other than the five closed boxes & Open; in particular box $(7,9)$ is open. \\
 Weak $2$-adic cores & Open. \\
 Part II (Hypothesis~H / Hardy--Littlewood) & Conditional. \\
 Granville / $abc$ & Conditional; does not close the strip. \\
@@ -115,5 +116,5 @@ Granville / $abc$ & Conditional; does not close the strip. \\
     \item Granville's $abc$-based route is conditional and does not close the strip.
     \item No claim is made about any Clay Millennium problem, and no full resolution of Conjecture~3 is claimed.
     \item Computational results are not kernel proofs. The five boxes named above are closed only by the kernel-checked theorems cited there, not by the computational sweeps. No unfinished box is marked closed. \texttt{BoxEmpty 7 9} is not proved.
-    \item No full resolution of the residual is claimed. The residual remains open: box $(7,9)$, the wide Hypothesis~R2 strip, R3, and $\omega(N)\ge 4$ in general.
+    \item No full resolution of the residual is claimed. The residual remains open: box $(7,9)$, the wide Hypothesis~R2 strip, and $\omega(N)\ge 4$ in general. Shape R3 is closed only as stated in \texttt{P2qJumps.r2st\_empty} and \texttt{P2qJumps.N\_ne\_r2st}.
 \end{itemize}

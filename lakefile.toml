@@ -29,3 +29,7 @@ name = "AbundancyCeiling"
 
 [[lean_lib]]
 name = "P7Box"
+
+[[lean_lib]]
+name = "Box79"
+roots = ["PhiSigmaBox.RealBox79"]

@@ -17,10 +17,9 @@ The probe `scripts/r2_strip_probe.py` (log `docs/r2_strip_probe_p500.log`) indep
 
 Not here: the search "no primes 5 ≤ p < r ≤ 10⁶ with r² ∣ L(p)" is the kernel theorem
 `hensel_r_le_1e6` in `BenFrohman/p2q-jumps-lean` (`P2qJumps/Hensel.lean`). This repository does not prove that bound. The boxes are in
-`PhiSigmaBox/RealBoxMain.lean` (`BoxEmpty 7 6/7/8`, `71 6/7`); `BoxEmpty 7 9` is open.
+`PhiSigmaBox/RealBoxMain.lean` (`BoxEmpty 7 6/7/8`, `71 6/7`); `BoxEmpty 7 9` is kernel-checked empty by `PhiSigmaBox.Real.B79.box_empty_7_9` in `PhiSigmaBox/Box79/Main.lean` (PR #20, merge commit 73b1b8d, CI runs 47111117493 and 47187161004).
 
 Closed by divisibility, for every integer p ≥ 3: the region r ≥ p^{3/2} with r² ∣ L(p). Empty and kernel-checked in this library, for primes 5 ≤ p ≤ 500 only: the strip p < r < p^{3/2} with r² ∣ L(p). The same strip stays open for p > 500.
 
-Residual remains open: the R2 strip p < r < p^{3/2} for p > 500 (Hypothesis R2 in full is therefore still open), box (7,9) (partial), R3 (N = r²st), ω(N) ≥ 4.
-Residual remains open: box (7,9) (partial), wide R2 (r > 10⁶ or outside the narrow strip),
-ω(N) ≥ 4 in general. (Shape R3, N = r²st, is closed under the jump hypotheses by `P2qJumps.r2st_empty` / `N_ne_r2st` in `p2q-jumps-lean`, main 47071f1, CI run 47025357268; not proved in this repo.)
+Residual remains open: the R2 strip p < r < p^{3/2} for p > 500 (Hypothesis R2 in full is therefore still open) and
+ω(N) ≥ 4 in general. Box (7,9) is closed (kernel-checked empty, see above). (Shape R3, N = r²st, is closed under the jump hypotheses by `P2qJumps.r2st_empty` / `N_ne_r2st` in `p2q-jumps-lean`, main 47071f1, CI run 47025357268; not proved in this repo.)

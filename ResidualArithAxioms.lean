@@ -84,3 +84,9 @@ import ResidualArith
 #print axioms ResidualArith.p7_shift_coefficients
 #print axioms ResidualArith.p7_shift_identity
 #print axioms ResidualArith.p7_shift_is_triple
+#print axioms ResidualArith.wb_no_sq_between
+#print axioms ResidualArith.runge_identity
+#print axioms ResidualArith.squeeze_large_m
+#print axioms ResidualArith.squeeze_small_m
+#print axioms ResidualArith.wide_band_strip_empty
+#print axioms ResidualArith.wide_band_strip_empty_nat

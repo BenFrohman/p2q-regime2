@@ -52,7 +52,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean ResidualArithAxioms.lean 2>&1 | tee ci-out/axioms.txt
-          python3 scripts/check_axioms_std.py ci-out/axioms.txt 78 | tee ci-out/axioms-check.txt
+          python3 scripts/check_axioms_std.py ci-out/axioms.txt 84 | tee ci-out/axioms-check.txt
       - name: sorry / admit / native_decide / axiom scan (every .lean file + full log)
         run: |
           set -o pipefail

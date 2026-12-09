@@ -84,3 +84,5 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 - Box `(7,9)`: `PhiSigmaBox.Real.B79.box_empty_7_9` (PR #20, 73b1b8d; runs 47111117493, 47187161004). All six boxes are kernel-checked empty.
 - R3 statements quoted verbatim; stale "Certificate.lean is not yet in this repository" removed.
 - The residual remains open: wide R2 for `p > 500`, and `omega(N) >= 4` in general.
+
+- Ledger table: added the row for `ResidualArith/R2WideClosure.lean` (PR #27, commit d5e233d, ResidualArith CI run 48280494909), with the terminology note that its "Wide R2" is the range r >= p^{3/2}, not the ledger's wide R2 strip.

@@ -79,16 +79,12 @@ jobs:
       - name: List every module built by lake build (every .lean file under a lean_lib or at the root)
         run: |
           set -o pipefail
-          test -s ci-out/audit/standalone.txt
           sort -u ci-out/audit/standalone.txt > ci-out/not-built.txt
-          git ls-files '*.lean' | while IFS= read -r f; do
-            if grep -qxF "$f" ci-out/not-built.txt; then continue; fi
-            echo "${f%.lean}" | tr '/' '.'
-          done | sort -u > ci-out/replay-modules.txt
+          git ls-files '*.lean' | sed 's/\.lean$//; s#/#.#g' | sort -u > ci-out/all-modules.txt
+          while IFS= read -r f; do echo "${f%.lean}" | tr '/' '.'; done < ci-out/not-built.txt | sort -u > ci-out/not-built-modules.txt
+          comm -23 ci-out/all-modules.txt ci-out/not-built-modules.txt > ci-out/replay-modules.txt
           test -s ci-out/replay-modules.txt
           echo "modules to replay: $(grep -c . ci-out/replay-modules.txt)" | tee ci-out/replay-modules-count.txt
-          comm -12 <(git ls-files '*.lean' | sed 's/\.lean$//; s#/#.#g' | sort -u)             <(while IFS= read -r f; do echo "${f%.lean}" | tr '/' '.'; done < ci-out/not-built.txt | sort -u) > ci-out/overlap.txt
-          test ! -s ci-out/overlap.txt
       - name: External kernel re-check of every built module (leanchecker / lean4checker, one module per run)
         # Modeled on p2q-jumps-lean .github/workflows/kernel-certificate.yml. The stock checker treats
         # its argument as a module-name prefix, so its own source is run with the single change

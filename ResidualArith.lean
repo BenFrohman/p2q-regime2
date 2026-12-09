@@ -10,3 +10,4 @@ import ResidualArith.HenselNarrow
 import ResidualArith.R2Bound
 import ResidualArith.R2StripCheck
 import ResidualArith.WideBand
+import ResidualArith.R2WideClosure

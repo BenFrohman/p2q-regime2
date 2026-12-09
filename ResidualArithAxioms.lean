@@ -90,3 +90,9 @@ import ResidualArith
 #print axioms ResidualArith.squeeze_small_m
 #print axioms ResidualArith.wide_band_strip_empty
 #print axioms ResidualArith.wide_band_strip_empty_nat
+#print axioms R2WideClosure.sq_ge_25
+#print axioms R2WideClosure.cube_ge_five_sq
+#print axioms R2WideClosure.L_bounds
+#print axioms R2WideClosure.r2_exact_identity
+#print axioms R2WideClosure.r2_divides_L
+#print axioms R2WideClosure.wide_r2_unconditionally_empty

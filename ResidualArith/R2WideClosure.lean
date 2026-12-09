@@ -3,12 +3,21 @@ Copyright (c) 2026 Benjamin Stanley Frohman.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
-/-!
-# ResidualArith.R2WideClosure: divisibility closes `r ≥ p^{3/2}` (core-only form)
+import Mathlib
 
-The text below this comment is the file supplied by Benjamin Stanley Frohman, byte for byte
-(sha256 of the supplied file: 2018bcb7030a060d310c8e2f5029908e9beb893cd92ac9fc9f14cb8ca046730f).
-Only this header comment was added; no statement or proof text was changed.
+/-!
+# ResidualArith.R2WideClosure: divisibility closes `r ≥ p^{3/2}`
+
+Source: the file supplied by Benjamin Stanley Frohman (sha256
+`2018bcb7030a060d310c8e2f5029908e9beb893cd92ac9fc9f14cb8ca046730f`). Every definition and every
+theorem statement below is byte-identical to the supplied file. Proof text was changed only where
+Lean `v4.26.0` rejected the supplied file (CI run 48278465558, job 148214362229):
+
+* `import Mathlib` was added (the supplied file has no imports, but uses `by_contra`).
+* `Int.mul_self_nonneg` (unknown constant, two uses) became Mathlib's `mul_self_nonneg`.
+* `Int.mul_nonpos_of_nonneg_of_nonpos` became Mathlib's `mul_nonpos_of_nonneg_of_nonpos`.
+* The proof of `r2_exact_identity` (`simp only [...]` then `ac_rfl`) did not close the goal
+  (the distributed sides differ by subtraction, which `ac_rfl` cannot reorder); it is now `ring`.
 
 Terminology (read before citing). The final theorem `wide_r2_unconditionally_empty` shows that
 `r ^ 2 ∣ L(p)` with `p ≥ 5` forces `r ^ 2 < p ^ 3`, i.e. the range `r ≥ p^{3/2}` is empty. In this
@@ -16,9 +25,10 @@ file's docstrings that range is called "Wide R2". In this repository's ledger an
 means the strip `p < r < p^{3/2}` with `r² ∣ L(p)` and `(r - p)² ≥ 15p`, and the range
 `r ≥ p^{3/2}` is explicitly not wide R2. This module therefore does **not** close wide R2 in the
 ledger sense; that remains open for `p > 10⁴` (see the ledger). The same mathematics already
-exists in `ResidualArith/R2Bound.lean` over Mathlib under the names `r2_exact_identity`,
-`r2_dvd_L`, `r2_sq_le_L_lt_cube`, `r2_sq_lt_cube`, `r2_closes_ge_three_halves`.
+exists in `ResidualArith/R2Bound.lean` under the names `r2_exact_identity`, `r2_dvd_L`,
+`r2_sq_le_L_lt_cube`, `r2_sq_lt_cube`, `r2_closes_ge_three_halves`.
 -/
+
 namespace R2WideClosure
 
 /-- Cubic obstruction polynomial `L(p) = p^3 - p^2 - 12`. -/
@@ -31,7 +41,7 @@ theorem sq_ge_25 (p : Int) (hp : p ≥ 5) : p * p ≥ 25 := by
 
 /-- Pure-core helper: for `p ≥ 5`, `p * p * p ≥ 5 * (p * p)`. -/
 theorem cube_ge_five_sq (p : Int) (hp : p ≥ 5) : p * p * p ≥ 5 * (p * p) := by
-  have hsq : 0 ≤ p * p := Int.mul_self_nonneg p
+  have hsq : 0 ≤ p * p := mul_self_nonneg p
   have h1 : p * (p * p) ≥ 5 * (p * p) := Int.mul_le_mul_of_nonneg_right hp hsq
   have hassoc : p * p * p = p * (p * p) := Int.mul_assoc p p p
   omega
@@ -49,8 +59,7 @@ theorem L_bounds (p : Int) (hp : p ≥ 5) :
 theorem r2_exact_identity (p r s : Int) :
     (p - 1) * (r * r * r * s) - p * (r * r * (r - 1) * (s - 1)) =
     r * r * (p * (r - 1) + (p - r) * s) := by
-  simp only [Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add, Int.mul_one, Int.one_mul]
-  ac_rfl
+  ring
 
 /-- Unconditional R2 Divisibility: `r * r ∣ L(p)` for every R2 solution. -/
 theorem r2_divides_L (p q r s : Int)
@@ -68,7 +77,7 @@ theorem wide_r2_unconditionally_empty (p r k : Int)
     (hp : p ≥ 5) (heq : (r * r) * k = L p) :
     r * r < p * p * p := by
   have ⟨hL_pos, hL_lt⟩ := L_bounds p hp
-  have hr2_nonneg : 0 ≤ r * r := Int.mul_self_nonneg r
+  have hr2_nonneg : 0 ≤ r * r := mul_self_nonneg r
   have hr2_ne_zero : r * r ≠ 0 := by
     intro h0
     rw [h0, Int.zero_mul] at heq
@@ -77,7 +86,7 @@ theorem wide_r2_unconditionally_empty (p r k : Int)
   have hk_pos : 1 ≤ k := by
     by_contra hle
     have hk0 : k ≤ 0 := by omega
-    have hprod : (r * r) * k ≤ 0 := Int.mul_nonpos_of_nonneg_of_nonpos hr2_nonneg hk0
+    have hprod : (r * r) * k ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hr2_nonneg hk0
     omega
   have hr2_le : r * r ≤ (r * r) * k := by
     have h1 : (r * r) * 1 ≤ (r * r) * k := Int.mul_le_mul_of_nonneg_left hk_pos hr2_nonneg

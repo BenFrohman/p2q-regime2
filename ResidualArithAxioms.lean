@@ -95,4 +95,4 @@ import ResidualArith
 #print axioms R2WideClosure.L_bounds
 #print axioms R2WideClosure.r2_exact_identity
 #print axioms R2WideClosure.r2_divides_L
-#print axioms R2WideClosure.wide_r2_unconditionally_empty
+#print axioms R2WideClosure.r_ge_three_halves_unconditionally_empty

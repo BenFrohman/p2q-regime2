@@ -19,14 +19,16 @@ Lean `v4.26.0` rejected the supplied file (CI run 48278465558, job 148214362229)
 * The proof of `r2_exact_identity` (`simp only [...]` then `ac_rfl`) did not close the goal
   (the distributed sides differ by subtraction, which `ac_rfl` cannot reorder); it is now `ring`.
 
-Terminology (read before citing). The final theorem `wide_r2_unconditionally_empty` shows that
-`r ^ 2 ∣ L(p)` with `p ≥ 5` forces `r ^ 2 < p ^ 3`, i.e. the range `r ≥ p^{3/2}` is empty. In this
-file's docstrings that range is called "Wide R2". In this repository's ledger and paper, *wide R2*
-means the strip `p < r < p^{3/2}` with `r² ∣ L(p)` and `(r - p)² ≥ 15p`, and the range
-`r ≥ p^{3/2}` is explicitly not wide R2. This module therefore does **not** close wide R2 in the
-ledger sense; that remains open for `p > 10⁴` (see the ledger). The same mathematics already
-exists in `ResidualArith/R2Bound.lean` under the names `r2_exact_identity`, `r2_dvd_L`,
-`r2_sq_le_L_lt_cube`, `r2_sq_lt_cube`, `r2_closes_ge_three_halves`.
+Terminology (aligned with the ledger and the paper). The final theorem
+`r_ge_three_halves_unconditionally_empty` shows that `r ^ 2 ∣ L(p)` with `p ≥ 5` forces
+`r ^ 2 < p ^ 3`, i.e. the range `r ≥ p^{3/2}` is empty. In the supplied file this theorem was named
+`wide_r2_unconditionally_empty` and its docstring called that range "Wide R2"; both are renamed here
+(names only; the statements are unchanged). In this repository's ledger and paper, *wide R2* means
+the strip `p < r < p^{3/2}` with `r² ∣ L(p)` and `(r - p)² ≥ 15p`, which stays open for `p > 10⁴`.
+The module and namespace name `R2WideClosure` is kept so that earlier citations still resolve.
+The same mathematics already exists in `ResidualArith/R2Bound.lean` under the names
+`r2_exact_identity`, `r2_dvd_L`, `r2_sq_le_L_lt_cube`, `r2_sq_lt_cube`,
+`r2_closes_ge_three_halves`.
 -/
 
 namespace R2WideClosure
@@ -70,10 +72,10 @@ theorem r2_divides_L (p q r s : Int)
   rw [hN, hP, r2_exact_identity] at h_elim
   exact ⟨p * (r - 1) + (p - r) * s, h_elim.symm⟩
 
-/-- **Unconditional Wide R2 Closure Theorem (All Primes p ≥ 5)**:
+/-- **Closure of the range `r ≥ p^(3/2)` (All Primes p ≥ 5)**:
     Because `r^2 ∣ L(p)` and `0 < L(p) < p^3`, every R2 solution satisfies `r^2 < p^3`
-    (i.e., `r < p^(3/2)`). Thus Wide R2 (`r ≥ p^(3/2)`) is EMPTY for ALL primes p ≥ 5. -/
-theorem wide_r2_unconditionally_empty (p r k : Int)
+    (i.e., `r < p^(3/2)`). Thus the range `r ≥ p^(3/2)` is EMPTY for ALL primes p ≥ 5. -/
+theorem r_ge_three_halves_unconditionally_empty (p r k : Int)
     (hp : p ≥ 5) (heq : (r * r) * k = L p) :
     r * r < p * p * p := by
   have ⟨hL_pos, hL_lt⟩ := L_bounds p hp
@@ -94,6 +96,6 @@ theorem wide_r2_unconditionally_empty (p r k : Int)
   omega
 
 #print axioms r2_divides_L
-#print axioms wide_r2_unconditionally_empty
+#print axioms r_ge_three_halves_unconditionally_empty
 
 end R2WideClosure

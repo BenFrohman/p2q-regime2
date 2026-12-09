@@ -86,3 +86,7 @@ Changes relative to the earlier v1.6 draft (`ben_t783u_v16_section.tex`):
 - The residual remains open: wide R2 for `p > 500`, and `omega(N) >= 4` in general.
 
 - Ledger table: added the row for `ResidualArith/R2WideClosure.lean` (PR #27, commit d5e233d, ResidualArith CI run 48280494909), with the terminology note that its "Wide R2" is the range r >= p^{3/2}, not the ledger's wide R2 strip.
+
+- Lean CI: added a leanchecker / lean4checker replay of every built module (one module per run, modeled on p2q-jumps-lean kernel-certificate.yml); any failure or a replay-count mismatch fails the job.
+- Ledger wording: "This draft does not identify phiForm ..." now reads "This paper ...". Kernel-checked ranges stated by repository: 5 <= p <= 500 in p2q-regime2; 5 <= p <= 10^4 in p2q-jumps-lean (strip_le_10000, run 47253708205).
+- ResidualArith/R2WideClosure.lean: theorem wide_r2_unconditionally_empty renamed r_ge_three_halves_unconditionally_empty and its docstring no longer calls r >= p^{3/2} "Wide R2" (names only; statements unchanged).

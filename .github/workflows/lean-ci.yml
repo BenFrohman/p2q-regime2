@@ -76,6 +76,63 @@ jobs:
             lake env lean "$a" 2>&1 | tee ci-out/$(basename "$a" .lean).log | tee -a ci-out/axioms-all.log
           done
           python3 scripts/lean_ci.py audit-check ci-out/Audit_*.log | tee ci-out/axioms-check.txt
+      - name: List every module built by lake build (every .lean file under a lean_lib or at the root)
+        run: |
+          set -o pipefail
+          test -s ci-out/audit/standalone.txt
+          sort -u ci-out/audit/standalone.txt > ci-out/not-built.txt
+          git ls-files '*.lean' | while IFS= read -r f; do
+            if grep -qxF "$f" ci-out/not-built.txt; then continue; fi
+            echo "${f%.lean}" | tr '/' '.'
+          done | sort -u > ci-out/replay-modules.txt
+          test -s ci-out/replay-modules.txt
+          echo "modules to replay: $(grep -c . ci-out/replay-modules.txt)" | tee ci-out/replay-modules-count.txt
+          comm -12 <(git ls-files '*.lean' | sed 's/\.lean$//; s#/#.#g' | sort -u)             <(while IFS= read -r f; do echo "${f%.lean}" | tr '/' '.'; done < ci-out/not-built.txt | sort -u) > ci-out/overlap.txt
+          test ! -s ci-out/overlap.txt
+      - name: External kernel re-check of every built module (leanchecker / lean4checker, one module per run)
+        # Modeled on p2q-jumps-lean .github/workflows/kernel-certificate.yml. The stock checker treats
+        # its argument as a module-name prefix, so its own source is run with the single change
+        # `target.isPrefixOf m` -> `target == m`, once per module.
+        run: |
+          set -o pipefail
+          LEANBIN="$(dirname "$(elan which lean)")"
+          PREFIX="$(dirname "$LEANBIN")"
+          VER="$(sed 's/.*://' lean-toolchain | tr -d '[:space:]')"
+          if [ -f "$PREFIX/src/lean/LeanChecker.lean" ]; then
+            sed 's/target\.isPrefixOf m/target == m/' "$PREFIX/src/lean/LeanChecker.lean" > /tmp/LeanCheckerExact.lean
+            echo "checker: leanchecker source shipped with $VER (src/lean/LeanChecker.lean), prefix match -> exact match, run with lean --run" > ci-out/leanchecker.txt
+            if diff "$PREFIX/src/lean/LeanChecker.lean" /tmp/LeanCheckerExact.lean | sed 's/^/  patch: /' >> ci-out/leanchecker.txt; then
+              echo "FAIL: exact-match patch did not change /tmp/LeanCheckerExact.lean" | tee -a ci-out/leanchecker.txt
+              exit 1
+            fi
+            check() { lake env lean --run /tmp/LeanCheckerExact.lean -v "$1"; }
+          elif git ls-remote --exit-code --tags https://github.com/leanprover/lean4checker "refs/tags/$VER" >/dev/null; then
+            git clone -q --depth 1 --branch "$VER" https://github.com/leanprover/lean4checker /tmp/lean4checker
+            cp /tmp/lean4checker/Main.lean /tmp/Main.orig.lean
+            sed -i 's/target\.isPrefixOf m/target == m/' /tmp/lean4checker/Main.lean
+            (cd /tmp/lean4checker && lake build lean4checker)
+            echo "checker: lean4checker tag $VER ($(git -C /tmp/lean4checker rev-parse HEAD)), Main.lean prefix match -> exact match" > ci-out/leanchecker.txt
+            if diff /tmp/Main.orig.lean /tmp/lean4checker/Main.lean | sed 's/^/  patch: /' >> ci-out/leanchecker.txt; then
+              echo "FAIL: exact-match patch did not change /tmp/lean4checker/Main.lean" | tee -a ci-out/leanchecker.txt
+              exit 1
+            fi
+            check() { lake env /tmp/lean4checker/.lake/build/bin/lean4checker -v "$1"; }
+          else
+            echo "NOT RUN: toolchain $VER ships no leanchecker and lean4checker has no tag $VER" | tee ci-out/leanchecker.txt; exit 1
+          fi
+          check_one() {
+            local m="$1" out n
+            if out=$(check "$m" 2>&1); then
+              n=$(printf '%s\n' "$out" | grep -c '^replaying')
+              if [ "$n" -ge 1 ]; then printf '%s\n' "$m: OK ($n module replayed)"
+              else printf '%s\n%s\n' "$m: FAILED (no module replayed)" "$(printf '%s\n' "$out" | tail -5)"; fi
+            else printf '%s\n%s\n' "$m: FAILED" "$(printf '%s\n' "$out" | tail -20)"; fi
+          }
+          export -f check check_one
+          xargs -a ci-out/replay-modules.txt -d '\n' -P 3 -I{} bash -c 'check_one "$1"' _ {} | tee -a ci-out/leanchecker.txt
+          if grep -q ': FAILED' ci-out/leanchecker.txt; then exit 1; fi
+          if [ "$(grep -c ': OK (' ci-out/leanchecker.txt)" != "$(grep -c . ci-out/replay-modules.txt)" ]; then echo 'replay count mismatch'; exit 1; fi
+          echo "RESULT: $(grep -c ': OK (' ci-out/leanchecker.txt) of $(grep -c . ci-out/replay-modules.txt) built modules replayed through the kernel, 0 failures" | tee -a ci-out/leanchecker.txt
       - name: sorry / admit / native_decide / axiom / sorryAx scan (every .lean file + full logs)
         run: |
           set -o pipefail

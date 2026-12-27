@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "repository": "BenFrohman/p2q-regime2",
+  "module": "PhiSigmaBox.Semantics",
+  "toolchain": "leanprover/lean4:v4.26.0",
+  "approver": "Benjamin Stanley Frohman",
+  "date": "2026-12-27",
+  "paper": {
+    "path": "paper/v1.6/residual_ledger_v16.tex",
+    "sha256": "f0f344edb27d4d0deb7b5cc72b098c3fe391035ec58316e2550756ec42c1c5c1",
+    "section": "Section \\ref{sec:ledger}, Theorem \\ref{thm:master-v16}(I)(a) and Status table"
+  },
+  "declarations": {
+    "formalClaimSha256": "495db56ee214f45e8f8144e5c152fedd4527b7f660660f625ebe03e92cbdbc15",
+    "paperClaimSha256": "1d8ab5e6432bd67c7af47d7415cb967da0d6b3022bb3f65b8129725b9cee0198",
+    "correspondenceSha256": "ac0b5bcc4937a94ea30be194318688199062d810066b41f8d9e622b24655da6f",
+    "publicTheoremSha256": "63c8e57cafe0f599cd3dc8ec6dd3bc88c4cdb359f709ce862c86d93f97098722"
+  }
+}

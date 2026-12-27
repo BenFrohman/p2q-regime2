@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 import PhiSigmaBox
+import PhiSigmaBox.Box79.Main
+import PhiSigmaBox.Semantics
 
 #print axioms PhiSigmaBox.perm_sum_eq
 #print axioms PhiSigmaBox.sum_sixDivisors
@@ -50,3 +52,7 @@ import PhiSigmaBox
 #print axioms PhiSigmaBox.Real.box_empty_7_8
 #print axioms PhiSigmaBox.Real.box_empty_71_6
 #print axioms PhiSigmaBox.Real.box_empty_71_7
+#print axioms PhiSigmaBox.Real.B79.box_empty_7_9
+#print axioms PhiSigmaBox.Semantics.intended_correspondence
+#print axioms PhiSigmaBox.Semantics.formal_claim_holds
+#print axioms PhiSigmaBox.Semantics.paper_claim_holds

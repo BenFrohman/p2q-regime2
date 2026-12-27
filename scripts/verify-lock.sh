@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 scripts/verify_truth_gate.py
-lake build PhiSigmaBox.Semantics
+lake build PhiSigmaBox
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 lake env lean PhiSigmaBoxAxioms.lean > "$log" 2>&1

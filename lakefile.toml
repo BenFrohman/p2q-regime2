@@ -30,6 +30,7 @@ globs = [
   "PhiSigmaBox.RealBoxDefs",
   "PhiSigmaBox.RealBoxMain",
   "PhiSigmaBox.Box79.Main",
+  "PhiSigmaBox.Semantics",
 ]
 
 [[lean_lib]]

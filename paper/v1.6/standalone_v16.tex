@@ -4,6 +4,7 @@
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -12,10 +13,37 @@
 \newtheorem{remark}[theorem]{Remark}
 \title{Regime 2 of the $p^2 q$ problem: the narrow Hensel strip and the v1.6 residual ledger}
 \author{Benjamin Stanley Frohman\\ ORCID 0009-0006-7068-3718\\ Independent Researcher, Texas, United States}
-\date{}
+\date{Version v1.6.4\\ December 27, 2026\\ DOI: \href{https://doi.org/10.5281/zenodo.25687071}{10.5281/zenodo.25687071}\\ Concept DOI: \href{https://doi.org/10.5281/zenodo.22713135}{10.5281/zenodo.22713135}}
 \begin{document}
 \maketitle
 \begin{center}\small This paper is licensed under CC BY 4.0.\end{center}
+
+\section*{Version v1.6.4 update (December 27, 2026)}
+\label{sec:v164}
+
+This version, v1.6.4, is archived at DOI \href{https://doi.org/10.5281/zenodo.25687071}{10.5281/zenodo.25687071}; all versions of this work share the concept DOI \href{https://doi.org/10.5281/zenodo.22713135}{10.5281/zenodo.22713135}. It records pull request \#29 of the repository \texttt{p2q-regime2} (merge commit \texttt{94fa66935d38def1d84df0167d352581097d1ae8} on \texttt{main}), which adds the \texttt{PhiSigmaBox} Truth Gate. The residual ledger in Section~\ref{sec:ledger} is unchanged from version v1.6.3 and remains the locked paper file of that gate (SHA-256 \texttt{f0f344edb27d4d0deb7b5cc72b098c3fe391035ec58316e2550756ec42c1c5c1}).
+
+\begin{itemize}
+    \item \textbf{\texttt{PhiSigmaBox}: 35 modules, 315 theorems.} The Lean CI axiom audit of commit \texttt{94fa669} reports \texttt{AUDIT group=PhiSigmaBox modules=35 theorems=315}, and every audited theorem depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+    \item \textbf{Independent \texttt{paper\_claim}.} \texttt{PhiSigmaBox/Semantics.lean} defines \texttt{formal\_claim}, combining \texttt{sigma\_p2q}, \texttt{phi\_rhs\_gap} and the six finite reciprocal boxes \texttt{BoxEmpty 7 6}, \texttt{7 7}, \texttt{7 8}, \texttt{7 9}, \texttt{71 6} and \texttt{71 7}, and an independent literal transcription \texttt{paper\_claim} written directly from Section~\ref{sec:ledger}, Theorem~\ref{thm:master-v16}(I)(a) and the status table, using \texttt{Nat.divisors}, \texttt{Nat.totient} and \texttt{Nat.primeFactors} and never referring to \texttt{formal\_claim}, \texttt{BoxEmpty} or \texttt{Jumps}.
+    \item \textbf{Non-trivial \texttt{intended\_correspondence}.} The theorem \texttt{intended\_correspondence : formal\_claim $\leftrightarrow$ paper\_claim} is proved by explicit reasoning, not by \texttt{Iff.rfl} or \texttt{rfl}, and the public theorem \texttt{paper\_claim\_holds : paper\_claim} is obtained as \texttt{intended\_correspondence.mp formal\_claim\_holds}. \texttt{truth-gate.lock.json} pins the SHA-256 hashes of the ledger and of these four declarations under the toolchain \texttt{leanprover/lean4:v4.26.0}.
+    \item \textbf{2{,}892 theorems audited repo-wide.} The Lean CI axiom audit covers 2{,}892 theorems across the built libraries (Regime2 2{,}369; PhiSigmaBox 315; ResidualArith 165; BenT825uFix 19; AbundancyCeiling 13; BenVerbatimFixed 8; SymmetricBalance 3), all with standard axioms only.
+    \item \textbf{103/103 \texttt{lean4checker} replay.} The external kernel re-check replayed 103 of 103 built modules through the Lean kernel, with 0 failures.
+    \item \textbf{49/49 standard axioms only.} The \texttt{PhiSigmaBoxAxioms.lean} audit printed 49 \texttt{\#print axioms} results, all using only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; the Truth Gate axiom check reports the same 49 declarations. The forbidden-token scan found 0 occurrences of \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, \texttt{axiom}, \texttt{ofReduceBool} or \texttt{sorryAx}.
+\end{itemize}
+
+This update adds a verification lock only. It does not change any theorem statement, and it makes no new claim about the residual: wide R2 for $p>10^4$ and $\omega(N)\ge 4$ in general remain open, exactly as recorded in Section~\ref{sec:ledger}. The formalization is carried out in Lean~4~\cite{demoura2021lean4} on top of Mathlib~\cite{mathlib2020}; the classical inputs named in the ledger include the totient bounds of Rosser and Schoenfeld~\cite{rosser1962}, Runge's method~\cite{runge1887}, and the conditional hypotheses of Schinzel and Sierpi\'nski~\cite{schinzel1958} and of Hardy and Littlewood~\cite{hardy1923}.
+
 \input{regime2_section}
 \input{residual_ledger_v16}
+
+\begin{thebibliography}{9}
+\bibitem{rosser1962} J.~B. Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94.
+\bibitem{runge1887} C.~Runge, \emph{\"Uber ganzzahlige L\"osungen von Gleichungen zwischen zwei Ver\"anderlichen}, J. Reine Angew. Math. \textbf{100} (1887), 425--435.
+\bibitem{schinzel1958} A.~Schinzel and W.~Sierpi\'nski, \emph{Sur certaines hypoth\`eses concernant les nombres premiers}, Acta Arith. \textbf{4} (1958), 185--208.
+\bibitem{hardy1923} G.~H. Hardy and J.~E. Littlewood, \emph{Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes}, Acta Math. \textbf{44} (1923), 1--70.
+\bibitem{demoura2021lean4} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Computer Science, vol.~12699, Springer, 2021, pp.~625--635.
+\bibitem{mathlib2020} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, pp.~367--381.
+\end{thebibliography}
+
 \end{document}

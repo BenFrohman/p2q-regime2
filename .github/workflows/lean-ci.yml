@@ -195,9 +195,9 @@ jobs:
             fi
             echo "=== stock replay $m ==="
             if [ -x "$PREFIX/bin/leanchecker" ]; then
-              python3 scripts/replay_support.py replay "$m" cert-out/replay-memory.log "$BUDGET_MB" -- lake env leanchecker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
+              python3 scripts/lean_replay_coverage.py --replay "$m" cert-out/replay-memory.log -- lake env leanchecker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
             else
-              python3 scripts/replay_support.py replay "$m" cert-out/replay-memory.log "$BUDGET_MB" -- lake env /tmp/lean4checker-stock/.lake/build/bin/lean4checker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
+              python3 scripts/lean_replay_coverage.py --replay "$m" cert-out/replay-memory.log -- lake env /tmp/lean4checker-stock/.lake/build/bin/lean4checker -v "$m" || { rc=$?; cat cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; exit $rc; }
             fi
             if grep -E "^replaying " cert-out/replay-memory.log >> cert-out/lean4checker-stock.txt; then :; fi
           done < cert-out/source-modules.txt
@@ -214,6 +214,21 @@ jobs:
           set -o pipefail
           cat ci-out/build.log ci-out/axioms-all.log > ci-out/full.log
           python3 scripts/lean_ci.py scan ci-out/full.log 2>&1 | tee ci-out/scan.txt
+      - name: Preserve replay certificate files after any outcome
+        if: always()
+        run: |
+          if [ -d cert-out ]; then
+            mkdir -p ci-out
+            cp -a cert-out/. ci-out/
+          fi
+
+      - name: Upload replay certificate files directly
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: replay-certificate
+          path: cert-out/
+
       - name: Upload CI log and axiom output (official certificate)
         if: always()
         uses: actions/upload-artifact@v4

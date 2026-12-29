@@ -1,12 +1,12 @@
 # p2q-regime2
 
-[![Lean CI (build + axioms)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-ci.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-ci.yml) [![Regime2 CI (lake build, standard axioms)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/ci.yml) [![Lean header](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-header.yml) [![PhiSigmaBox](https://github.com/BenFrohman/p2q-regime2/actions/workflows/phisigma.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/phisigma.yml) [![P7Box](https://github.com/BenFrohman/p2q-regime2/actions/workflows/p7-box.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/p7-box.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25687071.svg)](https://doi.org/10.5281/zenodo.25687071)
+[![Lean CI (build + axioms)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-ci.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-ci.yml) [![Regime2 CI (lake build, standard axioms)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/ci.yml) [![Lean header](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/lean-header.yml) [![PhiSigmaBox](https://github.com/BenFrohman/p2q-regime2/actions/workflows/phisigma.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/phisigma.yml) [![P7Box](https://github.com/BenFrohman/p2q-regime2/actions/workflows/p7-box.yml/badge.svg?branch=main)](https://github.com/BenFrohman/p2q-regime2/actions/workflows/p7-box.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25746959.svg)](https://doi.org/10.5281/zenodo.25746959)
 
 Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff).
 
-Related paper: *Further constraints on simultaneous totient and divisor-sum jumps of length 12: the form n = p²q*, concept DOI [10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135) (all versions; see [p2q-jumps-lean](https://github.com/BenFrohman/p2q-jumps-lean)). This repository's residual-ledger paper is archived on Zenodo under that concept; the current version is **v1.6.4** (December 27, 2026), DOI [10.5281/zenodo.25687071](https://doi.org/10.5281/zenodo.25687071).
+Related paper: *Further constraints on simultaneous totient and divisor-sum jumps of length 12: the form n = p²q*, concept DOI [10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135) (all versions; see [p2q-jumps-lean](https://github.com/BenFrohman/p2q-jumps-lean)). This repository's residual-ledger paper is archived on Zenodo under that concept; the current version is **v1.6.5** (December 29, 2026), DOI [10.5281/zenodo.25746959](https://doi.org/10.5281/zenodo.25746959).
 
-**CI.** `lean-ci.yml` checks that `lean-toolchain`, `lakefile.toml` and `lake-manifest.json` are present and consistent and that every `.lean` file has the exact header, then runs `lake build` of every library (Mathlib from `lake exe cache get`), compiles every other `.lean` file, and runs `Lean.collectAxioms` over every theorem (only `propext`, `Classical.choice`, `Quot.sound` allowed). The scan for `sorry`/`admit`/`native_decide`/`axiom` covers every `.lean` file and the full log. The log and axiom output are uploaded as the `lean-ci-certificate` artifact. The `PhiSigmaBox` Truth Gate (`PhiSigmaBox/Semantics.lean`, `truth-gate.lock.json`, `scripts/verify-lock.sh`, `.github/workflows/truth-gate.yml`, added in PR #29) locks `formal_claim` to an independent `paper_claim` transcribed from `paper/v1.6/residual_ledger_v16.tex`.
+**CI.** `lean-ci.yml` checks that `lean-toolchain`, `lakefile.toml` and `lake-manifest.json` are present and consistent and that every `.lean` file has the exact header, then runs `lake build` of every library (Mathlib from `lake exe cache get`), compiles other standalone checker files and lists by name any archived files outside the Lake build, and runs `Lean.collectAxioms` over every theorem (only `propext`, `Classical.choice`, `Quot.sound` allowed). The scan for `sorry`/`admit`/`native_decide`/`axiom` covers every `.lean` file and the full log. The log and axiom output are uploaded as the `lean-ci-certificate` artifact. The `PhiSigmaBox` Truth Gate (`PhiSigmaBox/Semantics.lean`, `truth-gate.lock.json`, `scripts/verify-lock.sh`, `.github/workflows/truth-gate.yml`, added in PR #29) locks `formal_claim` to an independent `paper_claim` transcribed from `paper/v1.6/residual_ledger_v16.tex`.
 
 Lean 4 / Mathlib formalization of `Conjecture3.Regime2.regime2_narrow_hensel_strip_empty`
 (Benjamin Stanley Frohman's statement, verbatim):
@@ -37,16 +37,16 @@ Library `ResidualArith` (`docs/RESIDUAL_ARITH.md`; CI also in `.github/workflows
 
 ## Citation
 
-If you use this formalization or its paper, please cite it using [CITATION.cff](CITATION.cff). Version v1.6.4 (December 27, 2026) is archived on Zenodo at DOI [10.5281/zenodo.25687071](https://doi.org/10.5281/zenodo.25687071); all versions share the concept DOI [10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135).
+If you use this formalization or its paper, please cite it using [CITATION.cff](CITATION.cff). Version v1.6.5 (December 29, 2026) is archived on Zenodo at DOI [10.5281/zenodo.25746959](https://doi.org/10.5281/zenodo.25746959); all versions share the concept DOI [10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135).
 
 ```bibtex
-@software{frohman2026_p2q_regime2_v1_6_4,
+@software{frohman2026_p2q_regime2_v1_6_5,
   author    = {Frohman, Benjamin Stanley},
   title     = {p2q-regime2: Regime 2 narrow Hensel strip and p^2 q boxes (Lean 4 formalization)},
-  version   = {1.6.4},
+  version   = {1.6.5},
   year      = {2026},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25687071},
-  url       = {https://doi.org/10.5281/zenodo.25687071}
+  doi       = {10.5281/zenodo.25746959},
+  url       = {https://doi.org/10.5281/zenodo.25746959}
 }
 ```

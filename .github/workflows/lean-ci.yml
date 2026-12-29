@@ -54,7 +54,7 @@ jobs:
       - name: Compile the repo's root-level checker files; list every .lean file outside the built libraries
         run: |
           set -o pipefail
-          python3 scripts/lean_ci.py audit-gen ci-out/audit
+          python3 scripts/lean_ci.py audit-gen /tmp/kc-audit
           # Files outside any lean_lib in subdirectories (e.g. evidence/) are historical evidence, not
           # buildable modules. They are not hidden: they are listed in the artifact and still get the
           # exact-header check and the forbidden-token scan (sorry/admit/native_decide/axiom).

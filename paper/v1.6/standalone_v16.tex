@@ -13,15 +13,20 @@
 \newtheorem{remark}[theorem]{Remark}
 \title{Regime 2 of the $p^2 q$ problem: the narrow Hensel strip and the v1.6 residual ledger}
 \author{Benjamin Stanley Frohman\\ ORCID 0009-0006-7068-3718\\ Independent Researcher, Texas, United States}
-\date{Version v1.6.4\\ December 27, 2026\\ DOI: \href{https://doi.org/10.5281/zenodo.25687071}{10.5281/zenodo.25687071}\\ Concept DOI: \href{https://doi.org/10.5281/zenodo.22713135}{10.5281/zenodo.22713135}}
+\date{Version v1.6.5\\ December 29, 2026\\ DOI: \href{https://doi.org/10.5281/zenodo.25746959}{10.5281/zenodo.25746959}\\ Concept DOI: \href{https://doi.org/10.5281/zenodo.22713135}{10.5281/zenodo.22713135}}
 \begin{document}
 \maketitle
 \begin{center}\small This paper is licensed under CC BY 4.0.\end{center}
 
+\section*{Version v1.6.5 update (December 29, 2026)}
+\label{sec:v165}
+
+This version, v1.6.5, is archived at DOI \href{https://doi.org/10.5281/zenodo.25746959}{10.5281/zenodo.25746959}; all versions of this work share the concept DOI \href{https://doi.org/10.5281/zenodo.22713135}{10.5281/zenodo.22713135}. Its verification refers to the merge commit of PR \#31 to main, certified by the run recorded in the Zenodo bundle. The kernel certificate uses the unpatched stock Lean checker and a replay-coverage gate over the modules built by Lake. Each module is replayed under a live memory monitor. Modules with no declarations of their own are exempt by name only when every project module they import was replayed individually. Seven archived files under \texttt{evidence/}, outside the Lake build, are reported by name as not built. This update changes no Lean source and no theorem statement, and it makes no new claim about the residual. The residual ledger in Section~\ref{sec:ledger} remains the locked paper file of the \texttt{PhiSigmaBox} Truth Gate.
+
 \section*{Version v1.6.4 update (December 27, 2026)}
 \label{sec:v164}
 
-This version, v1.6.4, is archived at DOI \href{https://doi.org/10.5281/zenodo.25687071}{10.5281/zenodo.25687071}; all versions of this work share the concept DOI \href{https://doi.org/10.5281/zenodo.22713135}{10.5281/zenodo.22713135}. It records pull request \#29 of the repository \texttt{p2q-regime2} (merge commit \texttt{94fa66935d38def1d84df0167d352581097d1ae8} on \texttt{main}), which adds the \texttt{PhiSigmaBox} Truth Gate. The residual ledger in Section~\ref{sec:ledger} is unchanged from version v1.6.3 and remains the locked paper file of that gate (SHA-256 \texttt{f0f344edb27d4d0deb7b5cc72b098c3fe391035ec58316e2550756ec42c1c5c1}).
+The previous version, v1.6.4, is archived at DOI \href{https://doi.org/10.5281/zenodo.25687071}{10.5281/zenodo.25687071}; all versions of this work share the concept DOI \href{https://doi.org/10.5281/zenodo.22713135}{10.5281/zenodo.22713135}. It records pull request \#29 of the repository \texttt{p2q-regime2} (merge commit \texttt{94fa66935d38def1d84df0167d352581097d1ae8} on \texttt{main}), which adds the \texttt{PhiSigmaBox} Truth Gate. The residual ledger in Section~\ref{sec:ledger} is unchanged from version v1.6.3 and remains the locked paper file of that gate (SHA-256 \texttt{f0f344edb27d4d0deb7b5cc72b098c3fe391035ec58316e2550756ec42c1c5c1}).
 
 \begin{itemize}
     \item \textbf{\texttt{PhiSigmaBox}: 35 modules, 315 theorems.} The Lean CI axiom audit of commit \texttt{94fa669} reports \texttt{AUDIT group=PhiSigmaBox modules=35 theorems=315}, and every audited theorem depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
@@ -36,6 +41,9 @@ This update adds a verification lock only. It does not change any theorem statem
 
 \input{regime2_section}
 \input{residual_ledger_v16}
+
+\section*{Data and code availability}
+The paper and the Lean source for version v1.6.5 are archived on Zenodo at DOI \href{https://doi.org/10.5281/zenodo.25746959}{10.5281/zenodo.25746959}. All versions share the concept DOI \href{https://doi.org/10.5281/zenodo.22713135}{10.5281/zenodo.22713135}. The Lean source is available at \url{https://github.com/BenFrohman/p2q-regime2}; this version corresponds to the merge commit of PR \#31 to main, certified by the run recorded in the Zenodo bundle.
 
 \begin{thebibliography}{9}
 \bibitem{rosser1962} J.~B. Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94.
